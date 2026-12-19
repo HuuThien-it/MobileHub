@@ -1,0 +1,48 @@
+# Java and Maven
+*.class
+*.jar
+*.war
+*.ear
+target/
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+credentials.json
+credentials/
+secrets/
+application-local.properties
+application-local.yml
+application-local.yaml
+settings.xml
+# Logs
+*.log
+logs/
+# Temporary and generated artifacts
+*.tmp
+*.temp
+*.swp
+*~
+build/
+out/
+bin/
+.DS_Store
+Thumbs.db
+
