@@ -1,0 +1,252 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>20</x>
+      <y>10</y>
+      <w>1190</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>UML-06 – Nhập hàng (UC-05)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>22</x>
+      <y>371</y>
+      <w>1195</w>
+      <h>549</h>
+    </coordinates>
+    <panel_attributes>alt [Dữ liệu sai]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLActor</id>
+    <coordinates>
+      <x>75</x>
+      <y>60</y>
+      <w>190</w>
+      <h>87</h>
+    </coordinates>
+    <panel_attributes>Quản lý</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>157</x>
+      <y>133</y>
+      <w>33</w>
+      <h>932</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>13;14;13;904</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>300</x>
+      <y>85</y>
+      <w>200</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;boundary&gt;&gt;
+InventoryController</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>387</x>
+      <y>133</y>
+      <w>33</w>
+      <h>932</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>13;14;13;904</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>530</x>
+      <y>85</y>
+      <w>200</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+InventoryService</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>617</x>
+      <y>133</y>
+      <w>33</w>
+      <h>932</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>13;14;13;904</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>760</x>
+      <y>85</y>
+      <w>200</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;entity&gt;&gt;
+UniqueInventory</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>847</x>
+      <y>133</y>
+      <w>33</w>
+      <h>932</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>13;14;13;904</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>990</x>
+      <y>85</y>
+      <w>200</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;entity&gt;&gt;
+StockReceipt</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1077</x>
+      <y>133</y>
+      <w>33</w>
+      <h>932</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>13;14;13;904</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>157</x>
+      <y>156</y>
+      <w>335</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Chọn sản phẩm, số lượng</panel_attributes>
+    <additional_attributes>13;14;243;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>387</x>
+      <y>228</y>
+      <w>387</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+replenish(actor, requestId, id, qty)</panel_attributes>
+    <additional_attributes>13;14;243;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>617</x>
+      <y>300</y>
+      <w>227</w>
+      <h>66</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Kiểm quyền, khóa DB, kiểm mã yêu cầu</panel_attributes>
+    <additional_attributes>13;14;83;14;83;38;13;38</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>387</x>
+      <y>444</y>
+      <w>331</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Từ chối; tồn không đổi</panel_attributes>
+    <additional_attributes>243;14;13;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>22</x>
+      <y>516</y>
+      <w>1232</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Yêu cầu hợp lệ]</panel_attributes>
+    <additional_attributes>13;14;1168;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>617</x>
+      <y>588</y>
+      <w>375</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+increaseQuantity(qty), save(item)</panel_attributes>
+    <additional_attributes>13;14;243;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>617</x>
+      <y>660</y>
+      <w>529</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Lưu phiếu nhập</panel_attributes>
+    <additional_attributes>13;14;473;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>617</x>
+      <y>732</y>
+      <w>195</w>
+      <h>66</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Commit hoặc rollback toàn bộ</panel_attributes>
+    <additional_attributes>13;14;83;14;83;38;13;38</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>387</x>
+      <y>804</y>
+      <w>367</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Kết quả; tồn mới nếu thành công</panel_attributes>
+    <additional_attributes>243;14;13;14</additional_attributes>
+  </element>
+</diagram>

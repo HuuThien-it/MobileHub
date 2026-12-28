@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>20</x>
+      <y>10</y>
+      <w>960</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>UML-07A – Đăng nhập (UC-01)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>22</x>
+      <y>515</y>
+      <w>965</w>
+      <h>333</h>
+    </coordinates>
+    <panel_attributes>alt [Hợp lệ]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLActor</id>
+    <coordinates>
+      <x>75</x>
+      <y>60</y>
+      <w>190</w>
+      <h>87</h>
+    </coordinates>
+    <panel_attributes>Người dùng</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>157</x>
+      <y>133</y>
+      <w>33</w>
+      <h>860</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>13;14;13;832</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>300</x>
+      <y>85</y>
+      <w>200</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;boundary&gt;&gt;
+Trang đăng nhập</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>387</x>
+      <y>133</y>
+      <w>33</w>
+      <h>860</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>13;14;13;832</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>530</x>
+      <y>85</y>
+      <w>200</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+Spring Security</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>617</x>
+      <y>133</y>
+      <w>33</w>
+      <h>860</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>13;14;13;832</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>760</x>
+      <y>85</y>
+      <w>200</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;entity&gt;&gt;
+UserAccountManagement</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>847</x>
+      <y>133</y>
+      <w>33</w>
+      <h>860</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>13;14;13;832</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>157</x>
+      <y>156</y>
+      <w>335</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Tên đăng nhập, mật khẩu</panel_attributes>
+    <additional_attributes>13;14;243;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>387</x>
+      <y>228</y>
+      <w>287</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+POST /login</panel_attributes>
+    <additional_attributes>13;14;243;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>617</x>
+      <y>300</y>
+      <w>339</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Tra tài khoản và vai trò</panel_attributes>
+    <additional_attributes>13;14;243;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>617</x>
+      <y>372</y>
+      <w>359</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Tài khoản, mật khẩu đã mã hóa</panel_attributes>
+    <additional_attributes>243;14;13;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>617</x>
+      <y>444</y>
+      <w>199</w>
+      <h>66</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Kiểm tra mật khẩu, trạng thái</panel_attributes>
+    <additional_attributes>13;14;83;14;83;38;13;38</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>387</x>
+      <y>588</y>
+      <w>351</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Tạo phiên; chuyển /products</panel_attributes>
+    <additional_attributes>243;14;13;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>22</x>
+      <y>660</y>
+      <w>994</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Không hợp lệ]</panel_attributes>
+    <additional_attributes>13;14;938;14</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>387</x>
+      <y>732</y>
+      <w>335</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Thông báo đăng nhập sai</panel_attributes>
+    <additional_attributes>243;14;13;14</additional_attributes>
+  </element>
+</diagram>

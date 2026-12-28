@@ -1,0 +1,71 @@
+package vn.edu.qnu.mobilehub.catalog;
+
+import java.util.List;
+import java.util.Locale;
+import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.*;
+import org.salespointframework.catalog.Product.ProductIdentifier;
+import org.salespointframework.inventory.*;
+import org.salespointframework.quantity.Quantity;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
+import vn.edu.qnu.mobilehub.account.Accounts;
+import vn.edu.qnu.mobilehub.shared.*;
+
+@Service
+public class ProductService {
+    private final Catalog<Product> catalog;
+    private final UniqueInventory<UniqueInventoryItem> inventory;
+    private final StoreLock lock;
+    private final Accounts accounts;
+    public ProductService(Catalog<Product> catalog, UniqueInventory<UniqueInventoryItem> inventory,
+                          StoreLock lock, Accounts accounts) {
+        this.catalog = catalog; this.inventory = inventory; this.lock = lock; this.accounts = accounts;
+    }
+    public record Row(String id, String sku, String name, String brand, int warranty, long price, boolean active, long stock) {}
+    @Transactional(readOnly=true)
+    public List<Row> search(String keyword, boolean includeInactive) {
+        String query = keyword == null ? "" : keyword.strip().toLowerCase(Locale.ROOT);
+        return catalog.findAll().stream().filter(MobileProduct.class::isInstance).map(MobileProduct.class::cast)
+            .filter(p -> includeInactive || p.isActive())
+            .filter(p -> p.getSku().toLowerCase(Locale.ROOT).contains(query) || p.getName().toLowerCase(Locale.ROOT).contains(query))
+            .map(this::row).sorted(java.util.Comparator.comparing(Row::sku)).toList();
+    }
+    public MobileProduct require(String id) {
+        return catalog.findById(ProductIdentifier.of(id)).filter(MobileProduct.class::isInstance)
+            .map(MobileProduct.class::cast).orElseThrow(() -> new BusinessException("Không tìm thấy sản phẩm."));
+    }
+    public UniqueInventoryItem stock(MobileProduct p) {
+        return inventory.findByProductIdentifier(p.getId()).orElseThrow(() -> new BusinessException("Sản phẩm chưa có bản ghi tồn kho."));
+    }
+    private Row row(MobileProduct p) {
+        return new Row(p.getId().toString(), p.getSku(), p.getName(), p.getBrand(), p.getWarrantyMonths(),
+                p.getPrice().getNumber().longValueExact(), p.isActive(), stock(p).getQuantity().getAmount().longValueExact());
+    }
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public String create(String actor, String sku, String name, long price, String brand, int warranty) {
+        accounts.require(actor, Accounts.MANAGER); lock.acquire();
+        validate(name, price, brand, warranty);
+        sku = sku == null ? "" : sku.strip().toUpperCase(Locale.ROOT);
+        if (sku.isBlank() || sku.length()>50) throw new BusinessException("Mã SKU không hợp lệ.");
+        final String key = sku;
+        if (catalog.findAll().stream().filter(MobileProduct.class::isInstance).map(MobileProduct.class::cast)
+                .anyMatch(p -> p.getSku().equals(key))) throw new BusinessException("SKU đã tồn tại.");
+        var p = catalog.save(new MobileProduct(sku, name.strip(), Money.of(price,"VND"), brand.strip(), warranty));
+        inventory.save(new UniqueInventoryItem(p, Quantity.of(0)));
+        return p.getId().toString();
+    }
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public void update(String actor, String id, String name, long price, String brand, int warranty, boolean active) {
+        accounts.require(actor, Accounts.MANAGER); lock.acquire(); validate(name,price,brand,warranty);
+        var p = require(id);
+        p.update(name.strip(), Money.of(price,"VND"), brand.strip(), warranty, active);
+        catalog.save(p);
+    }
+    private void validate(String name, long price, String brand, int warranty) {
+        if (name == null || name.isBlank() || name.length()>150 || brand == null || brand.isBlank() || brand.length()>100
+                || price <= 0 || price > 1_000_000_000L || warranty < 0 || warranty > 120)
+            throw new BusinessException("Kiểm tra tên, thương hiệu, giá và thời hạn bảo hành.");
+    }
+}

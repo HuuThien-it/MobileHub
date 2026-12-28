@@ -1,0 +1,8 @@
+package vn.edu.qnu.mobilehub.shared;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+@Controller
+class HomeController {
+    @GetMapping("/") String home(){return "index";}
+    @GetMapping("/login") String login(){return "login";}
+}

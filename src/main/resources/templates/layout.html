@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${title + ' · MobileHub'}">MobileHub</title><link rel="stylesheet" th:href="@{/css/main.css}"></head>
+<body>
+<header th:fragment="nav(manager)" class="topbar">
+  <a class="brand" th:href="@{/products}"><span class="brand-icon">M</span>MobileHub</a>
+  <nav><a th:href="@{/products}">Sản phẩm</a><a th:href="@{/inventory}">Tồn kho</a><a th:unless="${manager}" th:href="@{/cart}">Giỏ hàng</a><a th:href="@{/orders}">Lịch sử bán hàng</a></nav>
+  <div class="account"><span th:text="${manager?'Quản lý':'Nhân viên'}"></span><form th:action="@{/logout}" method="post"><button class="secondary">Đăng xuất</button></form></div>
+</header>
+<div th:fragment="messages" class="messages"><p th:if="${success}" class="success" th:text="${success}"></p><p th:if="${error}" class="error" th:text="${error}"></p></div>
+</body></html>

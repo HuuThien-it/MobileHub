@@ -46,3 +46,9 @@ bin/
 .DS_Store
 Thumbs.db
 
+
+# Local MobileHub data
+data/
+*.mv.db
+*.trace.db
+.attach_pid*

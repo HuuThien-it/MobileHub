@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>20</x>
+      <y>12</y>
+      <w>860</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>UML-08A – Thiết kế tài khoản
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>25</x>
+      <y>102</y>
+      <w>253</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>FoundationSecurity
+--
+securityFilterChain()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>338</x>
+      <y>80</y>
+      <w>287</w>
+      <h>124</h>
+    </coordinates>
+    <panel_attributes>Accounts
+--
+get(username)
+require(username, role)
+isManager(username)</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>326</x>
+      <y>295</y>
+      <w>311</w>
+      <h>124</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
+UserAccountManagement
+--
+findByUsername()
+create()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>328</x>
+      <y>510</y>
+      <w>306</w>
+      <h>102</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
+UserAccount
+--
+username, roles, enabled</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>685</x>
+      <y>102</y>
+      <w>200</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>DemoAccounts
+--
+sampleUsers()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>169</x>
+      <y>168</y>
+      <w>257</w>
+      <h>149</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+UserDetailsService tích hợp</panel_attributes>
+    <additional_attributes>13;14;39;47;72;90;72;90;72;90;107;104;149;121</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>468</x>
+      <y>190</y>
+      <w>33</w>
+      <h>117</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>13;14;13;38;13;65;13;89</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>468</x>
+      <y>405</y>
+      <w>41</w>
+      <h>132</h>
+    </coordinates>
+    <panel_attributes>lt=-
+quản lý</panel_attributes>
+    <additional_attributes>13;14;13;43;13;77;13;104</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>567</x>
+      <y>168</y>
+      <w>182</w>
+      <h>146</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>162;14;121;43;63;84;13;118</additional_attributes>
+  </element>
+</diagram>

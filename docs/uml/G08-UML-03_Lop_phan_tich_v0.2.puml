@@ -1,0 +1,49 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+title UML-03 – Sơ đồ lớp phân tích
+top to bottom direction
+class "Người dùng" as User {
+  tên đăng nhập
+  vai trò
+}
+class "Sản phẩm" as Product {
+  SKU, tên, thương hiệu
+  giá bán, bảo hành
+  trạng thái kinh doanh
+}
+class "Tồn kho" as Stock {
+  số lượng
+}
+class "Phiếu nhập" as Receipt {
+  số lượng, thời điểm
+}
+class "Giỏ hàng" as Cart {
+}
+class "Dòng giỏ" as CartLine {
+  số lượng
+}
+class "Đơn hàng" as Order {
+  mã, thời điểm, trạng thái
+  tổng tiền
+}
+class "Dòng đơn hàng" as Line {
+  tên, số lượng
+  đơn giá tại lúc bán
+}
+User "1" -- "0..*" Cart : lập
+User "1" -- "0..*" Order : bán
+User "1" -- "0..*" Receipt : nhập
+Product "1" -- "1" Stock : có
+Product "1" -- "0..*" Receipt : được nhập
+Cart "1" *-- "0..*" CartLine
+CartLine "0..*" -- "1" Product
+Order "1" *-- "1..*" Line
+Line "0..*" -- "1" Product
+@enduml

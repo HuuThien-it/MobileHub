@@ -1,0 +1,37 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+title UML-09 – Kiến trúc thành phần
+top to bottom direction
+component "Giao diện Thymeleaf" as Web
+component "account / security" as A
+component "catalog" as P
+component "inventory" as I
+component "sales" as S
+component "order / history" as H
+component "Salespoint Framework\nCatalog · Inventory · Orders · User Accounts" as SP
+database "Cơ sở dữ liệu H2 / MySQL" as DB
+Web ..> A
+Web ..> P
+Web ..> I
+Web ..> S
+Web ..> H
+A ..> SP
+P ..> SP
+I ..> SP
+S ..> SP
+H ..> SP
+I ..> P
+S ..> P
+S ..> A
+H ..> A
+SP ..> DB
+I ..> DB : phiếu nhập
+S ..> DB : mã yêu cầu
+@enduml

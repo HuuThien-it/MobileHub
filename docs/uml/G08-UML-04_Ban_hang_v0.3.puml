@@ -1,0 +1,52 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+hide footbox
+skinparam responseMessageBelowArrow true
+title UML-04 – Bán hàng (UC-06, UC-07)
+actor "Nhân viên" as S
+boundary "Giao diện / Controller" as V
+control "CartService" as C
+control "CheckoutService" as Q
+entity "ProductService / Tồn kho" as P
+entity "OrderManagement" as O
+S -> V : Tìm kiếm, chọn sản phẩm
+V -> P : Tra cứu tên / SKU
+P --> V : Danh sách sản phẩm
+S -> V : Thêm hoặc đổi số lượng
+V -> C : change(cart, id, quantity)
+C -> P : Kiểm tra sản phẩm và tồn
+P --> C : Kết quả
+V -> C : quote(cart)
+C --> V : Báo giá VND
+V --> S : Hiển thị tổng tiền
+S -> V : Xác nhận thanh toán mô phỏng
+V -> Q : confirm(actor, requestId, quote)
+Q -> Q : Kiểm quyền, giữ khóa DB, kiểm mã yêu cầu
+alt Mã yêu cầu đã hoàn tất
+Q --> V : Trả lại mã đơn cũ
+else Yêu cầu mới
+Q -> P : Kiểm tra lại giá, tồn và trạng thái
+Q -> Q : Kiểm tra thanh toán mô phỏng
+alt Dữ liệu không hợp lệ / thanh toán thất bại
+Q --> V : Từ chối, giữ giỏ
+else Hợp lệ
+Q -> O : save(order), payOrder(order)
+Q -> O : completeOrder(order)
+O -> P : OrderCompleted: giảm tồn một lần
+Q -> Q : Lưu mã yêu cầu; kết thúc transaction
+alt Commit thành công
+Q --> V : Mã đơn hàng
+V --> S : Xóa giỏ; mở chi tiết đơn
+else Lỗi giao dịch
+Q --> V : Rollback; giữ giỏ
+end
+end
+end
+@enduml

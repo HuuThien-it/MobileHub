@@ -1,0 +1,246 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>20</x>
+      <y>12</y>
+      <w>1709</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>UML-08E – Thiết kế xác nhận bán
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>570</x>
+      <y>80</y>
+      <w>202</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>SalesController
+--
+checkout()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>445</x>
+      <y>235</y>
+      <w>452</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>CheckoutService
+--
+confirm(actor, requestId, quote, failure)</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>25</x>
+      <y>433</y>
+      <w>141</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>Accounts</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>225</x>
+      <y>433</y>
+      <w>147</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>StoreLock</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>431</x>
+      <y>433</y>
+      <w>200</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>ProductService</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>690</x>
+      <y>422</y>
+      <w>244</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>PaymentSimulation
+--
+accept(failure)</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>994</x>
+      <y>422</y>
+      <w>297</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>SaleRequest
+--
+actor, requestId, orderId</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1351</x>
+      <y>389</y>
+      <w>269</w>
+      <h>146</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
+OrderManagement
+--
+save(order)
+payOrder(order)
+completeOrder(order)</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1239</x>
+      <y>626</y>
+      <w>216</w>
+      <h>146</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
+Order
+--
+getTotal()
+addOrderLine()
+addChargeLine()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1514</x>
+      <y>659</y>
+      <w>219</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
+UniqueInventory</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>658</x>
+      <y>146</y>
+      <w>33</w>
+      <h>101</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>13;14;13;32;13;54;13;73</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>133</x>
+      <y>300</y>
+      <w>397</w>
+      <h>152</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>377;14;239;47;63;89;63;89;63;89;38;107;13;124</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>338</x>
+      <y>300</y>
+      <w>262</w>
+      <h>152</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>242;14;164;47;64;89;64;89;64;89;39;107;13;124</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>548</x>
+      <y>300</y>
+      <w>114</w>
+      <h>149</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>94;14;70;45;37;90;13;121</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>688</x>
+      <y>300</y>
+      <w>106</w>
+      <h>138</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>13;14;34;42;63;79;86;110</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>757</x>
+      <y>300</y>
+      <w>295</w>
+      <h>144</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>13;14;98;47;207;89;207;89;207;89;239;102;275;116</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>878</x>
+      <y>300</y>
+      <w>479</w>
+      <h>124</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>13;14;201;47;443;89;443;89;443;89;449;92;459;96</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1376</x>
+      <y>521</y>
+      <w>95</w>
+      <h>133</h>
+    </coordinates>
+    <panel_attributes>lt=-
+quản lý</panel_attributes>
+    <additional_attributes>67;14;50;43;30;76;13;105</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1515</x>
+      <y>521</y>
+      <w>135</w>
+      <h>153</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+OrderCompleted</panel_attributes>
+    <additional_attributes>13;14;34;50;59;93;79;125</additional_attributes>
+  </element>
+</diagram>
