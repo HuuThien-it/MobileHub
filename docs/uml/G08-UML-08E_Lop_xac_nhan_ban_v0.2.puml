@@ -25,19 +25,28 @@ class "PaymentSimulation" as Pay {
   accept(failure)
 }
 class "SaleRequest" as R {
-  actor, requestId, orderId
+  id, actor, requestId, orderId
+  quoteFingerprint
+  getOrderId(), matches(fingerprint)
+}
+class "QuoteFingerprint" as F {
+  of(quote): String
+}
+class "CartService.Quote" as Q {
+  id, lines, total
+}
+class "EntityManager" as E {
+  createQuery(), persist(), flush()
 }
 class "OrderManagement" as O <<Salespoint>> {
-  save(order)
-  payOrder(order)
+  save(order), payOrder(order)
   completeOrder(order)
 }
 class "Order" as Order <<Salespoint>> {
-  getTotal()
-  addOrderLine()
+  getTotal(), addOrderLine()
   addChargeLine()
 }
-class "UniqueInventory" as I <<Salespoint>> {
+class "InventoryOrderEventListener" as I <<Salespoint>> {
 }
 V ..> S
 S ..> A
@@ -45,6 +54,10 @@ S ..> K
 S ..> P
 S ..> Pay
 S ..> R
+S ..> F
+S ..> Q
+F ..> Q
+S ..> E
 S ..> O
 O -- Order : quản lý
 O ..> I : OrderCompleted

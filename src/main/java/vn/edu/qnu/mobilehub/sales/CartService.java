@@ -14,13 +14,15 @@ public class CartService {
     public record Quote(String id, List<Line> lines, long total) {}
     @Transactional(readOnly=true)
     public void change(Cart cart, String id, int quantity, boolean add) {
-        if (quantity <= 0 || quantity > 1_000_000) throw new BusinessException("Số lượng phải là số nguyên dương.");
-        int next = add ? Math.addExact(cart.items().getOrDefault(id,0),quantity) : quantity;
+        if (quantity <= 0 || quantity > Cart.MAX_QUANTITY_PER_PRODUCT) throw new BusinessException("Số lượng phải từ 1 đến 1.000.000.");
+        long next = add ? (long) cart.items().getOrDefault(id,0) + quantity : quantity;
+        if (next > Cart.MAX_QUANTITY_PER_PRODUCT)
+            throw new BusinessException("Tổng số lượng mỗi sản phẩm không được vượt 1.000.000.");
         var p = products.require(id);
         if (!p.isActive() || products.stock(p).getQuantity().getAmount().longValueExact() < next)
             throw new BusinessException("Sản phẩm ngừng bán hoặc không đủ tồn kho.");
         if (!cart.items().containsKey(id) && cart.items().size()>=100) throw new BusinessException("Giỏ quá nhiều dòng.");
-        cart.put(id,next);
+        cart.put(id, (int) next);
     }
     @Transactional(readOnly=true)
     public Quote quote(Cart cart) {
@@ -31,7 +33,7 @@ public class CartService {
             if (!p.isActive()) throw new BusinessException("Có sản phẩm ngừng kinh doanh, hãy xóa khỏi giỏ.");
             long price=p.getPrice().getNumber().longValueExact();
             int quantity=entry.getValue();
-            if (price<=0 || quantity<=0) throw new BusinessException("Giá hoặc số lượng không hợp lệ.");
+            if (price<=0 || quantity<=0 || quantity>Cart.MAX_QUANTITY_PER_PRODUCT) throw new BusinessException("Giá hoặc số lượng không hợp lệ.");
             long subtotal=Math.multiplyExact(price,quantity);
             total=Math.addExact(total,subtotal);
             lines.add(new Line(entry.getKey(),p.getName(),quantity,price,subtotal));

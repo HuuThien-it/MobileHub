@@ -13,17 +13,35 @@ title UML-06 – Nhập hàng (UC-05)
 actor "Quản lý" as M
 boundary "InventoryController" as V
 control "InventoryService" as S
+control "ProductService" as P
+entity "UniqueInventoryItem" as T
 entity "UniqueInventory" as I
-entity "StockReceipt" as R
+entity "EntityManager" as R
 M -> V : Chọn sản phẩm, số lượng
+V -> V : Đọc số nguyên; báo lỗi nếu sai
 V -> S : replenish(actor, requestId, id, qty)
-S -> S : Kiểm quyền, khóa DB, kiểm mã yêu cầu
-alt Dữ liệu sai
-S --> V : Từ chối; tồn không đổi
-else Yêu cầu hợp lệ
-S -> I : increaseQuantity(qty), save(item)
-S -> R : Lưu phiếu nhập
-S -> S : Commit hoặc rollback toàn bộ
-S --> V : Kết quả; tồn mới nếu thành công
+S -> S : Kiểm quyền MANAGER; khóa DB; kiểm lượng/mã
+S -> R : find(StockReceipt, requestId)
+S -> P : require(id); stock(product)
+alt Mã đã sử dụng
+alt Trùng người, sản phẩm và lượng
+S --> V : Tồn hiện tại; không nhập lại
+else Nội dung khác
+S --> V : Từ chối yêu cầu
+end
+else Mã mới
+alt Sản phẩm ngừng bán / dữ liệu sai
+S --> V : Thông báo lỗi
+else Hợp lệ
+S -> T : increaseQuantity(qty)
+S -> I : save(item)
+S -> R : persist(StockReceipt)
+alt Commit thành công
+S --> V : Tồn mới
+V --> M : Mã phiếu + tồn mới
+else Lỗi giao dịch
+S --> V : Rollback phiếu và tồn
+end
+end
 end
 @enduml

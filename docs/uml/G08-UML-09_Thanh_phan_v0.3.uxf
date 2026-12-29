@@ -6,7 +6,7 @@
     <coordinates>
       <x>20</x>
       <y>12</y>
-      <w>807</w>
+      <w>1399</w>
       <h>45</h>
     </coordinates>
     <panel_attributes>UML-09 – Kiến trúc thành phần
@@ -16,7 +16,7 @@ bg=white</panel_attributes>
   <element>
     <id>UMLComponent</id>
     <coordinates>
-      <x>273</x>
+      <x>741</x>
       <y>80</y>
       <w>258</w>
       <h>57</h>
@@ -27,8 +27,8 @@ bg=white</panel_attributes>
   <element>
     <id>UMLComponent</id>
     <coordinates>
-      <x>118</x>
-      <y>345</y>
+      <x>876</x>
+      <y>477</y>
       <w>230</w>
       <h>57</h>
     </coordinates>
@@ -38,7 +38,7 @@ bg=white</panel_attributes>
   <element>
     <id>UMLComponent</id>
     <coordinates>
-      <x>528</x>
+      <x>537</x>
       <y>345</y>
       <w>122</w>
       <h>57</h>
@@ -49,7 +49,7 @@ bg=white</panel_attributes>
   <element>
     <id>UMLComponent</id>
     <coordinates>
-      <x>679</x>
+      <x>313</x>
       <y>212</y>
       <w>146</w>
       <h>57</h>
@@ -60,7 +60,7 @@ bg=white</panel_attributes>
   <element>
     <id>UMLComponent</id>
     <coordinates>
-      <x>25</x>
+      <x>820</x>
       <y>212</y>
       <w>100</w>
       <h>57</h>
@@ -71,8 +71,8 @@ bg=white</panel_attributes>
   <element>
     <id>UMLComponent</id>
     <coordinates>
-      <x>305</x>
-      <y>212</y>
+      <x>1202</x>
+      <y>345</y>
       <w>193</w>
       <h>57</h>
     </coordinates>
@@ -82,75 +82,75 @@ bg=white</panel_attributes>
   <element>
     <id>UMLComponent</id>
     <coordinates>
-      <x>188</x>
-      <y>494</y>
+      <x>295</x>
+      <y>477</y>
+      <w>237</w>
+      <h>57</h>
+    </coordinates>
+    <panel_attributes>shared / StoreLock</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>548</x>
+      <y>610</y>
       <w>499</w>
       <h>80</h>
     </coordinates>
-    <panel_attributes>Salespoint Framework
+    <panel_attributes>Salespoint 10.1.0
 Catalog · Inventory · Orders · User Accounts</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>284</x>
-      <y>648</y>
-      <w>306</w>
+      <x>431</x>
+      <y>765</y>
+      <w>340</w>
       <h>79</h>
     </coordinates>
     <panel_attributes>&lt;&lt;database&gt;&gt;
-Cơ sở dữ liệu H2 / MySQL</panel_attributes>
+CSDL H2 (kiểm thử) / MySQL</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>231</x>
+      <x>927</x>
       <y>124</y>
-      <w>157</w>
-      <h>234</h>
+      <w>517</w>
+      <h>379</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>137;14;100;44;44;89;44;89;44;89;26;159;13;206</additional_attributes>
+    <additional_attributes>13;14;90;44;204;89;204;89;204;89;497;221;497;221;497;221;497;279;497;279;497;279;321;320;193;351</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>422</x>
+      <x>625</x>
       <y>124</y>
-      <w>170</w>
-      <h>235</h>
+      <w>237</w>
+      <h>238</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;50;44;105;89;105;89;105;89;132;160;150;207</additional_attributes>
+    <additional_attributes>217;14;168;61;69;157;13;210</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>488</x>
-      <y>124</y>
-      <w>222</w>
-      <h>110</h>
+      <x>460</x>
+      <y>123</y>
+      <w>301</w>
+      <h>113</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;76;31;146;51;146;51;146;51;174;66;202;82</additional_attributes>
+    <additional_attributes>281;14;198;31;105;51;105;51;105;51;59;68;13;85</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>114</x>
-      <y>124</y>
-      <w>209</w>
-      <h>108</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>189;14;126;31;56;51;56;51;56;51;35;65;13;80</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>389</x>
+      <x>857</x>
       <y>124</y>
       <w>33</w>
       <h>102</h>
@@ -161,135 +161,213 @@ Cơ sở dữ liệu H2 / MySQL</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>255</x>
-      <y>388</y>
-      <w>140</w>
-      <h>124</h>
+      <x>902</x>
+      <y>123</y>
+      <w>360</w>
+      <h>242</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;42;37;85;69;120;96</additional_attributes>
+    <additional_attributes>13;14;91;62;253;161;340;214</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>472</x>
-      <y>388</y>
-      <w>110</w>
-      <h>122</h>
+      <x>850</x>
+      <y>521</y>
+      <w>123</w>
+      <h>108</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>90;14;69;36;39;67;13;94</additional_attributes>
+    <additional_attributes>103;14;78;33;43;58;13;80</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>622</x>
-      <y>256</y>
-      <w>116</w>
-      <h>107</h>
+      <x>646</x>
+      <y>381</y>
+      <w>267</w>
+      <h>119</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>96;14;72;33;39;59;13;79</additional_attributes>
+    <additional_attributes>13;14;76;35;174;67;247;91</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>510</x>
+      <x>452</x>
+      <y>389</y>
+      <w>127</w>
+      <h>108</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>107;14;79;33;43;59;13;80</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>605</x>
+      <y>389</y>
+      <w>175</w>
+      <h>237</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>13;14;52;68;136;184;136;184;136;184;144;196;155;209</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>394</x>
       <y>257</y>
-      <w>250</w>
-      <h>258</h>
+      <w>487</w>
+      <h>249</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>230;14;209;60;170;146;170;146;170;146;83;193;13;230</additional_attributes>
+    <additional_attributes>13;14;48;60;113;146;113;146;113;146;324;190;467;221</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>531</x>
+      <x>418</x>
       <y>256</y>
-      <w>276</w>
-      <h>415</h>
+      <w>142</w>
+      <h>109</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>13;14;42;31;73;51;73;51;73;51;97;65;122;81</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>375</x>
+      <y>257</y>
+      <w>53</w>
+      <h>234</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>13;14;17;60;25;146;25;146;25;146;29;178;33;206</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>252</x>
+      <y>256</y>
+      <w>371</w>
+      <h>379</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>120;14;88;76;13;221;13;221;13;221;13;279;13;279;13;279;199;318;351;351</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>12</x>
+      <y>255</y>
+      <w>477</w>
+      <h>536</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
 phiếu nhập</panel_attributes>
-    <additional_attributes>228;14;232;31;236;51;236;51;236;51;236;52;236;52;236;52;186;317;186;317;186;317;92;355;13;387</additional_attributes>
+    <additional_attributes>301;14;195;52;13;117;13;117;13;117;13;117;13;396;13;396;266;463;437;508</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>95</x>
+      <x>877</x>
       <y>256</y>
-      <w>112</w>
-      <h>107</h>
+      <w>118</w>
+      <h>235</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;36;33;67;58;92;79</additional_attributes>
+    <additional_attributes>13;14;25;31;39;51;39;51;39;51;76;149;98;207</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>112</x>
-      <y>241</y>
-      <w>421</w>
-      <h>140</h>
+      <x>648</x>
+      <y>250</y>
+      <w>192</w>
+      <h>116</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;103;37;294;85;401;112</additional_attributes>
+    <additional_attributes>172;14;128;33;69;57;69;57;69;57;42;72;13;88</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>64</x>
-      <y>257</y>
-      <w>275</w>
-      <h>260</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;17;60;24;146;24;146;24;146;154;194;255;232</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>53</x>
+      <x>488</x>
       <y>256</y>
-      <w>317</w>
-      <h>415</h>
+      <w>371</w>
+      <h>244</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>351;14;298;60;199;146;199;146;199;146;93;186;13;216</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>794</x>
+      <y>256</y>
+      <w>91</w>
+      <h>367</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>71;14;59;80;29;251;13;339</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>751</x>
+      <y>256</y>
+      <w>424</w>
+      <h>535</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
 mã yêu cầu</panel_attributes>
-    <additional_attributes>18;14;16;31;13;51;13;51;13;51;13;52;13;52;13;52;16;146;16;146;16;146;26;201;26;201;26;201;104;317;104;317;104;317;198;355;277;387</additional_attributes>
+    <additional_attributes>159;14;184;31;212;51;212;51;212;51;384;221;384;221;384;221;384;279;384;279;384;279;325;433;325;433;325;433;151;475;13;507</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>267</x>
-      <y>256</y>
+      <x>1057</x>
+      <y>388</y>
+      <w>197</w>
+      <h>111</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>177;14;129;34;64;62;13;83</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>981</x>
+      <y>389</y>
+      <w>373</w>
+      <h>246</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>327;14;338;44;353;89;353;89;353;89;353;146;353;146;353;146;166;186;13;218</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>404</x>
+      <y>521</y>
+      <w>164</w>
+      <h>263</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+khóa hàng</panel_attributes>
+    <additional_attributes>13;14;18;65;29;168;29;168;29;168;82;204;128;235</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>649</x>
+      <y>676</y>
       <w>119</w>
-      <h>107</h>
+      <h>108</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>99;14;74;33;40;59;13;79</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>392</x>
-      <y>256</y>
-      <w>58</w>
-      <h>250</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;19;62;31;161;38;222</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>424</x>
-      <y>560</y>
-      <w>33</w>
-      <h>102</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;13;32;13;54;13;74</additional_attributes>
+    <additional_attributes>99;14;73;34;40;59;13;80</additional_attributes>
   </element>
 </diagram>

@@ -1,0 +1,158 @@
+package vn.edu.qnu.mobilehub;
+
+import java.util.List;
+import java.util.UUID;
+import jakarta.persistence.EntityManager;
+import org.junit.jupiter.api.*;
+import org.salespointframework.useraccount.UserAccountManagement;
+import org.salespointframework.useraccount.Password.UnencryptedPassword;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.mock.web.MockHttpSession;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.support.TransactionTemplate;
+import vn.edu.qnu.mobilehub.account.Accounts;
+import vn.edu.qnu.mobilehub.catalog.ProductService;
+import vn.edu.qnu.mobilehub.inventory.InventoryService;
+import vn.edu.qnu.mobilehub.order.HistoryService;
+import vn.edu.qnu.mobilehub.sales.*;
+import vn.edu.qnu.mobilehub.shared.BusinessException;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.hamcrest.Matchers.containsString;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+class SalesInventoryRegressionTest {
+    @Autowired UserAccountManagement users;
+    @Autowired ProductService products;
+    @Autowired InventoryService inventory;
+    @Autowired CartService carts;
+    @Autowired CheckoutService checkout;
+    @Autowired HistoryService history;
+    @Autowired TransactionTemplate tx;
+    @Autowired EntityManager em;
+    @Autowired MockMvc mvc;
+    String manager, staff;
+
+    static String id() { return UUID.randomUUID().toString(); }
+
+    @BeforeEach void accounts() {
+        manager = "manager-" + id(); staff = "staff-" + id();
+        users.create(manager, UnencryptedPassword.of("Regression-test-only!"), Accounts.MANAGER);
+        users.create(staff, UnencryptedPassword.of("Regression-test-only!"), Accounts.STAFF);
+    }
+
+    String product(long stock) {
+        String p = products.create(manager, "SKU-" + id(), "Điện thoại thử", 100000, "MobileHub", 12);
+        if (stock > 0) inventory.replenish(manager, id(), p, stock);
+        return p;
+    }
+
+    long stock(String p) {
+        return products.search("", true).stream().filter(x -> x.id().equals(p)).findFirst().orElseThrow().stock();
+    }
+
+    @Test void cumulativeQuantityLimitPreservesCart() {
+        String p = product(Cart.MAX_QUANTITY_PER_PRODUCT);
+        inventory.replenish(manager, id(), p, 1);
+        Cart c = new Cart();
+        carts.change(c, p, Cart.MAX_QUANTITY_PER_PRODUCT, true);
+        assertThrows(BusinessException.class, () -> carts.change(c, p, 1, true));
+        assertEquals(Cart.MAX_QUANTITY_PER_PRODUCT, c.items().get(p));
+        assertEquals(100000L * Cart.MAX_QUANTITY_PER_PRODUCT, carts.quote(c).total());
+        assertThrows(BusinessException.class, () -> c.put(p, Cart.MAX_QUANTITY_PER_PRODUCT + 1));
+        assertEquals(Cart.MAX_QUANTITY_PER_PRODUCT + 1L, stock(p));
+    }
+
+    @Test void successfulTokenRejectsDifferentPayloadAndReplaysIdentically() {
+        String p = product(5);
+        Cart c = new Cart(); carts.change(c, p, 2, true);
+        var q = carts.quote(c);
+        String order = checkout.confirm(staff, q.id(), q, false);
+        assertEquals(order, checkout.confirm(staff, q.id(), q, false));
+        assertEquals(order, checkout.confirm(staff, q.id(), null, false));
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff, q.id(), q, true));
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff, q.id(), null, true));
+        var l = q.lines().getFirst();
+        var changed = new CartService.Quote(q.id(), List.of(new CartService.Line(l.id(), l.name(), 1, l.unitPrice(), l.unitPrice())), l.unitPrice());
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff, q.id(), changed, false));
+        assertEquals(3, stock(p));
+        assertEquals(1, history.list(staff).size());
+    }
+
+    @Test void receiptRollbackAndRetryAreAtomic() {
+        String p = product(0); String request = id();
+        int before = inventory.receipts(manager).size();
+        assertThrows(IllegalStateException.class, () -> tx.executeWithoutResult(s -> {
+            inventory.replenish(manager, request, p, 3);
+            em.flush();
+            throw new IllegalStateException("Rollback sau khi ghi phiếu");
+        }));
+        assertEquals(0, stock(p));
+        assertEquals(before, inventory.receipts(manager).size());
+        assertEquals(3, inventory.replenish(manager, request, p, 3));
+        assertEquals(3, inventory.replenish(manager, request, p, 3));
+        assertThrows(BusinessException.class, () -> inventory.replenish(manager, request, p, 4));
+        assertEquals(before + 1, inventory.receipts(manager).size());
+        assertEquals(3, stock(p));
+    }
+
+    @Test void invalidQuantitiesRedirectAndPreserveInventoryAndCart() throws Exception {
+        String p = product(5); var session = new MockHttpSession();
+        int before = inventory.receipts(manager).size();
+        mvc.perform(post("/cart/change").with(user(staff).roles("STAFF")).with(csrf()).session(session)
+                .param("id", p).param("quantity", "2")).andExpect(redirectedUrl("/cart"));
+        for (String bad : List.of("1.5", "", "-1", "1000001", "999999999999999999999")) {
+            mvc.perform(post("/manage/inventory/replenish").with(user(manager).roles("MANAGER")).with(csrf())
+                    .param("id", p).param("requestId", id()).param("quantity", bad))
+                    .andExpect(redirectedUrl("/inventory")).andExpect(flash().attributeExists("error"));
+            mvc.perform(post("/cart/change").with(user(staff).roles("STAFF")).with(csrf()).session(session)
+                    .param("id", p).param("quantity", bad))
+                    .andExpect(redirectedUrl("/cart")).andExpect(flash().attributeExists("error"));
+        }
+        assertEquals(2, ((Cart) session.getAttribute("cart")).items().get(p));
+        assertEquals(before, inventory.receipts(manager).size());
+        assertEquals(5, stock(p));
+    }
+
+    @Test void oldCheckoutReplayDoesNotClearNewCart() throws Exception {
+        String p = product(5); var session = new MockHttpSession();
+        mvc.perform(post("/cart/change").with(user(staff).roles("STAFF")).with(csrf()).session(session)
+                .param("id", p).param("quantity", "1")).andExpect(redirectedUrl("/cart"));
+        mvc.perform(get("/cart").with(user(staff).roles("STAFF")).session(session)).andExpect(status().isOk());
+        var old = (CartService.Quote) session.getAttribute("quote");
+        var response = mvc.perform(post("/cart/checkout").with(user(staff).roles("STAFF")).with(csrf()).session(session)
+                .param("requestId", old.id())).andExpect(status().is3xxRedirection()).andReturn().getResponse();
+        String url = response.getRedirectedUrl(); assertTrue(url.startsWith("/orders/"));
+        mvc.perform(post("/cart/change").with(user(staff).roles("STAFF")).with(csrf()).session(session)
+                .param("id", p).param("quantity", "2")).andExpect(redirectedUrl("/cart"));
+        mvc.perform(get("/cart").with(user(staff).roles("STAFF")).session(session)).andExpect(status().isOk());
+        var next = (CartService.Quote) session.getAttribute("quote");
+        mvc.perform(post("/cart/checkout").with(user(staff).roles("STAFF")).with(csrf()).session(session)
+                .param("requestId", old.id())).andExpect(redirectedUrl(url));
+        assertEquals(next.id(), ((CartService.Quote) session.getAttribute("quote")).id());
+        assertEquals(2, ((Cart) session.getAttribute("cart")).items().get(p));
+        assertEquals(4, stock(p));
+    }
+
+    @Test void receiptCodeVisibleOnlyToManager() throws Exception {
+        String p = product(0); String request = id();
+        mvc.perform(post("/manage/inventory/replenish").with(user(manager).roles("MANAGER")).with(csrf())
+                .param("id", p).param("requestId", request).param("quantity", "2"))
+                .andExpect(redirectedUrl("/inventory")).andExpect(flash().attribute("success", containsString(request)));
+        mvc.perform(get("/inventory").with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk()).andExpect(content().string(containsString(request)));
+        mvc.perform(get("/inventory").with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.not(containsString(request))));
+        mvc.perform(post("/manage/inventory/replenish").with(user(staff).roles("STAFF")).with(csrf())
+                .param("id", p).param("requestId", id()).param("quantity", "2")).andExpect(status().isForbidden());
+        assertEquals(2, stock(p));
+    }
+}

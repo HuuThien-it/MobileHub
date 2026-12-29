@@ -28,11 +28,13 @@ class InventoryController {
         return "inventory";
     }
     @PostMapping("/manage/inventory/replenish")
-    String replenish(@RequestParam String id,@RequestParam String requestId,@RequestParam long quantity,
+    String replenish(@RequestParam String id,@RequestParam String requestId,@RequestParam(defaultValue="") String quantity,
           Principal user,RedirectAttributes flash) {
-        try { long newStock=inventory.replenish(user.getName(),requestId,id,quantity);
-              flash.addFlashAttribute("success","Nhập hàng thành công. Tồn hiện tại: "+newStock); }
+        try { long newStock=inventory.replenish(user.getName(),requestId,id,Long.parseLong(quantity));
+              flash.addFlashAttribute("success","Nhập hàng thành công. Mã phiếu: "+requestId+". Tồn hiện tại: "+newStock); }
+        catch(NumberFormatException e){flash.addFlashAttribute("error","Số lượng nhập phải là số nguyên từ 1 đến 1.000.000.");}
         catch(BusinessException e){flash.addFlashAttribute("error",e.getMessage());}
+        catch(org.springframework.dao.DataAccessException e){flash.addFlashAttribute("error","Không hoàn tất nhập hàng. Vui lòng thử lại.");}
         return "redirect:/inventory";
     }
 }

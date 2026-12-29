@@ -15,8 +15,9 @@ component "catalog" as P
 component "inventory" as I
 component "sales" as S
 component "order / history" as H
-component "Salespoint Framework\nCatalog · Inventory · Orders · User Accounts" as SP
-database "Cơ sở dữ liệu H2 / MySQL" as DB
+component "shared / StoreLock" as K
+component "Salespoint 10.1.0\nCatalog · Inventory · Orders · User Accounts" as SP
+database "CSDL H2 (kiểm thử) / MySQL" as DB
 Web ..> A
 Web ..> P
 Web ..> I
@@ -29,9 +30,15 @@ S ..> SP
 H ..> SP
 I ..> P
 S ..> P
+P ..> A
+I ..> A
 S ..> A
 H ..> A
+P ..> K
+I ..> K
+S ..> K
 SP ..> DB
+K ..> DB : khóa hàng
 I ..> DB : phiếu nhập
 S ..> DB : mã yêu cầu
 @enduml

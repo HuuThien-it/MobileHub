@@ -30,11 +30,12 @@ class SalesController {
         return "cart";
     }
     @PostMapping("/change")
-    String change(@RequestParam String id,@RequestParam int quantity,@RequestParam(defaultValue="false") boolean add,
+    String change(@RequestParam String id,@RequestParam(defaultValue="") String quantity,@RequestParam(defaultValue="false") boolean add,
                 @RequestParam(defaultValue="false") boolean fromProducts,HttpSession session,RedirectAttributes flash){
         synchronized(session){
-            try {carts.change(cart(session),id,quantity,add);session.removeAttribute("quote");
+            try {carts.change(cart(session),id,Integer.parseInt(quantity),add);session.removeAttribute("quote");
               flash.addFlashAttribute("success","Đã cập nhật giỏ hàng.");}
+            catch(NumberFormatException e){flash.addFlashAttribute("error","Số lượng phải là số nguyên từ 1 đến 1.000.000.");}
             catch(BusinessException e){flash.addFlashAttribute("error",e.getMessage());}
         }
         return fromProducts?"redirect:/products":"redirect:/cart";
@@ -50,7 +51,9 @@ class SalesController {
         synchronized(session){
             try {
                 var quote=(CartService.Quote)session.getAttribute("quote");
-                String id=checkout.confirm(seller.getName(),requestId,quote,simulateFailure);
+                // Một lần gửi lại mã cũ không được sử dụng hoặc xóa báo giá mới.
+                var submittedQuote = quote!=null && requestId.equals(quote.id()) ? quote : null;
+                String id=checkout.confirm(seller.getName(),requestId,submittedQuote,simulateFailure);
                 if(quote!=null && requestId.equals(quote.id())){cart(session).clear();session.removeAttribute("quote");}
                 flash.addFlashAttribute("success","Bán hàng thành công.");
                 return "redirect:/orders/"+id;
