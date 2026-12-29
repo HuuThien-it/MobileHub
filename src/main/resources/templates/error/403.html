@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Không có quyền truy cập')}"></head>
+<body>
+    <main class="auth">
+        <div class="brand">
+            <span class="brand-icon">M</span>
+            MobileHub
+        </div>
+
+        <h1 style="font-size: 48px; color: #245c56;">403</h1>
+
+        <h2>Không có quyền truy cập</h2>
+
+        <p class="error">
+            Bạn không có quyền thực hiện chức năng này.
+        </p>
+
+        <p class="muted">
+            Vui lòng quay lại trang sản phẩm.
+        </p>
+
+        <a class="button" th:href="@{/products}">
+            Quay lại hệ thống
+        </a>
+    </main>
+</body>
+</html>

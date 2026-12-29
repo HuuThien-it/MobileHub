@@ -1,0 +1,176 @@
+package vn.edu.qnu.mobilehub;
+
+import java.util.List;
+import java.util.UUID;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import org.salespointframework.useraccount.UserAccountManagement;
+import org.salespointframework.useraccount.Password.UnencryptedPassword;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+import vn.edu.qnu.mobilehub.account.Accounts;
+import vn.edu.qnu.mobilehub.order.HistoryService;
+import vn.edu.qnu.mobilehub.catalog.ProductService;
+import vn.edu.qnu.mobilehub.inventory.InventoryService;
+import vn.edu.qnu.mobilehub.sales.Cart;
+import vn.edu.qnu.mobilehub.sales.CartService;
+import vn.edu.qnu.mobilehub.sales.CheckoutService;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+class AccountHistoryTest {
+
+    @Autowired
+    MockMvc mvc;
+
+    @Autowired
+    UserAccountManagement users;
+
+    @Autowired
+    ProductService products;
+
+    @Autowired
+    InventoryService inventory;
+
+    @Autowired
+    CartService carts;
+
+    @Autowired
+    CheckoutService checkout;
+
+    private String manager;
+    private String staff;
+    private String otherStaff;
+
+    private static final String PASSWORD = "Test-only-2026!";
+
+    @BeforeEach
+    void setup() {
+
+        manager = "nhan-manager-" + UUID.randomUUID();
+        staff = "nhan-staff-" + UUID.randomUUID();
+        otherStaff = "nhan-other-" + UUID.randomUUID();
+
+        users.create(manager,
+                UnencryptedPassword.of(PASSWORD),
+                Accounts.MANAGER);
+
+        users.create(staff,
+                UnencryptedPassword.of(PASSWORD),
+                Accounts.STAFF);
+
+        users.create(otherStaff,
+                UnencryptedPassword.of(PASSWORD),
+                Accounts.STAFF);
+    }
+
+    // FR-01: Đăng nhập sai mật khẩu
+    @Test
+    void invalidLogin() throws Exception {
+
+        mvc.perform(formLogin("/login")
+                .user(manager)
+                .password("wrong-password"))
+                .andExpect(unauthenticated())
+                .andExpect(redirectedUrl("/login?error"));
+    }
+
+    // FR-02: Quản lý không được truy cập giỏ hàng
+    @Test
+    void managerCannotAccessCart() throws Exception {
+
+        mvc.perform(get("/cart")
+                .with(user(manager).roles("MANAGER")))
+                .andExpect(status().isForbidden());
+    }
+
+    // FR-12: Hiển thị thông báo khi không tìm thấy đơn
+    @Test
+    void orderNotFound() throws Exception {
+
+        mvc.perform(get("/orders/" + UUID.randomUUID())
+                .with(user(manager).roles("MANAGER")))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/orders"))
+                .andExpect(flash().attribute(
+                        "error", "Không tìm thấy đơn hàng."));
+    }
+
+    // FR-12: Nhân viên không được xem đơn của người khác
+    @Test
+    void staffCannotViewOtherOrder() throws Exception {
+
+        String productId = products.create(
+                manager,
+                "SKU-" + UUID.randomUUID(),
+                "Cáp sạc kiểm thử",
+                100000,
+                "MobileHub",
+                12
+        );
+
+        inventory.replenish(
+                manager,
+                UUID.randomUUID().toString(),
+                productId,
+                5
+        );
+
+        Cart cart = new Cart();
+
+        carts.change(cart, productId, 1, true);
+
+        var quote = carts.quote(cart);
+
+        String orderId = checkout.confirm(
+                staff, quote.id(), quote, false);
+
+        // Nhân viên khác không được xem
+        mvc.perform(get("/orders/" + orderId)
+                .with(user(otherStaff).roles("STAFF")))
+                .andExpect(status().isForbidden());
+
+        // Nhân viên bán hàng được xem đơn của mình
+        mvc.perform(get("/orders/" + orderId)
+                .with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk());
+
+        // Quản lý được xem đơn hàng
+        mvc.perform(get("/orders/" + orderId)
+                .with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk());
+    }
+
+    // FR-12: Kiểm tra định dạng ngày giờ
+    @Test
+    void formatOrderDate() {
+
+        var row = new HistoryService.Row(
+                "order-test",
+                "staff-test",
+                "2026-12-29T15:45:05.666315",
+                250000,
+                List.of()
+        );
+
+        assertEquals(
+                "29/12/2026 15:45:05",
+                row.formattedDate()
+        );
+    }
+}
