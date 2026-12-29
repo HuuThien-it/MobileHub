@@ -2,43 +2,35 @@
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
-skinparam defaultFontSize 14
-skinparam classAttributeIconSize 0
-skinparam dpi 160
-hide empty members
-
-title UML-09 – Kiến trúc thành phần
+skinparam defaultFontSize 16
+skinparam componentStyle uml2
+skinparam dpi 180
+skinparam nodesep 28
+skinparam ranksep 35
+skinparam linetype ortho
+!pragma layout elk
 top to bottom direction
-component "Giao diện Thymeleaf" as Web
-component "account / security" as A
-component "catalog" as P
-component "inventory" as I
-component "sales" as S
-component "order / history" as H
-component "shared / StoreLock" as K
-component "Salespoint 10.1.0\nCatalog · Inventory · Orders · User Accounts" as SP
-database "CSDL H2 (kiểm thử) / MySQL" as DB
-Web ..> A
-Web ..> P
-Web ..> I
-Web ..> S
-Web ..> H
-A ..> SP
-P ..> SP
-I ..> SP
-S ..> SP
-H ..> SP
-I ..> P
-S ..> P
-P ..> A
-I ..> A
-S ..> A
-H ..> A
-P ..> K
-I ..> K
-S ..> K
-SP ..> DB
-K ..> DB : khóa hàng
-I ..> DB : phiếu nhập
-S ..> DB : mã yêu cầu
+title UML-09 - Kiến trúc thành phần MobileHub
+
+component "Giao diện web\nThymeleaf / Spring MVC" as Web
+package "Nghiệp vụ MobileHub (Spring Boot)" as App {
+  component "Tài khoản\n(account)" as A
+  component "Sản phẩm\n(catalog)" as P
+  component "Tồn kho\n(inventory)" as I
+  component "Bán hàng\n(sales)" as S
+  component "Lịch sử đơn\n(order)" as H
+}
+package "Thành phần hỗ trợ và truy xuất dữ liệu" as Infra {
+  component "Dùng chung\nSpring Security / StoreLock" as Shared
+  component "Salespoint 10.1.0\nCatalog / Inventory\nOrder / UserAccount" as SP
+  component "JPA / Hibernate\nEntityManager" as JPA
+  Shared .down.> JPA
+  SP .down.> JPA
+}
+database "Cơ sở dữ liệu\nH2 / MySQL" as DB
+
+Web .down.> App
+App .down.> Infra
+JPA .down.> DB
+caption Phụ thuộc cấp nhóm; chi tiết từng mô-đun xem UML-08A đến UML-08F.
 @enduml
