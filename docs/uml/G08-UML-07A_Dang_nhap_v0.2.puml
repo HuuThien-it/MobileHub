@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+hide footbox
+skinparam responseMessageBelowArrow true
+title UML-07A – Đăng nhập (UC-01)
+actor "Người dùng" as U
+boundary "Trang đăng nhập" as V
+control "Spring Security" as S
+entity "UserAccountManagement" as A
+U -> V : Tên đăng nhập, mật khẩu
+V -> S : POST /login
+S -> A : Tra tài khoản và vai trò
+A --> S : Tài khoản, mật khẩu đã mã hóa
+S -> S : Kiểm tra mật khẩu, trạng thái
+alt Hợp lệ
+S --> V : Tạo phiên; chuyển /products
+else Không hợp lệ
+S --> V : Thông báo đăng nhập sai
+end
+@enduml

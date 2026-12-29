@@ -1,0 +1,43 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+title UML-08F – Thiết kế sản phẩm
+top to bottom direction
+class "ProductController" as V {
+  products(q)
+  create(), update()
+}
+class "ProductService" as S {
+  search(keyword, includeInactive)
+  create(), update(), require()
+}
+class "Accounts" as A {
+}
+class "StoreLock" as K {
+}
+class "Catalog" as C <<Salespoint>> {
+}
+class "Product" as P <<Salespoint>> {
+  name, price
+}
+class "MobileProduct" as M {
+  sku, brand
+  warrantyMonths, active
+  update()
+}
+class "UniqueInventory" as I <<Salespoint>> {
+}
+V ..> S
+S ..> A
+S ..> K
+S ..> C
+S ..> I
+C -- P : quản lý
+M --|> P
+@enduml

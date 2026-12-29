@@ -1,0 +1,56 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+title UML-08C – Thiết kế tồn kho
+top to bottom direction
+class "InventoryController" as V {
+  list()
+  replenish()
+}
+class "InventoryService" as S {
+  replenish(actor, requestId, id, qty)
+  receipts(actor)
+}
+class "ProductService" as P {
+  search(keyword, includeInactive)
+  require(id), stock(product)
+}
+class "Accounts" as A {
+  isManager(username)
+  require(username, role)
+}
+class "StoreLock" as K {
+  acquire()
+}
+class "UniqueInventory" as I <<Salespoint>> {
+  save(item)
+}
+class "UniqueInventoryItem" as T <<Salespoint>> {
+  quantity
+  increaseQuantity(qty)
+}
+class "StockReceipt" as R {
+  id, productId, sku
+  actor, quantity, receivedAt
+}
+class "EntityManager" as E {
+  find(), persist(), createQuery()
+}
+V ..> S
+V ..> P
+V ..> A
+S ..> P
+S ..> A
+S ..> K
+S ..> I
+S ..> T
+S ..> E
+S ..> R : tạo / kiểm trùng
+I -- T : quản lý
+@enduml

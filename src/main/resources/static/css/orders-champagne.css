@@ -1,0 +1,37 @@
+.mh-orders { color:#292622; }
+.mh-orders .page-heading { margin-bottom:24px; gap:16px; flex-wrap:wrap; }
+.mh-orders .page-heading h1 { font-size:clamp(1.65rem,3vw,2.25rem); letter-spacing:-.035em; }
+.mh-orders .mh-orders-panel { background:#fffdf9; border:1px solid #e4dcd0; border-radius:14px; padding:0; overflow:hidden; box-shadow:none; }
+.mh-orders .table-wrap { overflow-x:auto; }
+.mh-orders .mh-orders-table { width:100%; border-collapse:collapse; }
+.mh-orders .mh-orders-table th { background:#f2ede4; color:#51483c; text-align:left; font-size:.8rem; padding:16px 20px; }
+.mh-orders .mh-orders-table td { padding:18px 20px; border-bottom:1px solid #ebe5dc; vertical-align:middle; }
+.mh-orders .mh-orders-table tbody tr:last-child td { border-bottom:0; }
+.mh-orders .mh-orders-table tbody tr:hover { background:#faf8f4; }
+.mh-orders .mh-orders-table td:nth-child(3) { font-variant-numeric:tabular-nums; }
+.mh-orders .mh-orders-table .empty { text-align:center; padding:48px 20px; color:#6d655b; }
+.mh-orders .mono { overflow-wrap:anywhere; }
+.mh-orders .mh-order-link { white-space:nowrap; color:#705a3d; border:1px solid #cfc1ad; border-radius:8px; background:#faf8f4; }
+.mh-orders .mh-order-meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding:24px; margin-bottom:0; background:#faf8f4; border-bottom:1px solid #e4dcd0; }
+.mh-orders .mh-order-meta > div { display:flex; flex-direction:column; gap:8px; padding:16px; background:#fffdf9; border:1px solid #e4dcd0; border-radius:10px; overflow-wrap:anywhere; }
+.mh-orders .mh-order-meta strong { font-size:1.15rem; }
+.mh-orders .mh-order-meta > div:last-child strong { color:#705a3d; font-size:1.4rem; }
+.mh-orders .green { color:#315d42; }
+.mh-orders a:focus-visible { outline:3px solid #8a714d; outline-offset:3px; }
+
+.mh-orders .mh-order-amount {font-variant-numeric:tabular-nums;color:#705a3d;}
+.mh-orders .mh-order-id, .mh-orders .mh-order-name, .mh-orders .mh-order-date {overflow-wrap:anywhere;}
+.mh-orders .mh-order-link:hover {background:#e5daca;color:#292622;}
+.mh-orders .mh-orders-table th,.mh-orders .mh-orders-table td {white-space:normal;}
+@media(max-width:900px) {
+    .mh-orders .mh-order-meta {grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));padding:14px;gap:10px;}
+    .mh-orders .mh-orders-table, .mh-orders .mh-orders-table tbody {display:block;width:100%;min-width:0;}
+    .mh-orders .mh-orders-table thead {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;}
+    .mh-orders .mh-orders-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:15px 13px;border-bottom:1px solid #e4dcd0;}
+    .mh-orders .mh-orders-table tbody tr:last-child {border-bottom:0;}
+    .mh-orders .mh-orders-table tbody td {display:block;min-width:0;padding:0;border:0;white-space:normal;overflow-wrap:anywhere;}
+    .mh-orders .mh-mobile-label {display:block;font-size:11px;color:#6d655b;font-weight:500;margin-bottom:4px;}
+    .mh-orders .mh-order-id,.mh-orders .mh-order-name,.mh-orders .mh-order-action,.mh-orders .mh-orders-table .empty {grid-column:1/-1;}
+    .mh-orders .mh-order-action {text-align:right;}
+    .mh-orders .mh-orders-table .empty {padding:20px 10px;}
+}

@@ -1,0 +1,55 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+hide footbox
+skinparam responseMessageBelowArrow true
+title UML-06 – Nhập hàng (UC-05)
+actor "Quản lý" as M
+boundary "InventoryController" as V
+control "InventoryService" as S
+control "ProductService" as P
+entity "UniqueInventoryItem" as T
+entity "UniqueInventory" as I
+entity "EntityManager" as R
+M -> V : Chọn sản phẩm, số lượng
+V -> V : Đọc số nguyên
+alt Không phải số nguyên
+V --> M : Báo lỗi, không gọi service
+else Đọc thành công
+V -> S : replenish(actor, requestId, id, qty)
+S -> S : Kiểm quyền MANAGER; khóa DB
+alt UUID hoặc số lượng không hợp lệ
+S --> V : Báo lỗi; tồn không đổi
+else UUID và số lượng hợp lệ
+S -> R : find(StockReceipt, requestId)
+S -> P : require(id); stock(product)
+alt Mã đã sử dụng
+alt Trùng người, sản phẩm và lượng
+S --> V : Tồn hiện tại; không nhập lại
+else Nội dung khác
+S --> V : Từ chối yêu cầu
+end
+else Mã mới
+alt Sản phẩm ngừng bán / dữ liệu sai
+S --> V : Thông báo lỗi
+else Hợp lệ
+S -> T : increaseQuantity(qty)
+S -> I : save(item)
+S -> R : persist(StockReceipt)
+alt Commit thành công
+S --> V : Tồn mới
+V --> M : Mã phiếu + tồn mới
+else Lỗi giao dịch
+S --> V : Rollback phiếu và tồn
+end
+end
+end
+end
+end
+@enduml

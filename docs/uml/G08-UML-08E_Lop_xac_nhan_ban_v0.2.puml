@@ -1,0 +1,64 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+title UML-08E – Thiết kế xác nhận bán
+top to bottom direction
+class "SalesController" as V {
+  checkout()
+}
+class "CheckoutService" as S {
+  confirm(actor, requestId, quote, failure)
+}
+class "Accounts" as A {
+}
+class "StoreLock" as K {
+}
+class "ProductService" as P {
+}
+class "PaymentSimulation" as Pay {
+  accept(failure)
+}
+class "SaleRequest" as R {
+  id, actor, requestId, orderId
+  quoteFingerprint
+  getOrderId(), matches(fingerprint)
+}
+class "QuoteFingerprint" as F {
+  of(quote): String
+}
+class "CartService.Quote" as Q {
+  id, lines, total
+}
+class "EntityManager" as E {
+  createQuery(), persist(), flush()
+}
+class "OrderManagement" as O <<Salespoint>> {
+  save(order), payOrder(order)
+  completeOrder(order)
+}
+class "Order" as Order <<Salespoint>> {
+  getTotal(), addOrderLine()
+  addChargeLine()
+}
+class "InventoryOrderEventListener" as I <<Salespoint>> {
+}
+V ..> S
+S ..> A
+S ..> K
+S ..> P
+S ..> Pay
+S ..> R
+S ..> F
+S ..> Q
+F ..> Q
+S ..> E
+S ..> O
+O -- Order : quản lý
+O ..> I : OrderCompleted
+@enduml

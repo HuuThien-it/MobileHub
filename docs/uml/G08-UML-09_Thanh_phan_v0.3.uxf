@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>250</x>
+      <y>8</y>
+      <w>600</w>
+      <h>34</h>
+    </coordinates>
+    <panel_attributes>*UML-09 - KIẾN TRÚC THÀNH PHẦN MOBILEHUB*
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>400</x>
+      <y>53</y>
+      <w>300</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>*Giao diện web*
+Thymeleaf / Spring MVC
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>55</x>
+      <y>156</y>
+      <w>990</w>
+      <h>134</h>
+    </coordinates>
+    <panel_attributes>Nghiệp vụ MobileHub (Spring Boot)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>76</x>
+      <y>204</y>
+      <w>172</w>
+      <h>64</h>
+    </coordinates>
+    <panel_attributes>*Tài khoản*
+(account)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>271</x>
+      <y>204</y>
+      <w>172</w>
+      <h>64</h>
+    </coordinates>
+    <panel_attributes>*Sản phẩm*
+(catalog)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>466</x>
+      <y>204</y>
+      <w>172</w>
+      <h>64</h>
+    </coordinates>
+    <panel_attributes>*Tồn kho*
+(inventory)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>661</x>
+      <y>204</y>
+      <w>172</w>
+      <h>64</h>
+    </coordinates>
+    <panel_attributes>*Bán hàng*
+(sales)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>856</x>
+      <y>204</y>
+      <w>172</w>
+      <h>64</h>
+    </coordinates>
+    <panel_attributes>*Lịch sử đơn*
+(order)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>100</x>
+      <y>328</y>
+      <w>900</w>
+      <h>222</h>
+    </coordinates>
+    <panel_attributes>Thành phần hỗ trợ và truy xuất dữ liệu
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>148</x>
+      <y>375</y>
+      <w>310</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>*Dùng chung*
+Spring Security / StoreLock
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>642</x>
+      <y>375</y>
+      <w>310</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>*Salespoint 10.1.0*
+Catalog / Inventory
+Order / UserAccount
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLComponent</id>
+    <coordinates>
+      <x>400</x>
+      <y>476</y>
+      <w>300</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>*JPA / Hibernate*
+EntityManager
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>435</x>
+      <y>589</y>
+      <w>230</w>
+      <h>73</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;database&gt;&gt;
+*Cơ sở dữ liệu*
+H2 / MySQL
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>538</x>
+      <y>109</y>
+      <w>24</w>
+      <h>82</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>12;12;12;70</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>538</x>
+      <y>278</y>
+      <w>24</w>
+      <h>85</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>12;12;12;73</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>291</x>
+      <y>433</y>
+      <w>187</w>
+      <h>55</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>12;12;12;27;175;27;175;43</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>622</x>
+      <y>433</y>
+      <w>187</w>
+      <h>55</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>175;12;175;27;12;27;12;43</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>538</x>
+      <y>520</y>
+      <w>24</w>
+      <h>81</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>12;12;12;69</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>205</x>
+      <y>678</y>
+      <w>690</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>Phụ thuộc cấp nhóm; chi tiết từng mô-đun xem UML-08A đến UML-08F.
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+</diagram>

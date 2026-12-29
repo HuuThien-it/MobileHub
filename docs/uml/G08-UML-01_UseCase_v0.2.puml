@@ -1,0 +1,36 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+title UML-01 – Use Case tổng thể
+left to right direction
+actor "Quản lý cửa hàng" as Manager
+actor "Nhân viên bán hàng" as Staff
+rectangle "MobileHub" {
+usecase "UC-01: Đăng nhập / đăng xuất" as Uc1
+usecase "UC-02: Xem, tìm kiếm sản phẩm" as Uc2
+usecase "UC-03: Quản lý sản phẩm" as Uc3
+usecase "UC-04: Xem tồn kho" as Uc4
+usecase "UC-05: Nhập hàng" as Uc5
+usecase "UC-06: Quản lý giỏ hàng" as Uc6
+usecase "UC-07: Xác nhận bán hàng" as Uc7
+usecase "UC-08: Tra cứu đơn hàng" as Uc8
+}
+Manager -- Uc1
+Manager -- Uc2
+Manager -- Uc3
+Manager -- Uc4
+Manager -- Uc5
+Manager -- Uc8
+Uc1 -- Staff
+Uc2 -- Staff
+Uc4 -- Staff
+Uc6 -- Staff
+Uc7 -- Staff
+Uc8 -- Staff
+@enduml

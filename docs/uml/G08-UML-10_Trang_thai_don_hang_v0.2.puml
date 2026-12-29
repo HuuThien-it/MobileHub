@@ -1,0 +1,19 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+title UML-10 – Trạng thái đơn hàng Salespoint
+top to bottom direction
+state "Đơn mở (OPEN)" as Open
+state "Đã thanh toán (PAID)" as Paid
+state "Hoàn tất (COMPLETED)" as Done
+[*] --> Open : tạo đơn [báo giá hợp lệ]
+Open --> Paid : payOrder() [thành công]
+Paid --> Done : completeOrder() / OrderCompleted
+Done --> [*] : commit giao dịch
+@enduml

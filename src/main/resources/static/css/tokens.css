@@ -1,0 +1,44 @@
+/*
+ * MobileHub - Champagne Luxury
+ * Design reference: UI UX Pro Max (MIT)
+ * Custom palette approved for MobileHub.
+ */
+
+:root {
+    --color-primary: #292622;
+    --color-secondary: #F2EDE4;
+    --color-accent: #8A714D;
+    --color-accent-hover: #735D3E;
+    --color-background: #FAF8F4;
+    --color-surface: #FFFFFF;
+    --color-text: #292622;
+    --color-muted: #70675C;
+    --color-border: #DED5C7;
+    --color-input-border: #94836D;
+
+    --color-success: #286344;
+    --color-success-bg: #EAF3EB;
+    --color-warning: #805B20;
+    --color-warning-bg: #FBF1DC;
+    --color-danger: #A12D35;
+    --color-danger-bg: #FBEAEC;
+
+    --font-body: "Be Vietnam Pro", Inter, "Segoe UI", Arial, sans-serif;
+    --font-heading: var(--font-body);
+    --font-number: Inter, "Segoe UI", sans-serif;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+
+    --sidebar-width: 240px;
+    --shadow-sm: 0 2px 8px rgba(41, 38, 34, 0.04);
+    --transition: 180ms ease;
+}

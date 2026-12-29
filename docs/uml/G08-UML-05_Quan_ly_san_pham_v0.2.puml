@@ -1,0 +1,30 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+hide footbox
+skinparam responseMessageBelowArrow true
+title UML-05 – Quản lý sản phẩm (UC-03)
+actor "Quản lý" as M
+boundary "ProductController" as V
+control "ProductService" as S
+entity "Catalog" as C
+entity "UniqueInventory" as I
+M -> V : Nhập thông tin sản phẩm
+V -> S : create / update
+S -> S : Kiểm quyền, khóa DB, kiểm dữ liệu
+alt Dữ liệu sai / SKU trùng
+S --> V : Thông báo lỗi
+else Dữ liệu hợp lệ
+S -> C : Lưu sản phẩm
+alt Tạo mới
+S -> I : Tạo mục tồn kho = 0
+end
+S --> V : Commit, thông báo thành công
+end
+@enduml

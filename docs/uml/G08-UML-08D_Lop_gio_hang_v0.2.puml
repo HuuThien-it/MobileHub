@@ -1,0 +1,42 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+title UML-08D – Thiết kế giỏ hàng
+top to bottom direction
+class "SalesController" as V {
+  show()
+  change(), remove(), checkout()
+}
+class "CartService" as S {
+  change(cart, id, qty, add)
+  quote(cart): Quote
+}
+class "Cart" as C {
+  MAX_QUANTITY_PER_PRODUCT = 1000000
+  items: Map<String, Integer>
+  items(), put(), remove(), clear()
+}
+class "ProductService" as P {
+  require(id), stock(product)
+}
+class "CartService.Quote" as Q {
+  id, lines, total
+}
+class "CartService.Line" as L {
+  id, name, quantity
+  unitPrice, subtotal
+}
+V ..> S
+V ..> C : HTTP session
+V ..> Q : HTTP session
+S ..> C
+S ..> P
+S ..> Q : tạo
+Q "1" *-- "0..*" L
+@enduml
