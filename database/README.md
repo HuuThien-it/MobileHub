@@ -27,7 +27,14 @@ $dump = 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqldump.exe'
 & $dump -h 127.0.0.1 -u mobilehub_qa -p --no-data --no-tablespaces --skip-lock-tables --result-file=database/schema.sql mobilehub_qa
 ```
 
-Review the export for sensitive metadata before committing. Reverse-engineer the verified schema in MySQL Workbench for the physical ERD. Neither schema.sql nor the physical ERD is supplied yet: both require a real export.
+Review the export for sensitive metadata before committing. Reverse-engineer the verified schema in MySQL Workbench for the physical ERD. The physical schema was exported from MySQL 8.0.46
+and contains 17 tables.
+
+- [SQL schema](schema.sql)
+- [Physical ERD](erd.svg)
+
+The schema is a QA database snapshot.
+Final integrated MySQL acceptance remains pending.
 
 ## Demo data
 
