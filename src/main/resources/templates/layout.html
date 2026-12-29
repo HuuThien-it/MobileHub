@@ -1,11 +1,100 @@
 <!doctype html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:fragment="head(title)"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${title + ' · MobileHub'}">MobileHub</title><link rel="stylesheet" th:href="@{/css/main.css}"></head>
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title + ' · MobileHub'}">MobileHub</title>
+    <link rel="stylesheet" th:href="@{/css/tokens.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/champagne.css}">
+    <link rel="stylesheet" th:href="@{/css/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="stylesheet" th:href="@{/css/final-polish.css}">
+    <script th:src="@{/css/navigation.js}" defer></script>
+</head>
 <body>
-<header th:fragment="nav(manager)" class="topbar">
-  <a class="brand" th:href="@{/products}"><span class="brand-icon">M</span>MobileHub</a>
-  <nav><a th:href="@{/products}">Sản phẩm</a><a th:href="@{/inventory}">Tồn kho</a><a th:unless="${manager}" th:href="@{/cart}">Giỏ hàng</a><a th:href="@{/orders}">Lịch sử bán hàng</a></nav>
-  <div class="account"><span th:text="${manager?'Quản lý':'Nhân viên'}"></span><form th:action="@{/logout}" method="post"><button class="secondary">Đăng xuất</button></form></div>
+
+<header th:fragment="nav(manager)" class="topbar sidebar">
+    <a class="mh-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+
+    <a class="brand" th:href="@{/products}">
+        <span class="brand-icon">M</span>
+        <span class="brand-copy">
+            <strong>MobileHub</strong>
+            <small>RETAIL SYSTEM</small>
+        </span>
+    </a>
+
+    <div class="nav-label">Nghiệp vụ</div>
+
+    <nav aria-label="Điều hướng chính">
+
+        <a th:href="@{/products}" data-nav="products">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2"/>
+                <path d="M11 18h2"/>
+            </svg>
+            <span>Sản phẩm</span>
+        </a>
+
+        <a th:href="@{/inventory}" data-nav="inventory">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                <path d="M3 8v8l9 5 9-5V8M12 13v8"/>
+            </svg>
+            <span>Tồn kho</span>
+        </a>
+
+        <a th:unless="${manager}"
+           th:href="@{/cart}" data-nav="cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 3h3l3 12h11l3-9H6"/>
+                <circle cx="9" cy="20" r="1"/>
+                <circle cx="19" cy="20" r="1"/>
+            </svg>
+            <span>Giỏ hàng</span>
+        </a>
+
+        <a th:href="@{/orders}" data-nav="orders">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="3" width="14" height="18" rx="2"/>
+                <path d="M9 8h6M9 12h6M9 16h4"/>
+            </svg>
+            <span>Lịch sử bán hàng</span>
+        </a>
+
+    </nav>
+
+    <div class="account">
+        <div class="account-profile">
+            <span class="account-avatar"
+                  th:text="${manager ? 'QL' : 'NV'}">NV</span>
+            <div class="account-copy">
+                <strong th:text="${manager ? 'Quản lý' : 'Nhân viên'}">
+                    Nhân viên
+                </strong>
+                <small>Tài khoản hệ thống</small>
+            </div>
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="secondary logout-button" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 4H4v16h6M10 12h11M17 8l4 4-4 4"/>
+                </svg>
+                Đăng xuất
+            </button>
+        </form>
+    </div>
+
 </header>
-<div th:fragment="messages" class="messages"><p th:if="${success}" class="success" th:text="${success}"></p><p th:if="${error}" class="error" th:text="${error}"></p></div>
-</body></html>
+
+<div th:fragment="messages" class="messages">
+    <p th:if="${success}" class="success"
+       role="status" th:text="${success}"></p>
+    <p th:if="${error}" class="error"
+       role="alert" th:text="${error}"></p>
+</div>
+
+</body>
+</html>

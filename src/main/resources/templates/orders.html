@@ -1,1 +1,32 @@
-<!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('Lịch sử bán hàng')}"></head><body><header th:replace="~{layout :: nav(${manager})}"></header><main><div class="page-heading"><div><h1>Lịch sử bán hàng</h1><p class="muted" th:text="${manager?'Tất cả đơn hàng hoàn tất':'Các đơn hàng bạn đã hoàn tất'}"></p></div></div><div th:replace="~{layout :: messages}"></div><section class="panel"><div class="table-wrap"><table><thead><tr><th>Mã đơn hàng</th><th>Thời điểm</th><th>Tổng tiền</th><th></th></tr></thead><tbody><tr th:each="o:${orders}"><td><span class="mono" th:text="${o.id}"></span></td><td th:text="${o.date}"></td><td th:text="${#numbers.formatInteger(o.total,1,'POINT')+' đ'}"></td><td><a class="button secondary" th:href="@{/orders/{id}(id=${o.id})}">Chi tiết</a></td></tr><tr th:if="${orders.empty}"><td colspan="4" class="empty">Chưa có đơn hàng hoàn tất.</td></tr></tbody></table></div></section></main></body></html>
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Lịch sử bán hàng')}"></head>
+<body>
+<link rel="stylesheet" th:href="@{/css/orders-champagne.css}">
+<header th:replace="~{layout :: nav(${manager})}"></header>
+<main id="main-content" tabindex="-1" class="mh-orders mh-orders-list">
+    <div class="page-heading">
+        <div><h1>Lịch sử bán hàng</h1><p class="muted" th:text="${manager?'Tất cả đơn hàng hoàn tất':'Các đơn hàng bạn đã hoàn tất'}"></p></div>
+    </div>
+    <div th:replace="~{layout :: messages}"></div>
+    <section class="panel mh-orders-panel" aria-label="Danh sách đơn hàng hoàn tất">
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Bảng đơn hàng">
+            <table class="mh-orders-table" role="table">
+                <thead role="rowgroup">
+                    <tr role="row"><th scope="col" role="columnheader">Mã đơn hàng</th><th scope="col" role="columnheader">Thời điểm</th><th scope="col" role="columnheader">Tổng tiền</th><th scope="col" role="columnheader"><span class="mh-sr-only">Thao tác</span></th></tr>
+                </thead>
+                <tbody role="rowgroup">
+                    <tr role="row" th:each="o:${orders}">
+                        <td role="cell" class="mh-order-id"><span class="mh-mobile-label" aria-hidden="true">Mã đơn hàng</span><span class="mono" th:text="${o.id}"></span></td>
+                        <td role="cell" class="mh-order-date"><span class="mh-mobile-label" aria-hidden="true">Thời điểm</span><span th:text="${o.date}"></span></td>
+                        <td role="cell" class="mh-order-amount"><span class="mh-mobile-label" aria-hidden="true">Tổng tiền</span><strong th:text="${#numbers.formatInteger(o.total,1,'POINT')+' đ'}"></strong></td>
+                        <td role="cell" class="mh-order-action"><a class="button secondary mh-order-link" th:href="@{/orders/{id}(id=${o.id})}" th:aria-label="|Chi tiết đơn hàng ${o.id}|">Chi tiết</a></td>
+                    </tr>
+                    <tr role="row" th:if="${orders.empty}"><td role="cell" colspan="4" class="empty">Chưa có đơn hàng hoàn tất.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

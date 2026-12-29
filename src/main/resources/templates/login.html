@@ -1,1 +1,136 @@
-<!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('Đăng nhập')}"></head><body><main class="auth"><div class="brand"><span class="brand-icon">M</span>MobileHub</div><h1>Đăng nhập</h1><p class="muted">Nhập tài khoản được cấp để làm việc.</p><p class="error" th:if="${param.error}">Tên đăng nhập hoặc mật khẩu không chính xác.</p><form method="post" th:action="@{/login}" class="stack"><label>Tên đăng nhập<input name="username" autocomplete="username" required autofocus></label><label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label><button>Đăng nhập</button></form></main></body></html>
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Đăng nhập')}"></head>
+
+<body class="login-page">
+
+    <main class="login-shell">
+
+        <section class="login-showcase">
+
+            <a class="brand" th:href="@{/}">
+                <span class="brand-icon">M</span>
+                <span class="brand-copy">
+                    <strong>MobileHub</strong>
+                    <small>RETAIL SYSTEM</small>
+                </span>
+            </a>
+
+            <div class="login-motion">
+                <div id="mobilehub-stage" aria-hidden="true">
+                    <img class="mobilehub-3d-poster"
+                         th:src="@{/css/mobilehub-3d/phone-poster.webp}"
+                         alt="" width="680" height="600" draggable="false">
+                    <div id="mobilehub-canvas"></div>
+                </div>
+                <button type="button" id="mobilehub-motion-toggle"
+                        aria-label="Bật chuyển động" hidden></button>
+            </div>
+
+            <div class="showcase-copy">
+                <p class="showcase-headline">Quản lý tinh gọn.<br>
+                    <span>Vận hành hiệu quả.</span>
+                </p>
+                <p>Hệ thống quản lý bán lẻ điện thoại
+                   và phụ kiện.</p>
+            </div>
+
+            <footer class="showcase-footer">
+                MOBILEHUB / RETAIL MANAGEMENT
+            </footer>
+
+        </section>
+
+        <section class="login-content">
+
+            <div class="login-form-wrap">
+
+                <div class="login-eyebrow">
+                    Chào mừng trở lại
+                </div>
+
+                <h1>Đăng nhập</h1>
+
+                <p class="login-description">
+                    Sử dụng tài khoản được cấp để làm việc.
+                </p>
+
+                <p class="error" role="alert"
+                   th:if="${param.error}">
+                    Tên đăng nhập hoặc mật khẩu
+                    không chính xác.
+                </p>
+
+                <form method="post"
+                      th:action="@{/login}"
+                      class="stack login-form">
+
+                    <label for="username">
+                        Tên đăng nhập
+                    </label>
+
+                    <input id="username"
+                           name="username"
+                           autocomplete="username"
+                           placeholder="Nhập tên đăng nhập"
+                           required>
+
+                    <label for="password">
+                        Mật khẩu
+                    </label>
+
+                    <div class="password-field">
+
+                        <input id="password"
+                               name="password"
+                               type="password"
+                               autocomplete="current-password"
+                               placeholder="Nhập mật khẩu"
+                               required>
+
+                        <button id="toggle-password"
+                                class="password-toggle"
+                                type="button"
+                                aria-controls="password"
+                                aria-label="Hiện mật khẩu"
+                                hidden>
+                            Hiện
+                        </button>
+
+                    </div>
+
+                    <button type="submit"
+                            class="login-submit">
+                        Đăng nhập
+                    </button>
+
+                </form>
+
+                <p class="login-footer">
+                    Dành cho nhân viên và quản lý
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const password = document.getElementById("password");
+        const toggle = document.getElementById("toggle-password");
+
+        toggle.hidden = false;
+
+        toggle.addEventListener("click", function () {
+            const visible = password.type === "password";
+
+            password.type = visible ? "text" : "password";
+            toggle.textContent = visible ? "Ẩn" : "Hiện";
+            toggle.setAttribute("aria-label", visible ? "Ẩn mật khẩu" : "Hiện mật khẩu");
+        });
+    </script>
+
+    <script th:src="@{/css/mobilehub-3d/login-3d.bundle.js}" defer></script>
+</body>
+</html>
