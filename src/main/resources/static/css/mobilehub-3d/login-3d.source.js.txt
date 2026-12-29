@@ -1,0 +1,220 @@
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage = document.getElementById('mobilehub-stage');
+const mount = document.getElementById('mobilehub-canvas');
+const toggle = document.getElementById('mobilehub-motion-toggle');
+if (stage && mount && toggle) {
+  try { initialise(); } catch (err) {
+    console.warn('MobileHub: static artwork used.', err);
+    stage.classList.remove('is-live');
+    mount.replaceChildren();
+    toggle.hidden = true;
+  }
+}
+
+function initialise() {
+  const renderer = new THREE.WebGLRenderer({alpha:true, antialias:true, powerPreference:'low-power'});
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.13;
+  mount.appendChild(renderer.domElement);
+  renderer.domElement.setAttribute('aria-hidden','true');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 80);
+  camera.position.set(0, .15, 12.3);
+  camera.lookAt(0, 0, 0);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  const environment = pmrem.fromScene(room, .035);
+  scene.environment = environment.texture;
+  scene.environmentIntensity = 1.05;
+  room.dispose(); pmrem.dispose();
+  const key = new THREE.DirectionalLight(0xfff5e5, 2.6);
+  key.position.set(-4, 7, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.8);
+  rim.position.set(6, 3, -5); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xf3ddbb, .65);
+  fill.position.set(0, -4, 5); scene.add(fill);
+
+  const material = (color, metalness, roughness, extra={}) =>
+    new THREE.MeshPhysicalMaterial({color,metalness,roughness,...extra});
+  const black = material(0x171614,.32,.25,{clearcoat:1,clearcoatRoughness:.13});
+  const gold = material(0xc0a17c,.85,.25);
+  const polished = material(0xd3bc97,.91,.16);
+  const lensGlass = material(0x121d24,.48,.1,{clearcoat:1,clearcoatRoughness:.06});
+  const optical = material(0x0a1420,.65,.08,{clearcoat:1,clearcoatRoughness:.03});
+  const flash = material(0xf5e6cb,.15,.31,{emissive:0xf9e3be,emissiveIntensity:.12});
+
+  function shape(w,h,r) {
+    const s = new THREE.Shape(), x=-w/2, y=-h/2;
+    s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+    s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
+    s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+    return s;
+  }
+  function solid(parent,w,h,d,r,bevel,mat,x=0,y=0,z=0) {
+    const geo = new THREE.ExtrudeGeometry(shape(w-2*bevel,h-2*bevel,r-bevel),{
+      depth:d-2*bevel,bevelEnabled:bevel>0,bevelThickness:bevel,bevelSize:bevel,
+      bevelSegments:5,steps:1,curveSegments:16
+    });
+    geo.translate(0,0,-(d-2*bevel)/2);
+    const m = new THREE.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m;
+  }
+  function box(parent,w,h,d,r,mat,x,y,z) {
+    const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),mat);
+    m.position.set(x,y,z);parent.add(m);return m;
+  }
+  function disc(parent,r,d,mat,x,y,z) {
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d,48),mat);
+    m.rotation.x=Math.PI/2;m.position.set(x,y,z);parent.add(m);return m;
+  }
+
+  function wallpaper() {
+    const c=document.createElement('canvas');c.width=640;c.height=1320;
+    const ctx=c.getContext('2d');
+    // Original abstract silk-fold art; the outside is transparent at the corners.
+    ctx.beginPath();ctx.roundRect(0,0,640,1320,72);ctx.clip();
+    const bg=ctx.createLinearGradient(0,0,640,1320);
+    bg.addColorStop(0,'#302522');bg.addColorStop(.42,'#72523c');bg.addColorStop(1,'#110f14');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,640,1320);
+    function fold(points, colors, coords) {
+      const g=ctx.createLinearGradient(...coords); colors.forEach(([p,c])=>g.addColorStop(p,c));
+      ctx.beginPath();ctx.moveTo(...points[0]);
+      points.slice(1).forEach(p=>ctx.bezierCurveTo(...p));ctx.closePath();ctx.fillStyle=g;ctx.fill();
+    }
+    fold([[-90,270],[130,-30,480,20,755,470],[530,250,310,325,210,520],[90,770,260,1100,710,1400],[-50,1380,-100,970,-90,270]],
+      [[0,'#312522'],[.29,'#8a5f42'],[.49,'#e8c7a1'],[.61,'#a07652'],[.78,'#4b322b'],[1,'#272023']],[10,250,650,900]);
+    fold([[-30,1170],[110,680,660,850,690,80],[850,650,650,1080,210,1410],[90,1395,30,1330,-30,1170]],
+      [[0,'#171519'],[.22,'#493329'],[.43,'#c79e75'],[.52,'#fae3c5'],[.58,'#a77b53'],[.78,'#654632'],[1,'#251b1c']],[80,1220,600,340]);
+    fold([[-35,840],[80,420,480,530,680,100],[580,430,420,730,120,810],[40,875,15,950,-35,1100],[-50,1000,-45,910,-35,840]],
+      [[0,'#1b181b'],[.30,'#58382d'],[.50,'#a67c55'],[.58,'#f4d4af'],[.7,'#634331'],[1,'#302124']],[20,900,600,420]);
+    const vignette=ctx.createRadialGradient(320,580,160,320,660,820);
+    vignette.addColorStop(0,'rgba(20,10,10,0)');vignette.addColorStop(1,'rgba(5,3,7,.32)');
+    ctx.fillStyle=vignette;ctx.fillRect(0,0,640,1320);
+    // Very subtle glass glint, no fictional OS UI.
+    const glow=ctx.createLinearGradient(0,0,640,1320);
+    glow.addColorStop(0,'rgba(255,255,255,.12)');glow.addColorStop(.45,'rgba(255,255,255,0)');
+    glow.addColorStop(1,'rgba(255,255,255,.02)');ctx.fillStyle=glow;ctx.fillRect(0,0,640,1320);
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;
+  }
+  const screenArt=wallpaper();
+  function phone(backColor, frameColor) {
+    const g=new THREE.Group();
+    const frame=material(frameColor,.91,.22);
+    const back=material(backColor,.48,.37,{clearcoat:.45,clearcoatRoughness:.38});
+    const island=material(backColor,.68,.27,{clearcoat:.55});
+    // Separate body, glass, rear plate, raised lenses, controls and apertures.
+    solid(g,2.08,4.30,.28,.235,.047,frame);
+    solid(g,2.035,4.255,.045,.226,.015,black,0,0,.149);
+    solid(g,2.03,4.25,.05,.226,.015,back,0,0,-.15);
+    const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.94,4.15),
+       new THREE.MeshBasicMaterial({map:screenArt,transparent:true,alphaTest:.15, toneMapped:false}));
+    screen.position.z=.173;g.add(screen);
+    disc(g,.039,.012,black,0,1.91,.181);
+    disc(g,.02,.012,optical,0,1.91,.188);
+    // Original camera design, a vertical double-lens module with separate flash.
+    solid(g,.77,1.59,.12,.18,.035,island,-.54,1.17,-.208);
+    for(const y of [1.55,.85]){
+      disc(g,.315,.115,polished,-.54,y,-.291);
+      disc(g,.267,.038,black,-.54,y,-.363);
+      disc(g,.219,.029,lensGlass,-.54,y,-.386);
+      disc(g,.121,.012,optical,-.54,y,-.407);
+      disc(g,.057,.009,lensGlass,-.54,y,-.414);
+    }
+    disc(g,.094,.031,polished,.02,1.56,-.184);
+    disc(g,.066,.016,flash,.02,1.56,-.207);
+    disc(g,.027,.014,black,.02,1.31,-.181);
+    // Micro-engraving on back, kept understated.
+    const emblemCanvas=document.createElement('canvas');emblemCanvas.width=512;emblemCanvas.height=128;
+    const e=emblemCanvas.getContext('2d');e.font='500 44px Arial';e.textAlign='center';e.fillStyle='rgba(78,64,48,.57)';e.fillText('M O B I L E H U B',256,70);
+    const emblemTexture=new THREE.CanvasTexture(emblemCanvas);emblemTexture.colorSpace=THREE.SRGBColorSpace;
+    const emblem=new THREE.Mesh(new THREE.PlaneGeometry(1.01,.25),new THREE.MeshBasicMaterial({map:emblemTexture,transparent:true,depthWrite:false,toneMapped:false}));
+    emblem.rotation.y=Math.PI;emblem.position.set(0,-1.57,-.178);g.add(emblem);
+    for(const y of [.92,.36]) box(g,.065,.38,.115,.026,polished,-1.049,y,0);
+    box(g,.065,.57,.115,.027,polished,1.049,.58,0);
+    box(g,.31,.018,.084,.008,black,0,-2.153,0);
+    for(const side of [-1,1]) for(let i=0;i<4;i++) {
+      const hole=new THREE.Mesh(new THREE.CylinderGeometry(.026,.026,.018,16),black);
+      hole.position.set(side*(.30+.12*i),-2.151,0);g.add(hole);
+    }
+    return g;
+  }
+
+  const rig=new THREE.Group();scene.add(rig);
+  const left=phone(0xb4a092,0xc6ad91), right=phone(0xc6ad87,0xd5bd9a);
+  rig.add(left,right);
+  let angle=0, elapsed=0, targetX=0,targetY=0,frame=0,last=0,visible=true,live=true;
+  const pref=matchMedia('(prefers-reduced-motion: reduce)');
+  const storageKey='mobilehub-motion-v2';
+  let saved=null;try{saved=localStorage.getItem(storageKey)}catch{}
+  let playing=saved==='on'||(saved!=='off'&&!pref.matches);
+  function pose() {
+    left.position.set(-1.23,.12+Math.sin(elapsed*.95)*.09,-.10);
+    right.position.set(1.04,-.16+Math.sin(elapsed*.95+1.7)*.10,.34);
+    left.rotation.set(-.075, Math.PI+.31+angle, .17);
+    right.rotation.set(.055,-.34+angle,-.125);
+  }
+  function draw(){pose();renderer.render(scene,camera);}
+  function resize() {
+    if(!live)return;
+    const w=mount.clientWidth,h=mount.clientHeight;
+    if(!w||!h)return;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    // Preserve composition during narrow viewports.
+    camera.position.z=Math.max(10.5,10.7/camera.aspect);
+    camera.updateProjectionMatrix();
+    draw();
+    stage.classList.add('is-live');
+    toggle.hidden=false;
+  }
+  const pauseIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3" height="14" rx="1.3"/><rect x="14" y="5" width="3" height="14" rx="1.3"/></svg>';
+  const playIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5a.9.9 0 0 1 1.4-.75l11 6.5a.87.87 0 0 1 0 1.5l-11 6.5A.9.9 0 0 1 8 18.5z"/></svg>';
+  function button(){
+    toggle.innerHTML=playing?pauseIcon:playIcon;
+    toggle.title=playing?'Tạm dừng chuyển động':'Bật chuyển động';
+    toggle.setAttribute('aria-label',toggle.title);
+    toggle.dataset.playing=String(playing);
+  }
+  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
+  function start(){if(live&&playing&&visible&&!document.hidden&&!frame)frame=requestAnimationFrame(tick);}
+  function tick(now){
+    frame=0;
+    if(!live||!playing||!visible||document.hidden){last=0;return;}
+    const dt=last?Math.min((now-last)/1000,.065):0;last=now;
+    elapsed+=dt;angle=(angle+dt*Math.PI*2/10)% (Math.PI*2);
+    rig.rotation.x+=(targetX-rig.rotation.x)*Math.min(1,dt*7);
+    rig.rotation.y+=(targetY-rig.rotation.y)*Math.min(1,dt*7);
+    draw();start();
+  }
+  toggle.addEventListener('click',()=>{
+    playing=!playing;try{localStorage.setItem(storageKey,playing?'on':'off')}catch{}
+    button();if(playing)start();else stop();
+  });
+  pref.addEventListener('change',e=>{
+    if(e.matches){playing=false;button();stop();}
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!playing||e.pointerType!=='mouse')return;
+    const r=stage.getBoundingClientRect();
+    targetX=-(e.clientY-r.top-r.height/2)/r.height*.28;
+    targetY=(e.clientX-r.left-r.width/2)/r.width*.48;
+  });
+  stage.addEventListener('pointerleave',()=>{targetX=targetY=0;});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
+  const observer=new IntersectionObserver(entries=>{
+    visible=entries[0].isIntersecting;if(!visible)stop();else start();
+  });
+  observer.observe(stage);
+  const ro=new ResizeObserver(resize);ro.observe(mount);
+  renderer.domElement.addEventListener('webglcontextlost',()=>{
+    live=false;stop();ro.disconnect();observer.disconnect();
+    stage.classList.remove('is-live');toggle.hidden=true;
+  });
+  button();resize();start();
+}

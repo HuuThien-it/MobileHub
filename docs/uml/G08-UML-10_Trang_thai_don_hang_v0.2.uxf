@@ -9,7 +9,7 @@
       <w>550</w>
       <h>45</h>
     </coordinates>
-    <panel_attributes>UML-10 – Trạng thái đơn hàng
+    <panel_attributes>UML-10 – Trạng thái đơn hàng Salespoint
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
@@ -73,11 +73,11 @@ bg=white</panel_attributes>
     <coordinates>
       <x>153</x>
       <y>91</y>
-      <w>69</w>
+      <w>109</w>
       <h>118</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-tạo đơn hợp lệ</panel_attributes>
+tạo đơn [báo giá hợp lệ]</panel_attributes>
     <additional_attributes>13;14;13;31;13;63;13;90</additional_attributes>
   </element>
   <element>
@@ -85,11 +85,11 @@ tạo đơn hợp lệ</panel_attributes>
     <coordinates>
       <x>153</x>
       <y>240</y>
-      <w>53</w>
+      <w>105</w>
       <h>118</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-payOrder()</panel_attributes>
+payOrder() [thành công]</panel_attributes>
     <additional_attributes>13;14;13;35;13;65;13;90</additional_attributes>
   </element>
   <element>
@@ -97,11 +97,11 @@ payOrder()</panel_attributes>
     <coordinates>
       <x>153</x>
       <y>389</y>
-      <w>73</w>
+      <w>141</w>
       <h>118</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-completeOrder()</panel_attributes>
+completeOrder() / OrderCompleted</panel_attributes>
     <additional_attributes>13;14;13;35;13;65;13;90</additional_attributes>
   </element>
   <element>
@@ -109,11 +109,11 @@ completeOrder()</panel_attributes>
     <coordinates>
       <x>153</x>
       <y>537</y>
-      <w>37</w>
+      <w>77</w>
       <h>118</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-commit</panel_attributes>
+commit giao dịch</panel_attributes>
     <additional_attributes>13;14;13;36;13;67;13;90</additional_attributes>
   </element>
 </diagram>

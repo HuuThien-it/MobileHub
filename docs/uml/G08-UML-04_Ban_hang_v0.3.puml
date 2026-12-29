@@ -11,41 +11,64 @@ hide footbox
 skinparam responseMessageBelowArrow true
 title UML-04 – Bán hàng (UC-06, UC-07)
 actor "Nhân viên" as S
-boundary "Giao diện / Controller" as V
+boundary "SalesController" as V
 control "CartService" as C
 control "CheckoutService" as Q
-entity "ProductService / Tồn kho" as P
+control "ProductService" as P
 entity "OrderManagement" as O
-S -> V : Tìm kiếm, chọn sản phẩm
-V -> P : Tra cứu tên / SKU
-P --> V : Danh sách sản phẩm
-S -> V : Thêm hoặc đổi số lượng
-V -> C : change(cart, id, quantity)
-C -> P : Kiểm tra sản phẩm và tồn
-P --> C : Kết quả
+control "InventoryOrderEventListener" as I
+entity "EntityManager" as R
+alt Thêm / cập nhật
+S -> V : Chọn sản phẩm, số lượng
+alt Số lượng là số nguyên
+V -> C : change(cart, id, qty, add)
+C -> P : require(id), stock(product)
+alt Hợp lệ: ≤ 1.000.000 mỗi SKU, ≤ 100 dòng
+C --> V : Giỏ đã cập nhật
+V -> V : Hủy báo giá cũ
+else Sai lượng / ngừng bán / thiếu tồn
+C --> V : Báo lỗi, giữ giỏ
+end
+else Không phải số nguyên
+V --> S : Báo lỗi, giữ giỏ
+end
+else Xóa sản phẩm
+S -> V : remove(id)
+V -> V : cart.remove(id); hủy báo giá cũ
+end
+S -> V : Xem giỏ
 V -> C : quote(cart)
-C --> V : Báo giá VND
-V --> S : Hiển thị tổng tiền
-S -> V : Xác nhận thanh toán mô phỏng
-V -> Q : confirm(actor, requestId, quote)
-Q -> Q : Kiểm quyền, giữ khóa DB, kiểm mã yêu cầu
-alt Mã yêu cầu đã hoàn tất
-Q --> V : Trả lại mã đơn cũ
-else Yêu cầu mới
-Q -> P : Kiểm tra lại giá, tồn và trạng thái
-Q -> Q : Kiểm tra thanh toán mô phỏng
-alt Dữ liệu không hợp lệ / thanh toán thất bại
+C --> V : Báo giá VND + mã xác nhận / lỗi
+S -> V : Xác nhận bán hàng
+V -> Q : confirm(actor, requestId, quote, failure)
+Q -> Q : Kiểm quyền STAFF; khóa DB
+alt UUID không hợp lệ
 Q --> V : Từ chối, giữ giỏ
+else UUID hợp lệ
+Q -> R : Tra SaleRequest theo actor + mã
+alt Mã đã hoàn tất
+Q -> Q : Đối chiếu fingerprint / kết quả
+alt Cùng nội dung hoặc gửi lại mã cũ
+Q --> V : Mã đơn cũ; giữ giỏ mới (nếu có)
+else Nội dung khác
+Q --> V : Từ chối, giữ nguyên giỏ
+end
+else Mã mới
+Q -> P : Kiểm giá, tên, lượng, trạng thái và tồn
+Q -> Q : Đối chiếu tổng; PaymentSimulation.accept()
+alt Không hợp lệ hoặc thất bại
+Q --> V : Thông báo lỗi, giữ giỏ
 else Hợp lệ
-Q -> O : save(order), payOrder(order)
+Q -> O : save(order); payOrder(order)
 Q -> O : completeOrder(order)
-O -> P : OrderCompleted: giảm tồn một lần
-Q -> Q : Lưu mã yêu cầu; kết thúc transaction
+O -> I : OrderCompleted: giảm tồn một lần
+Q -> R : persist(SaleRequest); flush()
 alt Commit thành công
-Q --> V : Mã đơn hàng
-V --> S : Xóa giỏ; mở chi tiết đơn
+Q --> V : Mã đơn đã hoàn tất
+V --> S : Xóa đúng giỏ đã bán; mở đơn
 else Lỗi giao dịch
-Q --> V : Rollback; giữ giỏ
+Q --> V : Rollback đơn, tồn và mã; giữ giỏ
+end
 end
 end
 end

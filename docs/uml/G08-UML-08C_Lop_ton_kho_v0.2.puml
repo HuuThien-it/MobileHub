@@ -18,19 +18,20 @@ class "InventoryService" as S {
   receipts(actor)
 }
 class "ProductService" as P {
-  require(id)
-  stock(product)
+  search(keyword, includeInactive)
+  require(id), stock(product)
 }
 class "Accounts" as A {
+  isManager(username)
+  require(username, role)
 }
 class "StoreLock" as K {
   acquire()
 }
 class "UniqueInventory" as I <<Salespoint>> {
-  findByProductIdentifier()
   save(item)
 }
-class "UniqueInventoryItem" as Item <<Salespoint>> {
+class "UniqueInventoryItem" as T <<Salespoint>> {
   quantity
   increaseQuantity(qty)
 }
@@ -38,12 +39,18 @@ class "StockReceipt" as R {
   id, productId, sku
   actor, quantity, receivedAt
 }
+class "EntityManager" as E {
+  find(), persist(), createQuery()
+}
 V ..> S
 V ..> P
+V ..> A
 S ..> P
 S ..> A
 S ..> K
 S ..> I
-S ..> R : lưu
-I -- Item : quản lý
+S ..> T
+S ..> E
+S ..> R : tạo / kiểm trùng
+I -- T : quản lý
 @enduml
