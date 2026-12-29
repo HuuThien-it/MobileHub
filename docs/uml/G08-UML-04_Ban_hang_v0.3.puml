@@ -18,15 +18,33 @@ control "ProductService" as P
 entity "OrderManagement" as O
 control "InventoryOrderEventListener" as I
 entity "EntityManager" as R
-S -> V : Thêm / cập nhật số lượng
+alt Thêm / cập nhật
+S -> V : Chọn sản phẩm, số lượng
+alt Số lượng là số nguyên
 V -> C : change(cart, id, qty, add)
 C -> P : require(id), stock(product)
-C --> V : Giỏ hợp lệ, tổng lượng ≤ 1.000.000
+alt Hợp lệ: ≤ 1.000.000 mỗi SKU, ≤ 100 dòng
+C --> V : Giỏ đã cập nhật
+V -> V : Hủy báo giá cũ
+else Sai lượng / ngừng bán / thiếu tồn
+C --> V : Báo lỗi, giữ giỏ
+end
+else Không phải số nguyên
+V --> S : Báo lỗi, giữ giỏ
+end
+else Xóa sản phẩm
+S -> V : remove(id)
+V -> V : cart.remove(id); hủy báo giá cũ
+end
+S -> V : Xem giỏ
 V -> C : quote(cart)
-C --> V : Báo giá VND + mã xác nhận
+C --> V : Báo giá VND + mã xác nhận / lỗi
 S -> V : Xác nhận bán hàng
 V -> Q : confirm(actor, requestId, quote, failure)
 Q -> Q : Kiểm quyền STAFF; khóa DB
+alt UUID không hợp lệ
+Q --> V : Từ chối, giữ giỏ
+else UUID hợp lệ
 Q -> R : Tra SaleRequest theo actor + mã
 alt Mã đã hoàn tất
 Q -> Q : Đối chiếu fingerprint / kết quả
@@ -50,6 +68,7 @@ Q --> V : Mã đơn đã hoàn tất
 V --> S : Xóa đúng giỏ đã bán; mở đơn
 else Lỗi giao dịch
 Q --> V : Rollback đơn, tồn và mã; giữ giỏ
+end
 end
 end
 end

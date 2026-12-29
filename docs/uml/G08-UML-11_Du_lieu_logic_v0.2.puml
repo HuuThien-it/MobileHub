@@ -27,7 +27,9 @@ class "Order" as O <<Salespoint>> {
 }
 class "OrderLine" as L <<Salespoint>> {
   productId, productName
-  quantity, price tại lúc bán
+  quantity
+  price (thành tiền dòng lúc bán)
+  /đơn giá = price / quantity
 }
 class "ChargeLine" as C <<Salespoint>> {
   amount = 0 VND

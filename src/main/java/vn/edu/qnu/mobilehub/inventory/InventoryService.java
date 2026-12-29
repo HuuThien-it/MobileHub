@@ -26,7 +26,7 @@ public class InventoryService {
     public long replenish(String actor, String requestId, String productId, long quantity) {
         accounts.require(actor, Accounts.MANAGER); lock.acquire();
         if (quantity <= 0 || quantity > 1_000_000) throw new BusinessException("Số lượng nhập phải là số nguyên dương hợp lệ.");
-        if (requestId == null || !requestId.matches("[a-f0-9-]{36}")) throw new BusinessException("Mã yêu cầu nhập không hợp lệ.");
+        if (requestId == null || !requestId.matches("[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}")) throw new BusinessException("Mã yêu cầu nhập không hợp lệ.");
         var old = em.find(StockReceipt.class, requestId);
         var p = products.require(productId);
         var item = products.stock(p);

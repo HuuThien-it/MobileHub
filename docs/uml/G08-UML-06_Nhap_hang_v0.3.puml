@@ -18,9 +18,15 @@ entity "UniqueInventoryItem" as T
 entity "UniqueInventory" as I
 entity "EntityManager" as R
 M -> V : Chọn sản phẩm, số lượng
-V -> V : Đọc số nguyên; báo lỗi nếu sai
+V -> V : Đọc số nguyên
+alt Không phải số nguyên
+V --> M : Báo lỗi, không gọi service
+else Đọc thành công
 V -> S : replenish(actor, requestId, id, qty)
-S -> S : Kiểm quyền MANAGER; khóa DB; kiểm lượng/mã
+S -> S : Kiểm quyền MANAGER; khóa DB
+alt UUID hoặc số lượng không hợp lệ
+S --> V : Báo lỗi; tồn không đổi
+else UUID và số lượng hợp lệ
 S -> R : find(StockReceipt, requestId)
 S -> P : require(id); stock(product)
 alt Mã đã sử dụng
@@ -41,6 +47,8 @@ S --> V : Tồn mới
 V --> M : Mã phiếu + tồn mới
 else Lỗi giao dịch
 S --> V : Rollback phiếu và tồn
+end
+end
 end
 end
 end

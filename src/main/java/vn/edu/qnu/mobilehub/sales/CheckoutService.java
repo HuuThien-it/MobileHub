@@ -28,7 +28,7 @@ public class CheckoutService {
     public String confirm(String actor, String requestId, CartService.Quote quote, boolean simulateFailure) {
         var seller=accounts.require(actor, Accounts.STAFF);
         lock.acquire();
-        if (requestId==null || !requestId.matches("[a-f0-9-]{36}")) throw new BusinessException("Mã xác nhận không hợp lệ.");
+        if (requestId==null || !requestId.matches("[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}")) throw new BusinessException("Mã xác nhận không hợp lệ.");
         var existing=em.createQuery("select r from SaleRequest r where r.actor=:actor and r.requestId=:id", SaleRequest.class)
             .setParameter("actor",actor).setParameter("id",requestId).getResultList();
         if (!existing.isEmpty()) {

@@ -155,4 +155,59 @@ class SalesInventoryRegressionTest {
                 .param("id", p).param("requestId", id()).param("quantity", "2")).andExpect(status().isForbidden());
         assertEquals(2, stock(p));
     }
+
+    static List<String> malformedRequestIds() {
+        return List.of("", "-".repeat(36), "a".repeat(36),
+                "12345678-1234-1234-1234-123456789abz",
+                "1234567-1234-1234-1234-123456789abcd",
+                "12345678-1234-1234-1234-123456789ABC");
+    }
+
+    @Test void receiptRequiresCanonicalUuidAndRejectedRequestsDoNotChangeStock() throws Exception {
+        String p = product(5);
+        int before = inventory.receipts(manager).size();
+        assertThrows(BusinessException.class, () -> inventory.replenish(manager, null, p, 1));
+        for (String invalid : malformedRequestIds()) {
+            var error = assertThrows(BusinessException.class, () -> inventory.replenish(manager, invalid, p, 1));
+            assertEquals("Mã yêu cầu nhập không hợp lệ.", error.getMessage());
+            mvc.perform(post("/manage/inventory/replenish").with(user(manager).roles("MANAGER")).with(csrf())
+                    .param("id", p).param("requestId", invalid).param("quantity", "1"))
+                    .andExpect(redirectedUrl("/inventory"))
+                    .andExpect(flash().attribute("error", "Mã yêu cầu nhập không hợp lệ."));
+        }
+        assertEquals(5, stock(p));
+        assertEquals(before, inventory.receipts(manager).size());
+        String valid = id();
+        assertEquals(6, inventory.replenish(manager, valid, p, 1));
+        assertEquals(6, inventory.replenish(manager, valid, p, 1));
+        assertEquals(before + 1, inventory.receipts(manager).size());
+    }
+
+    @Test void checkoutRequiresCanonicalUuidAndRejectedRequestsPreserveCart() throws Exception {
+        String p = product(5); var session = new MockHttpSession();
+        mvc.perform(post("/cart/change").with(user(staff).roles("STAFF")).with(csrf()).session(session)
+                .param("id", p).param("quantity", "2")).andExpect(redirectedUrl("/cart"));
+        mvc.perform(get("/cart").with(user(staff).roles("STAFF")).session(session)).andExpect(status().isOk());
+        var valid = (CartService.Quote) session.getAttribute("quote");
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff, null, valid, false));
+        for (String invalid : malformedRequestIds()) {
+            // A structurally valid quote with a malformed ID must also be rejected by the service.
+            var fabricated = new CartService.Quote(invalid, valid.lines(), valid.total());
+            var error = assertThrows(BusinessException.class, () -> checkout.confirm(staff, invalid, fabricated, false));
+            assertEquals("Mã xác nhận không hợp lệ.", error.getMessage());
+            mvc.perform(post("/cart/checkout").with(user(staff).roles("STAFF")).with(csrf()).session(session)
+                    .param("requestId", invalid))
+                    .andExpect(redirectedUrl("/cart"))
+                    .andExpect(flash().attribute("error", "Mã xác nhận không hợp lệ."));
+        }
+        assertEquals(5, stock(p));
+        assertTrue(history.list(staff).isEmpty());
+        assertEquals(2, ((Cart) session.getAttribute("cart")).items().get(p));
+        assertEquals(valid.id(), ((CartService.Quote) session.getAttribute("quote")).id());
+        var response = mvc.perform(post("/cart/checkout").with(user(staff).roles("STAFF")).with(csrf()).session(session)
+                .param("requestId", valid.id())).andExpect(status().is3xxRedirection()).andReturn().getResponse();
+        assertTrue(response.getRedirectedUrl().startsWith("/orders/"));
+        assertEquals(3, stock(p));
+        assertEquals(1, history.list(staff).size());
+    }
 }
