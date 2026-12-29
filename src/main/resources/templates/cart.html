@@ -1,1 +1,79 @@
-<!doctype html><html lang="vi" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{layout :: head('Giỏ hàng')}"></head><body><header th:replace="~{layout :: nav(false)}"></header><main><div class="page-heading"><div><h1>Giỏ hàng</h1><p class="muted">Kiểm tra số lượng và xác nhận thanh toán mô phỏng</p></div><a class="secondary button" th:href="@{/products}">Tiếp tục chọn hàng</a></div><div th:replace="~{layout :: messages}"></div><div class="checkout-grid"><section class="panel"><h2>Sản phẩm trong giỏ</h2><p th:if="${items.empty}" class="empty">Giỏ hàng đang trống.</p><div th:if="${quote != null}" class="table-wrap"><table><thead><tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr></thead><tbody><tr th:each="p:${quote.lines}"><td th:text="${p.name}"></td><td th:text="${#numbers.formatInteger(p.unitPrice,1,'POINT')+' đ'}"></td><td><form method="post" th:action="@{/cart/change}" class="inline"><input type="hidden" name="id" th:value="${p.id}"><input aria-label="Số lượng" name="quantity" type="number" min="1" max="1000000" step="1" th:value="${p.quantity}" required><button class="secondary">Cập nhật</button></form></td><td th:text="${#numbers.formatInteger(p.subtotal,1,'POINT')+' đ'}"></td><td><form method="post" th:action="@{/cart/remove}"><input type="hidden" name="id" th:value="${p.id}"><button class="danger secondary">Xóa</button></form></td></tr></tbody></table></div><div th:if="${quote == null}" th:each="p:${items}"><form method="post" th:action="@{/cart/remove}" class="inline"><input type="hidden" name="id" th:value="${p.key}"><span th:text="${p.key+' × '+p.value}"></span><button class="secondary danger">Xóa dòng</button></form></div></section><aside class="panel" th:if="${quote!=null}"><h2>Thanh toán</h2><p class="muted">Tổng cộng</p><div class="total" th:text="${#numbers.formatInteger(quote.total,1,'POINT')+' đ'}"></div><form th:action="@{/cart/checkout}" method="post" class="stack"><input type="hidden" name="requestId" th:value="${quote.id}"><label>Kết quả mô phỏng<select name="simulateFailure"><option value="false">Thành công</option><option value="true">Thất bại (kiểm thử)</option></select></label><button th:disabled="${items.empty}">Xác nhận bán hàng</button></form></aside></div></main></body></html>
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Giỏ hàng')}"></head>
+<body>
+<link rel="stylesheet" th:href="@{/css/cart-champagne.css}">
+<header th:replace="~{layout :: nav(false)}"></header>
+<main id="main-content" tabindex="-1" class="mh-cart">
+    <div class="page-heading">
+        <div><h1>Giỏ hàng</h1><p class="muted">Kiểm tra số lượng và xác nhận thanh toán mô phỏng</p></div>
+        <a class="secondary button" th:href="@{/products}">Tiếp tục chọn hàng</a>
+    </div>
+    <div th:replace="~{layout :: messages}"></div>
+    <div class="checkout-grid">
+        <section class="panel" aria-labelledby="cart-items-title">
+            <h2 id="cart-items-title">Sản phẩm trong giỏ</h2>
+            <p th:if="${items.empty}" class="empty">Giỏ hàng đang trống.</p>
+            <div th:if="${quote != null}" class="table-wrap" role="region" tabindex="0" aria-label="Bảng sản phẩm trong giỏ">
+                <table role="table">
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <th scope="col" role="columnheader">Sản phẩm</th>
+                            <th scope="col" role="columnheader">Đơn giá</th>
+                            <th scope="col" role="columnheader">Số lượng</th>
+                            <th scope="col" role="columnheader">Thành tiền</th>
+                            <th scope="col" role="columnheader"><span class="mh-sr-only">Thao tác</span></th>
+                        </tr>
+                    </thead>
+                    <tbody role="rowgroup">
+                        <tr role="row" th:each="p:${quote.lines}">
+                            <td role="cell" class="mh-cart-name" th:text="${p.name}"></td>
+                            <td role="cell" class="mh-cart-price">
+                                <span class="mh-mobile-label" aria-hidden="true">Đơn giá</span>
+                                <span th:text="${#numbers.formatInteger(p.unitPrice,1,'POINT')+' đ'}"></span>
+                            </td>
+                            <td role="cell" class="mh-cart-quantity">
+                                <span class="mh-mobile-label" aria-hidden="true">Số lượng</span>
+                                <form method="post" th:action="@{/cart/change}" class="inline">
+                                    <input type="hidden" name="id" th:value="${p.id}">
+                                    <input th:aria-label="|Số lượng – ${p.name}|" name="quantity" type="number" min="1" max="1000000" step="1" th:value="${p.quantity}" required>
+                                    <button class="secondary" th:aria-label="|Cập nhật số lượng – ${p.name}|">Cập nhật</button>
+                                </form>
+                            </td>
+                            <td role="cell" class="mh-cart-subtotal">
+                                <span class="mh-mobile-label" aria-hidden="true">Thành tiền</span>
+                                <span th:text="${#numbers.formatInteger(p.subtotal,1,'POINT')+' đ'}"></span>
+                            </td>
+                            <td role="cell" class="mh-cart-remove">
+                                <form method="post" th:action="@{/cart/remove}">
+                                    <input type="hidden" name="id" th:value="${p.id}">
+                                    <button class="danger secondary" th:aria-label="|Xóa ${p.name} khỏi giỏ|">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:if="${quote == null}" th:each="p:${items}" class="mh-cart-fallback">
+                <form method="post" th:action="@{/cart/remove}" class="inline">
+                    <input type="hidden" name="id" th:value="${p.key}">
+                    <span th:text="${p.key+' × '+p.value}"></span>
+                    <button class="secondary danger" th:aria-label="|Xóa dòng ${p.key}|">Xóa dòng</button>
+                </form>
+            </div>
+        </section>
+        <aside class="panel" th:if="${quote!=null}" aria-labelledby="cart-payment-title">
+            <h2 id="cart-payment-title">Thanh toán</h2>
+            <p class="pos-note">Thanh toán mô phỏng — không thu tiền thật.</p>
+            <p class="muted">Tổng cộng</p>
+            <div class="total" th:text="${#numbers.formatInteger(quote.total,1,'POINT')+' đ'}"></div>
+            <form th:action="@{/cart/checkout}" method="post" class="stack">
+                <input type="hidden" name="requestId" th:value="${quote.id}">
+                <label>Kết quả mô phỏng<select name="simulateFailure"><option value="false">Thành công</option><option value="true">Thất bại (kiểm thử)</option></select></label>
+                <button th:disabled="${items.empty}">Xác nhận bán hàng</button>
+            </form>
+        </aside>
+    </div>
+</main>
+</body>
+</html>

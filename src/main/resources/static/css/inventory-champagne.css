@@ -1,0 +1,210 @@
+/* MobileHub / FR-05, FR-06 / Champagne Luxury. Scoped to inventory. */
+main.inventory-workspace {
+    --inv-ink:#292622;
+    --inv-accent:#8a714d;
+    --inv-accent-dark:#745b39;
+    --inv-cream:#f2ede4;
+    --inv-bg:#faf8f4;
+    --inv-paper:#fffdf9;
+    --inv-line:#e4dcd0;
+    --inv-muted:#6d655b;
+    --inv-good:#315d42;
+    --inv-good-bg:#e8f0e8;
+    --inv-bad:#8b4238;
+    --inv-bad-bg:#f7eae5;
+    min-width:0;
+    color:var(--inv-ink);
+}
+main.inventory-workspace .inv-heading {
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    margin:0 0 26px;
+}
+main.inventory-workspace .inv-heading h1 {
+    font-size:clamp(27px,2.5vw,36px);
+    line-height:1.18;
+    font-weight:680;
+    letter-spacing:-1.15px;
+    margin:0 0 6px;
+    color:var(--inv-ink);
+}
+main.inventory-workspace .inv-heading p {
+    margin:0;color:var(--inv-muted);font-size:14px
+}
+main.inventory-workspace .inv-button {
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:42px;padding:10px 15px;gap:8px;
+    background:var(--inv-ink);border:1px solid var(--inv-ink);
+    border-radius:8px;color:#fffdf9;text-decoration:none;box-shadow:none;
+    font-size:13px;font-weight:650;white-space:nowrap;
+    transition:background-color .15s,border-color .15s;
+}
+main.inventory-workspace .inv-button:hover:not(:disabled) {
+    color:#fffdf9;background:var(--inv-accent-dark);
+    border-color:var(--inv-accent-dark);filter:none;
+}
+main.inventory-workspace :is(button,a,input,select,[tabindex]):focus-visible {
+    outline:2px solid var(--inv-accent-dark);outline-offset:2px;
+}
+main.inventory-workspace .inv-metrics {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px;
+}
+main.inventory-workspace .inv-metric {
+    position:relative;min-width:0;
+    background:var(--inv-paper);border:1px solid var(--inv-line);border-radius:12px;
+    display:flex;flex-direction:column;align-items:flex-start;gap:11px;padding:20px;
+}
+main.inventory-workspace .inv-metric > span {color:var(--inv-muted);font-weight:550;font-size:13px;}
+main.inventory-workspace .inv-metric > strong {
+    font-variant-numeric:tabular-nums;font-size:clamp(25px,3vw,32px);
+    line-height:1;font-weight:700;letter-spacing:-.5px;
+}
+main.inventory-workspace .inv-green {color:var(--inv-good)}
+main.inventory-workspace .inv-red {color:var(--inv-bad)}
+main.inventory-workspace .inv-panel,
+main.inventory-workspace .inv-replenish {
+    padding:0;margin:0 0 20px;min-width:0;
+    background:var(--inv-paper);border:1px solid var(--inv-line);
+    border-radius:12px;box-shadow:0 2px 8px #29262205;
+}
+main.inventory-workspace .inv-replenish {
+    padding:20px;background:var(--inv-cream);
+    scroll-margin-top:96px;
+}
+main.inventory-workspace .inv-section-heading {margin-bottom:17px}
+main.inventory-workspace .inv-section-heading h2,
+main.inventory-workspace .inv-panel-heading h2 {
+    margin:0;color:var(--inv-ink);font-size:17px;line-height:1.35;font-weight:650;
+    letter-spacing:-.18px;
+}
+main.inventory-workspace .inv-section-heading p {
+    margin:5px 0 0;color:var(--inv-muted);font-size:13px;line-height:1.5;
+}
+main.inventory-workspace .inv-form {
+    display:grid;
+    grid-template-columns:minmax(0,2fr) minmax(120px,1fr) auto;
+    gap:14px;align-items:end;margin:0;
+}
+main.inventory-workspace .inv-form label {
+    display:flex;flex-direction:column;gap:6px;min-width:0;
+    color:var(--inv-ink);font-size:12px;font-weight:650;
+}
+main.inventory-workspace .inv-form input:not([type=hidden]),
+main.inventory-workspace .inv-form select {
+    min-width:0;width:100%;max-width:100%;min-height:42px;padding:10px 12px;
+    border-radius:8px;border:1px solid #94836d;background:var(--inv-paper);
+    color:var(--inv-ink);box-shadow:none;font-size:13px;
+}
+main.inventory-workspace input::placeholder {color:var(--inv-muted);opacity:1}
+main.inventory-workspace .inv-form-note {
+    margin:10px 0 0;color:var(--inv-muted);font-size:12px;
+}
+main.inventory-workspace .inv-panel {overflow:hidden}
+main.inventory-workspace .inv-panel-heading {
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    gap:8px;padding:17px 20px;border-bottom:1px solid var(--inv-line);
+}
+main.inventory-workspace .inv-count {color:var(--inv-muted);font-size:12px;font-weight:550}
+main.inventory-workspace .inv-table-wrap {
+    max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+    scrollbar-color:#b4a48c var(--inv-bg)
+}
+main.inventory-workspace .inv-table-wrap:focus-visible {outline-offset:-3px}
+main.inventory-workspace table.inv-table {
+    border-collapse:collapse;width:100%;min-width:530px;
+    table-layout:auto;color:var(--inv-ink);font-size:13px;
+}
+main.inventory-workspace table.inv-history-table {min-width:650px}
+main.inventory-workspace .inv-table thead th {
+    padding:13px 16px;text-align:left;white-space:nowrap;
+    font-size:12px;font-weight:650;color:var(--inv-muted);
+    background:var(--inv-bg);border-bottom:1px solid var(--inv-line);
+    letter-spacing:0;text-transform:none;
+}
+main.inventory-workspace .inv-table tbody td {
+    padding:16px;vertical-align:middle;
+    background:transparent;border-bottom:1px solid #eee8df;
+}
+main.inventory-workspace .inv-table tbody tr:last-child td {border-bottom:0}
+main.inventory-workspace .inv-table tbody tr:hover,
+main.inventory-workspace .inv-table tbody tr:focus-within {background:#f8f4ed}
+main.inventory-workspace .inv-sku {color:var(--inv-muted);overflow-wrap:anywhere;min-width:96px}
+main.inventory-workspace .inv-product {min-width:150px;max-width:340px;overflow-wrap:anywhere}
+main.inventory-workspace .inv-product strong {font-size:14px;font-weight:650;line-height:1.45}
+main.inventory-workspace .inv-table .inv-number {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+main.inventory-workspace .inv-qty-badge {
+    display:inline-block;min-width:42px;text-align:center;
+    padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;line-height:1.2;
+}
+main.inventory-workspace .inv-qty-positive {background:var(--inv-good-bg);color:var(--inv-good)}
+main.inventory-workspace .inv-qty-zero {background:var(--inv-bad-bg);color:var(--inv-bad)}
+main.inventory-workspace .inv-status-badge {
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    min-height:26px;padding:4px 8px;border-radius:6px;font-weight:600;font-size:12px;
+}
+main.inventory-workspace .inv-status-badge::before {
+    content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:currentColor;
+}
+main.inventory-workspace .inv-active {background:var(--inv-good-bg);color:var(--inv-good)}
+main.inventory-workspace .inv-inactive {background:var(--inv-cream);color:var(--inv-muted)}
+main.inventory-workspace .inv-receipt-id {
+    min-width:160px;max-width:250px;
+    color:var(--inv-muted);font-size:12px;overflow-wrap:anywhere;
+    font-variant-numeric:tabular-nums;line-height:1.5;
+}
+main.inventory-workspace .inv-received strong {font-weight:700;color:var(--inv-good)}
+main.inventory-workspace .inv-actor {overflow-wrap:anywhere}
+main.inventory-workspace .inv-time {white-space:nowrap;font-variant-numeric:tabular-nums}
+main.inventory-workspace .inv-table .inv-empty {
+    text-align:center;color:var(--inv-muted);height:112px;padding:24px;font-size:14px;
+}
+main.inventory-workspace .inv-mobile-label {display:none}
+@media(max-width:900px){
+    main.inventory-workspace .inv-form {grid-template-columns:minmax(0,1fr) minmax(110px,.6fr)}
+    main.inventory-workspace .inv-form button {grid-column:1/-1;justify-self:end}
+}
+@media(max-width:900px){
+    main.inventory-workspace .inv-heading {align-items:flex-start;margin-bottom:18px}
+    main.inventory-workspace .inv-metrics {gap:8px;margin-bottom:16px}
+    main.inventory-workspace .inv-metric {padding:12px 10px;gap:9px;border-radius:9px}
+    main.inventory-workspace .inv-metric > span {font-size:11px;line-height:1.3}
+    main.inventory-workspace .inv-metric > strong {font-size:25px}
+    main.inventory-workspace .inv-replenish {padding:14px}
+    main.inventory-workspace .inv-form {grid-template-columns:minmax(0,1fr);gap:11px}
+    main.inventory-workspace .inv-form button {justify-self:stretch}
+    main.inventory-workspace .inv-panel-heading {padding:14px}
+    main.inventory-workspace .inv-table-wrap {overflow-x:visible}
+    main.inventory-workspace table.inv-table {display:block;min-width:0;width:100%}
+    main.inventory-workspace .inv-table thead {
+        position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+        overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;
+    }
+    main.inventory-workspace .inv-table tbody {display:block}
+    main.inventory-workspace .inv-table tbody tr {
+        display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        gap:13px 12px;align-items:start;
+        padding:15px 13px;border-bottom:1px solid var(--inv-line);
+    }
+    main.inventory-workspace .inv-table tbody tr:last-child {border-bottom:0}
+    main.inventory-workspace .inv-table tbody td {
+        display:block;min-width:0;max-width:none;padding:0;border:0;
+        text-align:left;white-space:normal;
+    }
+    main.inventory-workspace .inv-table .inv-product,
+    main.inventory-workspace .inv-table .inv-receipt-id {grid-column:1/-1}
+    main.inventory-workspace .inv-stock-table .inv-sku {grid-column:1/-1}
+    main.inventory-workspace .inv-table .inv-number {text-align:left;white-space:normal}
+    main.inventory-workspace .inv-mobile-label {
+        display:block;margin-bottom:4px;color:var(--inv-muted);
+        font-size:11px;font-weight:500;line-height:1.4;
+    }
+    main.inventory-workspace .inv-table .inv-empty {
+        grid-column:1/-1;height:auto;min-height:65px;display:grid;place-items:center;padding:12px;
+    }
+}
+@media(prefers-reduced-motion:reduce){
+    main.inventory-workspace .inv-button{transition:none}
+}
