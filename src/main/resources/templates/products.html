@@ -21,8 +21,8 @@
             <label>Mã SKU<input name="sku" maxlength="50" required></label>
             <label>Tên sản phẩm<input name="name" maxlength="150" required></label>
             <label>Thương hiệu<input name="brand" maxlength="100" required></label>
-            <label>Giá bán (đ)<input name="price" type="number" min="1" max="1000000000" required></label>
-            <label>Bảo hành (tháng)<input name="warranty" type="number" min="0" max="120" required></label>
+            <label>Giá bán (đ)<input name="price" type="number" min="1" max="1000000000" step="1" required></label>
+            <label>Bảo hành (tháng)<input name="warranty" type="number" min="0" max="120" step="1" required></label>
             <button class="catalog-button">Thêm sản phẩm</button>
         </form>
     </details>
@@ -72,14 +72,21 @@
                             <details th:if="${manager}" class="catalog-edit">
                                 <summary th:aria-label="|Chỉnh sửa ${p.name}|">Chỉnh sửa</summary>
                                 <form th:action="@{/manage/products/{id}(id=${p.id})}" method="post" class="stack catalog-edit-form">
-                                    <label>Tên<input name="name" th:value="${p.name}" required></label>
-                                    <label>Thương hiệu<input name="brand" th:value="${p.brand}" required></label>
-                                    <label>Giá<input name="price" type="number" min="1" th:value="${p.price}" required></label>
-                                    <label>Bảo hành<input name="warranty" type="number" min="0" max="120" th:value="${p.warranty}" required></label>
+                                    <label>Mã SKU<input name="sku" th:value="${p.sku}" readonly aria-readonly="true"></label>
+                                    <label>Tên<input name="name" maxlength="150" th:value="${p.name}" required></label>
+                                    <label>Thương hiệu<input name="brand" maxlength="100" th:value="${p.brand}" required></label>
+                                    <label>Giá<input name="price" type="number" min="1" max="1000000000" step="1" th:value="${p.price}" required></label>
+                                    <label>Bảo hành<input name="warranty" type="number" min="0" max="120" step="1" th:value="${p.warranty}" required></label>
                                     <label>Trạng thái<select name="active"><option value="true" th:selected="${p.active}">Đang bán</option><option value="false" th:selected="${!p.active}">Ngừng bán</option></select></label>
                                     <button class="catalog-button">Lưu thay đổi</button>
                                 </form>
                             </details>
+                            <form th:if="${manager and p.active}" th:action="@{/manage/products/{id}/discontinue(id=${p.id})}" method="post" class="inline">
+                                <button class="secondary" type="submit" th:aria-label="|Ngừng bán ${p.name}|">Ngừng bán</button>
+                            </form>
+                            <form th:if="${manager and !p.active}" th:action="@{/manage/products/{id}/reactivate(id=${p.id})}" method="post" class="inline">
+                                <button class="secondary" type="submit" th:aria-label="|Kích hoạt lại ${p.name}|">Kích hoạt lại</button>
+                            </form>
                             <form th:if="${!manager and p.stock>0}" th:action="@{/cart/change}" method="post" class="inline catalog-buy">
                                 <input type="hidden" name="id" th:value="${p.id}">
                                 <input type="hidden" name="add" value="true">
