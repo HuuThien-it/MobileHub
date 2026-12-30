@@ -1,0 +1,44 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam dpi 180
+skinparam ParticipantPadding 14
+hide footbox
+title UML-06A – Nhập hàng (mức phân tích) – v0.2
+actor "Quản lý" as A
+boundary "Giao diện tồn kho" as V
+control "Xử lý nhập hàng" as C
+entity "Danh mục" as P
+entity "Tồn kho" as T
+entity "Phiếu nhập" as R
+A -> V : Chọn hàng, nhập lượng, xác nhận
+V -> C : Gửi mã yêu cầu, hàng và lượng
+alt Sai quyền, sai mã, lượng không nguyên hoặc ngoài 1–1.000.000
+C --> V : Từ chối; không đổi dữ liệu
+else Quyền, mã và lượng hợp lệ
+C -> R : Tìm phiếu theo mã yêu cầu
+C -> P : Xác định sản phẩm
+C -> T : Xác định tồn hiện tại
+alt Sản phẩm hoặc bản ghi tồn không tồn tại
+C --> V : Từ chối; không đổi dữ liệu
+else Mã cũ, cùng người nhập, hàng và lượng
+C --> V : Trả tồn hiện tại; không tăng lần nữa
+else Mã cũ nhưng khác người, hàng hoặc lượng
+C --> V : Từ chối mã xung đột
+else Mã mới, sản phẩm ngừng bán
+C --> V : Từ chối; không đổi dữ liệu
+else Mã mới, sản phẩm đang bán
+group Ghi nhận nhập nhất quán, kể cả nhiều yêu cầu đồng thời
+C -> T : Tăng tồn đúng lượng nhập
+C -> R : Ghi phiếu nhập tương ứng
+alt Phiếu và tồn cùng được ghi nhận
+C --> V : Báo mã phiếu và tồn hiện tại
+else Không thể ghi nhận đầy đủ
+C --> V : Không thay đổi phiếu hay tồn
+end
+end
+end
+end
+@enduml
