@@ -1,0 +1,33 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam classAttributeIconSize 0
+skinparam dpi 160
+hide empty members
+
+hide footbox
+skinparam responseMessageBelowArrow true
+title UML-06A – Nhập hàng (mức phân tích)
+actor "Quản lý" as M
+boundary "Giao diện tồn kho" as V
+control "Xử lý nhập hàng" as C
+entity "Danh mục sản phẩm" as P
+entity "Tồn kho" as T
+entity "Phiếu nhập" as R
+M -> V : Chọn sản phẩm và lượng nhập
+V -> C : Gửi yêu cầu nhập
+C -> R : Kiểm mã yêu cầu
+C -> P : Kiểm tra sản phẩm
+C -> T : Đọc lượng hiện tại
+alt Yêu cầu mới hợp lệ
+C -> T : Tăng lượng tồn
+C -> R : Ghi phiếu cùng giao dịch
+C --> V : Tồn mới, mã phiếu
+else Yêu cầu đã ghi nhận, cùng nội dung
+C --> V : Tồn hiện tại; không tăng lại
+else Sai dữ liệu hoặc lỗi lưu
+C --> V : Từ chối; không đổi dữ liệu
+end
+@enduml
