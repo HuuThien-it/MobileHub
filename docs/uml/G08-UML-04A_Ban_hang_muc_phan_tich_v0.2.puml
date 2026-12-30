@@ -1,0 +1,74 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 180
+skinparam ParticipantPadding 16
+hide footbox
+title UML-04A – Bán hàng (mức phân tích) – v0.2
+actor "Nhân viên" as S
+boundary "Giao diện bán hàng" as V
+control "Xử lý bán hàng" as C
+entity "Giỏ hàng" as G
+entity "Danh mục" as P
+entity "Tồn kho" as T
+entity "Đơn hàng" as O
+control "Thanh toán mô phỏng" as M
+S -> V : Chọn hàng; thêm, sửa hoặc xóa dòng
+V -> C : Yêu cầu cập nhật giỏ
+alt Thêm hoặc sửa dòng
+C -> P : Kiểm tra hàng đang bán
+C -> T : Kiểm tra lượng tồn
+alt Hợp lệ
+C -> G : Cập nhật giỏ; hủy báo giá cũ
+else Không hợp lệ
+C --> V : Báo lỗi; giữ giỏ cũ
+end
+else Xóa dòng
+C -> G : Xóa dòng; hủy báo giá cũ
+end
+S -> V : Mở giỏ để xem tổng tiền
+V -> C : Yêu cầu báo giá
+C -> G : Đọc các dòng giỏ
+C -> P : Lấy tên, giá hiện tại
+alt Tạo được báo giá
+C --> V : Hiển thị thành tiền và tổng tiền
+else Không tạo được báo giá
+C --> V : Báo lỗi; yêu cầu điều chỉnh giỏ
+end
+newpage
+S -> V : Xác nhận báo giá
+V -> C : Gửi mã xác nhận
+C -> O : Kiểm quyền và mã theo người bán
+alt Mã cũ hợp lệ, cùng nội dung nếu có
+C -> G : Chỉ xóa giỏ khớp báo giá cũ
+C --> V : Trả mã đơn cũ; giữ giỏ mới
+else Mã sai hoặc mã cũ xung đột
+C --> V : Từ chối; không ghi thêm đơn
+else Mã mới
+C -> P : Kiểm lại tên, giá và trạng thái
+C -> T : Kiểm tồn kho trong giao dịch
+alt Báo giá thiếu/không hiệu lực hoặc tên, giá đổi
+C --> V : Yêu cầu mở giỏ và xác nhận báo giá mới
+else Không đủ tồn hoặc dữ liệu sai khác
+C --> V : Từ chối; giữ giỏ để điều chỉnh
+else Báo giá và tồn hợp lệ
+C -> M : Thực hiện thanh toán mô phỏng
+M --> C : Kết quả thanh toán
+alt Thanh toán thất bại
+C --> V : Báo lỗi; không ghi đơn hay giảm tồn
+else Thanh toán thành công
+C -> O : Ghi đơn; chuyển PAID rồi COMPLETED
+C -> T : Cập nhật tồn đúng một lần
+C -> O : Ghi mã yêu cầu gắn với đơn
+alt Giao dịch ghi nhận thành công
+C -> G : Xóa giỏ đã bán
+C --> V : Trả mã đơn thành công
+else Giao dịch lỗi
+C --> V : Hoàn tác đơn, mã yêu cầu và tồn; giữ giỏ
+end
+end
+end
+end
+@enduml
