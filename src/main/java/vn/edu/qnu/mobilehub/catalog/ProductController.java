@@ -48,12 +48,12 @@ class ProductController {
                   @RequestParam(defaultValue="") String price,
                   @RequestParam(defaultValue="") String brand,
                   @RequestParam(defaultValue="") String warranty,
-                  @RequestParam(defaultValue="true") String active,
+                  @RequestParam(required=false) String active,
                   Principal user,
                   RedirectAttributes flash) {
         accounts.require(user.getName(), Accounts.MANAGER);
         try {
-            products.update(user.getName(), id, sku, name, parsePrice(price), brand, parseWarranty(warranty), parseActive(active));
+            products.update(user.getName(), id, sku, name, parsePrice(price), brand, parseWarranty(warranty), parseOptionalActive(active));
             flash.addFlashAttribute("success", "Đã cập nhật sản phẩm.");
         } catch (BusinessException e) {
             flash.addFlashAttribute("error", e.getMessage());
@@ -102,10 +102,11 @@ class ProductController {
         try { return Integer.parseInt(text); }
         catch (NumberFormatException e) { throw new BusinessException("Thời hạn bảo hành phải là số nguyên từ 0 đến 120 tháng."); }
     }
-    private static boolean parseActive(String raw) {
-        String text = raw == null ? "" : raw.strip().trim();
-        if ("true".equalsIgnoreCase(text)) return true;
-        if ("false".equalsIgnoreCase(text)) return false;
+    private static Boolean parseOptionalActive(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        String text = raw.strip().trim();
+        if ("true".equalsIgnoreCase(text)) return Boolean.TRUE;
+        if ("false".equalsIgnoreCase(text)) return Boolean.FALSE;
         throw new BusinessException("Trạng thái sản phẩm không hợp lệ.");
     }
 }

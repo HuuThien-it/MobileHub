@@ -62,10 +62,10 @@ public class ProductService {
     }
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public void update(String actor, String id, String name, long price, String brand, int warranty, boolean active) {
-        update(actor, id, null, name, price, brand, warranty, active);
+        update(actor, id, null, name, price, brand, warranty, Boolean.valueOf(active));
     }
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public void update(String actor, String id, String submittedSku, String name, long price, String brand, int warranty, boolean active) {
+    public void update(String actor, String id, String submittedSku, String name, long price, String brand, int warranty, Boolean active) {
         accounts.require(actor, Accounts.MANAGER); lock.acquire();
         var p = require(id);
         if (submittedSku != null && !normalizeSku(submittedSku).equalsIgnoreCase(p.getSku()))
@@ -73,7 +73,8 @@ public class ProductService {
         String cleanName = cleanText(name);
         String cleanBrand = cleanText(brand);
         validate(cleanName, price, cleanBrand, warranty);
-        p.update(cleanName, Money.of(price, "VND"), cleanBrand, warranty, active);
+        boolean resolvedActive = active != null ? active : p.isActive();
+        p.update(cleanName, Money.of(price, "VND"), cleanBrand, warranty, resolvedActive);
         catalog.save(p);
     }
     @Transactional(isolation = Isolation.READ_COMMITTED)

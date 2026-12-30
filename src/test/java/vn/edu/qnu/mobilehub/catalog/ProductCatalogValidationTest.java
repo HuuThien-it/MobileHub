@@ -436,4 +436,61 @@ class ProductCatalogValidationTest {
         ProductService.Row inactiveRow = findRowAsManager(inactiveId);
         assertFalse(inactiveRow.active());
     }
+
+    @Test
+    void fr04UpdateWithoutActiveParamPreservesCurrentActiveState() throws Exception {
+        String inactiveSku = "KEEP-OFF-" + shortTag();
+        String inactiveId = products.create(manager, inactiveSku, "Máy ngừng bán gốc", 6_000_000L, "Nokia", 12);
+        products.discontinue(manager, inactiveId);
+        assertFalse(findRowAsManager(inactiveId).active());
+
+        // 1. POST update trên sản phẩm đang ngừng bán (active = false) mà KHÔNG gửi trường active -> giữ nguyên active = false
+        mvc.perform(post("/manage/products/" + inactiveId).with(user(manager).roles("MANAGER")).with(csrf())
+                        .param("name", "Máy ngừng bán đã sửa giá")
+                        .param("brand", "Nokia HMD")
+                        .param("price", "5500000")
+                        .param("warranty", "18"))
+                .andExpect(redirectedUrl("/products"))
+                .andExpect(flash().attributeExists("success"));
+
+        ProductService.Row stillInactive = findRowAsManager(inactiveId);
+        assertFalse(stillInactive.active());
+        assertEquals("Máy ngừng bán đã sửa giá", stillInactive.name());
+        assertEquals("Nokia HMD", stillInactive.brand());
+        assertEquals(5_500_000L, stillInactive.price());
+        assertEquals(18, stillInactive.warranty());
+        assertTrue(products.search(inactiveSku, false).isEmpty());
+
+        // 2. Gửi active không hợp lệ -> từ chối báo lỗi, không đổi dữ liệu và giữ nguyên active = false
+        mvc.perform(post("/manage/products/" + inactiveId).with(user(manager).roles("MANAGER")).with(csrf())
+                        .param("name", "Tên không được lưu")
+                        .param("brand", "Nokia HMD")
+                        .param("price", "5000000")
+                        .param("warranty", "18")
+                        .param("active", "invalid-flag"))
+                .andExpect(redirectedUrl("/products"))
+                .andExpect(flash().attributeExists("error"));
+        assertFalse(findRowAsManager(inactiveId).active());
+        assertEquals("Máy ngừng bán đã sửa giá", findRowAsManager(inactiveId).name());
+
+        // 3. POST update trên sản phẩm đang bán (active = true) mà KHÔNG gửi trường active -> giữ nguyên active = true
+        String activeSku = "KEEP-ON-" + shortTag();
+        String activeId = products.create(manager, activeSku, "Máy đang bán gốc", 9_000_000L, "Oppo", 12);
+        assertTrue(findRowAsManager(activeId).active());
+
+        mvc.perform(post("/manage/products/" + activeId).with(user(manager).roles("MANAGER")).with(csrf())
+                        .param("name", "Máy đang bán đã sửa giá")
+                        .param("brand", "Oppo VN")
+                        .param("price", "8800000")
+                        .param("warranty", "24"))
+                .andExpect(redirectedUrl("/products"))
+                .andExpect(flash().attributeExists("success"));
+
+        ProductService.Row stillActive = findRowAsManager(activeId);
+        assertTrue(stillActive.active());
+        assertEquals("Máy đang bán đã sửa giá", stillActive.name());
+        assertEquals("Oppo VN", stillActive.brand());
+        assertEquals(8_800_000L, stillActive.price());
+        assertEquals(24, stillActive.warranty());
+    }
 }
