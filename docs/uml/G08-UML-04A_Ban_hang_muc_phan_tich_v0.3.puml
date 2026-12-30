@@ -1,0 +1,93 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam dpi 180
+skinparam ParticipantPadding 14
+hide footbox
+title UML-04A – Bán hàng (mức phân tích) – v0.3
+actor "Nhân viên" as S
+boundary "Giao diện bán hàng" as V
+control "Xử lý bán hàng" as C
+entity "Giỏ hàng" as G
+entity "Danh mục" as P
+entity "Tồn kho" as T
+entity "Yêu cầu bán" as R
+entity "Đơn hàng" as O
+control "Thanh toán mô phỏng" as M
+loop Nhân viên còn cần chỉnh giỏ
+S -> V : Thêm, sửa hoặc xóa dòng
+V -> C : Yêu cầu thay đổi giỏ
+alt Thêm hoặc sửa
+C -> P : Xác định hàng đang bán
+C -> T : Kiểm tra khả năng đáp ứng lượng mới
+alt Hàng đang bán, lượng nguyên 1–1.000.000, đủ tồn, tối đa 100 dòng
+C -> G : Gộp hoặc sửa dòng; bỏ báo giá cũ
+C --> V : Cập nhật thành công
+else Không đáp ứng điều kiện
+C --> V : Từ chối; giữ giỏ cũ
+end
+else Xóa dòng
+C -> G : Xóa dòng; bỏ báo giá cũ
+C --> V : Cập nhật thành công
+end
+end
+S -> V : Mở giỏ hàng
+V -> C : Yêu cầu báo giá
+C -> G : Đọc các dòng giỏ
+loop Mỗi dòng trong giỏ
+C -> P : Lấy tên, giá và trạng thái hiện tại
+end
+alt Mọi dòng có hàng đang bán, giá và lượng hợp lệ
+C -> G : Lưu báo giá mới và tổng VND
+C --> V : Hiển thị báo giá; giỏ rỗng không được bán
+else Có dòng không hợp lệ
+C --> V : Báo lỗi; bỏ báo giá cũ
+end
+newpage
+S -> V : Xác nhận bán theo báo giá
+V -> C : Gửi mã xác nhận; tùy chọn mô phỏng lỗi
+C -> R : Xác định yêu cầu theo người bán và mã
+alt Mã đã ghi nhận, dữ liệu tương thích, không yêu cầu lỗi
+opt Giỏ hiện tại khớp báo giá của mã cũ
+C -> G : Xóa giỏ tương ứng
+end
+C --> V : Trả đơn cũ; không bán thêm
+else Mã sai hoặc mã cũ xung đột
+C --> V : Từ chối; không ghi đơn mới
+else Mã mới hợp lệ
+C -> G : Đọc báo giá phù hợp mã xác nhận
+alt Thiếu báo giá, mã không khớp hoặc giỏ rỗng
+C --> V : Từ chối; yêu cầu mở lại giỏ
+else Có báo giá phù hợp, không rỗng
+loop Mỗi dòng báo giá
+C -> P : Đối chiếu tên, giá, trạng thái
+C -> T : Kiểm tra đủ lượng bán
+end
+alt Phát hiện tên hoặc giá đã đổi
+C --> V : Yêu cầu xem báo giá mới và xác nhận lại
+else Phát hiện hàng ngừng bán, thiếu tồn hoặc dữ liệu sai
+C --> V : Từ chối; giữ giỏ để điều chỉnh
+else Mọi dòng và tổng hợp lệ
+C -> M : Kiểm tra thanh toán tiền mặt mô phỏng
+M --> C : Chấp nhận hoặc từ chối mô phỏng
+alt Mô phỏng bị từ chối
+C --> V : Báo lỗi; không ghi nhận bán
+else Mô phỏng được chấp nhận
+group Ghi nhận bán nhất quán
+C -> O : Ghi đơn và dữ liệu lúc bán; hoàn tất đơn
+C -> T : Ghi nhận xuất kho duy nhất cho đơn
+C -> R : Gắn mã xác nhận với đơn
+alt Đơn, xuất kho và mã xác nhận cùng thành công
+C -> G : Xóa giỏ tương ứng
+C --> V : Thông báo thành công; mở đơn
+else Không thể ghi nhận đầy đủ
+C --> V : Không thay đổi đơn, tồn, mã; giữ giỏ
+end
+end
+end
+end
+end
+end
+@enduml
