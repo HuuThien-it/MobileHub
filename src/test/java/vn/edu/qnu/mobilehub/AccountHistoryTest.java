@@ -14,6 +14,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.mock.web.MockHttpSession;
 
 import vn.edu.qnu.mobilehub.account.Accounts;
 import vn.edu.qnu.mobilehub.order.HistoryService;
@@ -26,8 +27,13 @@ import vn.edu.qnu.mobilehub.sales.CheckoutService;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
@@ -172,5 +178,66 @@ class AccountHistoryTest {
                 "29/12/2026 15:45:05",
                 row.formattedDate()
         );
+    }
+
+    // FR-01: Đăng nhập thật và hủy phiên sau đăng xuất.
+    @Test
+    void logoutInvalidatesSessionAndProtectsHistory() throws Exception {
+        var login = mvc.perform(formLogin("/login")
+                .user(manager).password(PASSWORD))
+                .andExpect(authenticated().withUsername(manager))
+                .andExpect(redirectedUrl("/products"))
+                .andReturn();
+
+        var session = (MockHttpSession) login.getRequest().getSession(false);
+        assertNotNull(session);
+        mvc.perform(get("/orders").session(session))
+                .andExpect(status().isOk());
+
+        mvc.perform(post("/logout").session(session).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/"))
+                .andExpect(unauthenticated());
+        assertTrue(session.isInvalid());
+
+        mvc.perform(get("/orders"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrlPattern("**/login"))
+                .andExpect(unauthenticated());
+    }
+
+    // FR-12: Giá và tên tại lúc bán không đổi trên giao diện lịch sử.
+    @Test
+    void historicalPriceIsPreservedInHistoryPages() throws Exception {
+        String productId = products.create(manager,
+                "SKU-" + UUID.randomUUID(),
+                "Cap sac lich su ban dau", 100000, "MobileHub", 12);
+        inventory.replenish(manager, UUID.randomUUID().toString(),
+                productId, 5);
+
+        Cart cart = new Cart();
+        carts.change(cart, productId, 2, true);
+        var quote = carts.quote(cart);
+        String orderId = checkout.confirm(staff, quote.id(), quote, false);
+
+        products.update(manager, productId,
+                "Cap sac da doi ten", 120000, "MobileHub", 12, false);
+
+        mvc.perform(get("/orders/" + orderId)
+                .with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("order"))
+                .andExpect(content().string(containsString("Cap sac lich su ban dau")))
+                .andExpect(content().string(not(containsString("Cap sac da doi ten"))))
+                .andExpect(content().string(containsString("100.000")))
+                .andExpect(content().string(containsString("200.000")))
+                .andExpect(content().string(not(containsString("120.000"))));
+
+        mvc.perform(get("/orders")
+                .with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("orders"))
+                .andExpect(content().string(containsString(orderId)))
+                .andExpect(content().string(containsString("200.000")));
     }
 }
