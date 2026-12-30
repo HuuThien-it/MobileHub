@@ -10,14 +10,16 @@ hide empty members
 title UML-11 – Mô hình dữ liệu logic
 top to bottom direction
 class "UserAccount" as U <<Salespoint>> {
-  id, username, role
+  id, username, roles
 }
-class "Product / MobileProduct" as P <<Salespoint>> {
+class "Product" as P <<Salespoint>> {
   ProductId, name, price
-  sku, brand, warranty, active
+}
+class "MobileProduct" as M {
+  sku, brand, warrantyMonths, active
 }
 class "UniqueInventoryItem" as I <<Salespoint>> {
-  id, ProductId, quantity
+  id, productId, quantity
 }
 class "Order" as O <<Salespoint>> {
   OrderId, UserAccountId
@@ -25,27 +27,33 @@ class "Order" as O <<Salespoint>> {
 }
 class "OrderLine" as L <<Salespoint>> {
   productId, productName
-  quantity, linePrice
+  quantity
+  price (thành tiền dòng lúc bán)
+  /đơn giá = price / quantity
 }
 class "ChargeLine" as C <<Salespoint>> {
   amount = 0 VND
 }
 class "StockReceipt" as R {
-  id, productId, actor
+  id, productId, sku, actor
   quantity, receivedAt
 }
 class "SaleRequest" as S {
-  actor + requestId (unique)
-  orderId
+  id, actor, requestId, orderId
+  quoteFingerprint
+  unique(actor, requestId)
 }
 class "StoreMutex" as K {
   id = 1
 }
+M --|> P
 P "1" -- "1" I
 U "1" -- "0..*" O
 O "1" *-- "1..*" L
-L "0..*" -- "1" P
+L "0..*" -- "1" P : tham chiếu ID
 O "1" *-- "1" C
-R "0..*" -- "1" P
-S "1" -- "1" O
+R "0..*" -- "1" M
+U "1" -- "0..*" R : actor
+U "1" -- "0..*" S : actor
+S "1" -- "1" O : mã đơn
 @enduml

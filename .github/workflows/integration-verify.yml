@@ -1,0 +1,19 @@
+name: Integration verify
+on:
+  pull_request:
+    branches: ['integration/**', develop, main]
+  push:
+    branches: ['integration/**', 'chore/repository-professionalization']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: bash ./mvnw -B clean verify

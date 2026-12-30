@@ -1,4 +1,39 @@
+<div align="center">
+
 # MobileHub
+
+**Mobile Retail Management System**
+
+*Quản lý tinh gọn. Vận hành hiệu quả.*
+
+Java 21 · Spring Boot 3.5.6 · Salespoint 10.1.0 · Thymeleaf · MySQL 8 / H2
+
+**OOSD · Quy Nhon University · Group 08**
+
+</div>
+
+## Application design
+
+Champagne Luxury: sidebar, login 3D, catalog, inventory, cart and order history.
+
+[Design system](docs/design-system/README.md) · [Architecture](docs/architecture/README.md) · [Contribution guide](CONTRIBUTING.md)
+
+## Integration status — 29/12/2026
+
+PR [#25](https://github.com/HuuThien-it/MobileHub/pull/25) and [#23](https://github.com/HuuThien-it/MobileHub/pull/23) are merged into the integration baseline. Individual QA reported 65/65 MySQL checks and 77/77 responsive checks; these are not final team acceptance. PR #24 and remaining catalog contributions require integration review. CI and final MySQL verification remain pending.
+
+## Source layout
+
+```text
+src/main/java/       Java feature modules
+src/main/resources/  Thymeleaf, CSS, configuration
+src/test/            Automated tests
+docs/uml/            UML source diagrams
+pom.xml              Maven dependencies
+```
+
+## Original project scope and operating guide
+
 
 MobileHub is a mobile phone and accessories store management system for the Object-Oriented Software Development (OOSD) course at Quy Nhon University.
 
@@ -30,17 +65,17 @@ MobileHub is a mobile phone and accessories store management system for the Obje
 
 EX-03 (low stock alert) and EX-04 (brand search) are optional extensions, pending completion of the mandatory MVP.
 
-## Proposed technology stack
+## Technology stack
 
 - Java and Maven
 - Spring Boot and Salespoint
 - Git and GitHub for version control and collaboration
 
-Framework versions and other technology choices are pending confirmation during project foundation.
+Implemented versions are listed above; course approval remains a separate requirement.
 
 ## Current status
 
-Phase 0 (project initiation). Project scope agreed, Google Drive workspace established, Project Charter v0.1 drafted and awaiting approval. Repository and board setup is part of Phase 0.6.
+Historical initiation milestones: project scope agreed, Google Drive workspace established and Project Charter v0.1 drafted. Current integration status is documented above.
 
 - [Official Google Drive](https://drive.google.com/drive/folders/1XaQK8ugiXgafsq4dPlmVNF9XfvP-VYL9)
 - [Project Charter v0.1](https://docs.google.com/document/d/1m7VN0cJZrckr11jXRnyij9fRdGMtz5iRow4KvNxMh_o/edit)

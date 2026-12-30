@@ -11,17 +11,19 @@ title UML-08D – Thiết kế giỏ hàng
 top to bottom direction
 class "SalesController" as V {
   show()
-  change(), remove()
+  change(), remove(), checkout()
 }
 class "CartService" as S {
   change(cart, id, qty, add)
   quote(cart): Quote
 }
 class "Cart" as C {
+  MAX_QUANTITY_PER_PRODUCT = 1000000
   items: Map<String, Integer>
-  put(), remove(), clear()
+  items(), put(), remove(), clear()
 }
 class "ProductService" as P {
+  require(id), stock(product)
 }
 class "CartService.Quote" as Q {
   id, lines, total
@@ -31,7 +33,8 @@ class "CartService.Line" as L {
   unitPrice, subtotal
 }
 V ..> S
-V ..> C
+V ..> C : HTTP session
+V ..> Q : HTTP session
 S ..> C
 S ..> P
 S ..> Q : tạo

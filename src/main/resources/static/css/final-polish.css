@@ -1,0 +1,62 @@
+/* Final Polish: cross-page accessibility and responsive safeguards. */
+:root { --mh-focus:#735d3e; }
+.mh-sr-only, .mh-skip-link:not(:focus) {
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;
+}
+.sidebar .mh-skip-link:focus {
+    position:fixed;top:8px;left:8px;z-index:1000;width:auto;height:auto;
+    margin:0;padding:12px 16px;background:#292622;color:white;border-radius:7px;
+    outline:3px solid white;outline-offset:-5px;
+}
+.sidebar ~ main {overflow-wrap:anywhere;min-width:0;}
+.sidebar ~ main .page-heading > div {min-width:0;}
+.sidebar ~ main .page-heading {flex-wrap:wrap;align-items:flex-start;}
+.sidebar ~ main .page-heading .button {white-space:normal;max-width:100%;}
+.sidebar ~ main .panel, .sidebar ~ main .table-wrap {min-width:0;max-width:100%;}
+.sidebar .brand-icon, .login-showcase .brand-icon {flex-shrink:0;}
+.sidebar .account-copy, .sidebar .account-profile {min-width:0;}
+.sidebar .account-copy small {overflow-wrap:anywhere;}
+.sidebar nav a[aria-current="page"] {
+    background:#e5daca;box-shadow:inset 3px 0 #8a714d;font-weight:650;
+}
+.sidebar nav a:focus-visible,
+body :is(a,button,input,select,summary,[tabindex]):focus-visible {
+    outline:2px solid var(--mh-focus);outline-offset:2px;
+}
+body :is(input,select):focus {outline:2px solid var(--mh-focus);outline-offset:2px;}
+body .table-wrap[tabindex]:focus-visible {outline-offset:-3px;}
+body main#main-content:focus {outline:none;}
+body .button, body button {min-height:44px;}
+body button:disabled {opacity:.58;}
+body input:not([type=hidden]), body select {min-height:44px;}
+body input::placeholder {color:#6d655b;}
+body .password-toggle {min-height:0;}
+body.login-page .showcase-headline {color:#292622;}
+.login-page #mobilehub-motion-toggle {opacity:1;}
+body .mh-mobile-label {display:none;}
+body .success, body .error {overflow-wrap:anywhere;}
+@media(max-width:900px) {
+    .sidebar .account {flex-wrap:wrap;}
+    .sidebar nav a {min-width:0;white-space:normal;}
+}
+@media(min-width:601px) and (max-width:900px) {
+    .sidebar nav {grid-template-columns:repeat(auto-fit,minmax(140px,1fr));}
+}
+@media(max-width:390px) {
+    .sidebar {padding:12px;}
+    .sidebar .account {align-items:center;}
+    .sidebar nav a {gap:7px;padding:8px;}
+    .sidebar ~ main {padding:20px 12px 36px;}
+    .login-page .login-content {padding-inline:18px;}
+    .login-page .login-showcase {padding-inline:18px;}
+}
+@media(prefers-reduced-motion:reduce) {
+    html{scroll-behavior:auto;}
+}
+@media(forced-colors:active) {
+    body :is(a,button,input,select,summary,[tabindex]):focus-visible {
+        outline:2px solid Highlight;
+    }
+    .sidebar nav a[aria-current="page"] {outline:1px solid Highlight;}
+}

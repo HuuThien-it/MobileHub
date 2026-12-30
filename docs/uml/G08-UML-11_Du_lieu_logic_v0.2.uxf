@@ -6,7 +6,7 @@
     <coordinates>
       <x>20</x>
       <y>12</y>
-      <w>892</w>
+      <w>944</w>
       <h>45</h>
     </coordinates>
     <panel_attributes>UML-11 – Mô hình dữ liệu logic
@@ -16,51 +16,63 @@ bg=white</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>49</x>
+      <x>272</x>
       <y>80</y>
-      <w>233</w>
+      <w>243</w>
       <h>102</h>
     </coordinates>
     <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
 UserAccount
 --
-id, username, role</panel_attributes>
+id, username, roles</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>314</x>
-      <y>650</y>
-      <w>336</w>
-      <h>124</h>
+      <x>487</x>
+      <y>1024</y>
+      <w>280</w>
+      <h>102</h>
     </coordinates>
     <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
-Product / MobileProduct
+Product
 --
-ProductId, name, price
-sku, brand, warranty, active</panel_attributes>
+ProductId, name, price</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>344</x>
-      <y>847</y>
-      <w>275</w>
+      <x>558</x>
+      <y>648</y>
+      <w>411</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>MobileProduct
+--
+sku, brand, warrantyMonths, active</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>488</x>
+      <y>1200</y>
+      <w>277</w>
       <h>102</h>
     </coordinates>
     <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
 UniqueInventoryItem
 --
-id, ProductId, quantity</panel_attributes>
+id, productId, quantity</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>188</x>
-      <y>255</y>
+      <x>121</x>
+      <y>488</y>
       <w>289</w>
       <h>124</h>
     </coordinates>
@@ -74,23 +86,25 @@ dateCreated, status</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>25</x>
-      <y>452</y>
-      <w>297</w>
-      <h>124</h>
+      <x>306</x>
+      <y>765</y>
+      <w>367</w>
+      <h>168</h>
     </coordinates>
     <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
 OrderLine
 --
 productId, productName
-quantity, linePrice</panel_attributes>
+quantity
+price (thành tiền dòng lúc bán)
+/đơn giá = price / quantity</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>382</x>
-      <y>464</y>
+      <x>25</x>
+      <y>798</y>
       <w>222</w>
       <h>102</h>
     </coordinates>
@@ -103,35 +117,36 @@ amount = 0 VND</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>664</x>
-      <y>464</y>
-      <w>253</w>
+      <x>618</x>
+      <y>284</y>
+      <w>292</w>
       <h>102</h>
     </coordinates>
     <panel_attributes>StockReceipt
 --
-id, productId, actor
+id, productId, sku, actor
 quantity, receivedAt</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>340</x>
-      <y>80</y>
-      <w>321</w>
-      <h>102</h>
+      <x>229</x>
+      <y>273</y>
+      <w>330</w>
+      <h>124</h>
     </coordinates>
     <panel_attributes>SaleRequest
 --
-actor + requestId (unique)
-orderId</panel_attributes>
+id, actor, requestId, orderId
+quoteFingerprint
+unique(actor, requestId)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>721</x>
+      <x>574</x>
       <y>91</y>
       <w>163</w>
       <h>80</h>
@@ -144,92 +159,133 @@ id = 1</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>197</x>
+      <x>186</x>
       <y>168</y>
-      <w>128</w>
-      <h>115</h>
+      <w>187</w>
+      <h>348</h>
     </coordinates>
     <panel_attributes>lt=-
 m1=1
 m2=0..*</panel_attributes>
-    <additional_attributes>13;14;34;36;58;63;80;87</additional_attributes>
+    <additional_attributes>139;14;83;54;13;105;13;105;13;105;13;229;13;229;13;229;34;278;53;320</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>468</x>
-      <y>760</y>
-      <w>49</w>
-      <h>115</h>
+      <x>472</x>
+      <y>168</y>
+      <w>273</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>lt=-
+actor
 m1=1
-m2=1</panel_attributes>
-    <additional_attributes>13;14;13;38;13;65;13;87</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>210</x>
-      <y>379</y>
-      <w>110</w>
-      <h>101</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
-m1=1
-m2=1..*</panel_attributes>
-    <additional_attributes>62;14;46;34;28;55;13;73</additional_attributes>
+m2=0..*</panel_attributes>
+    <additional_attributes>13;14;70;45;143;85;201;116</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>381</x>
-      <y>379</y>
-      <w>107</w>
-      <h>112</h>
+      <y>168</y>
+      <w>85</w>
+      <h>133</h>
+    </coordinates>
+    <panel_attributes>lt=-
+actor
+m1=1
+m2=0..*</panel_attributes>
+    <additional_attributes>13;14;13;41;13;76;13;105</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>613</x>
+      <y>1112</y>
+      <w>49</w>
+      <h>116</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>13;14;13;37;13;65;13;88</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>664</x>
+      <y>714</y>
+      <w>111</w>
+      <h>325</h>
+    </coordinates>
+    <panel_attributes>lt=-|&gt;</panel_attributes>
+    <additional_attributes>91;14;73;95;33;273;33;273;33;273;24;283;13;297</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>309</x>
+      <y>612</y>
+      <w>165</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
+m2=1..*</panel_attributes>
+    <additional_attributes>13;14;45;56;85;109;117;152</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>145</x>
+      <y>614</y>
+      <w>123</w>
+      <h>211</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
 m1=1
 m2=1</panel_attributes>
-    <additional_attributes>13;14;32;37;53;63;71;84</additional_attributes>
+    <additional_attributes>87;14;64;67;33;137;13;183</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>256</x>
-      <y>562</y>
-      <w>177</w>
-      <h>116</h>
+      <x>527</x>
+      <y>919</y>
+      <w>173</w>
+      <h>133</h>
+    </coordinates>
+    <panel_attributes>lt=-
+tham chiếu ID
+m1=0..*
+m2=1</panel_attributes>
+    <additional_attributes>13;14;32;44;52;78;69;105</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>750</x>
+      <y>372</y>
+      <w>61</w>
+      <h>305</h>
     </coordinates>
     <panel_attributes>lt=-
 m1=0..*
 m2=1</panel_attributes>
-    <additional_attributes>13;14;50;37;92;64;129;88</additional_attributes>
+    <additional_attributes>13;14;13;85;13;213;13;277</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>565</x>
-      <y>551</y>
-      <w>195</w>
-      <h>126</h>
+      <x>289</x>
+      <y>383</y>
+      <w>132</w>
+      <h>132</h>
     </coordinates>
     <panel_attributes>lt=-
-m1=0..*
-m2=1</panel_attributes>
-    <additional_attributes>147;14;106;40;56;71;13;98</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>375</x>
-      <y>168</y>
-      <w>116</w>
-      <h>115</h>
-    </coordinates>
-    <panel_attributes>lt=-
+mã đơn
 m1=1
 m2=1</panel_attributes>
-    <additional_attributes>80;14;59;36;35;63;13;87</additional_attributes>
+    <additional_attributes>68;14;51;42;30;76;13;104</additional_attributes>
   </element>
 </diagram>

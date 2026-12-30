@@ -1,0 +1,48 @@
+/* MobileHub Champagne POS */
+main:has(.checkout-grid){--pos-border:#e4dcd0;--pos-accent:#8a714d;--pos-paper:#fffdf9;color:#292622;}
+main:has(.checkout-grid) .page-heading{margin-bottom:24px;}
+.checkout-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:20px;align-items:start;}
+.checkout-grid .panel{background:var(--pos-paper);border:1px solid var(--pos-border);border-radius:14px;padding:22px;min-width:0;box-shadow:none;}
+.checkout-grid h2{font-size:19px;margin:0 0 20px;}
+.checkout-grid .table-wrap{overflow-x:auto;}
+.checkout-grid table{width:100%;border-collapse:collapse;}
+.checkout-grid th{background:#f5f1eb;text-align:left;font-size:12px;color:#655d52;}
+.checkout-grid td,.checkout-grid th{padding:14px 10px;border-bottom:1px solid var(--pos-border);}
+.checkout-grid td:first-child{font-weight:600;overflow-wrap:anywhere;}
+.checkout-grid .inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.checkout-grid input[type=number]{width:80px;min-width:0;}
+.checkout-grid button,.checkout-grid input,.checkout-grid select{min-height:44px;border-radius:8px;}
+.checkout-grid aside .total{font-size:clamp(24px,3vw,36px);font-weight:700;color:#705a3d;overflow-wrap:anywhere;margin:8px 0 24px;font-variant-numeric:tabular-nums;}
+.checkout-grid aside .stack{display:grid;gap:16px;}
+.checkout-grid aside label{display:grid;gap:8px;}
+.checkout-grid aside select{width:100%;}
+.checkout-grid aside button{background:#735d3e;color:white;width:100%;}
+.checkout-grid button:disabled{opacity:.5;cursor:not-allowed;}
+.checkout-grid .empty{padding:48px 12px;text-align:center;color:#655d52;}
+.checkout-grid :focus-visible{outline:3px solid #8a714d;outline-offset:3px;}
+.pos-note{font-size:13px;color:#655d52;line-height:1.5;margin:0 0 16px;}
+@media(max-width:1100px){.checkout-grid{grid-template-columns:minmax(0,1fr);}}
+
+.mh-cart .checkout-grid .mh-cart-price,
+.mh-cart .checkout-grid .mh-cart-subtotal {font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.mh-cart .checkout-grid .table-wrap {min-width:0;}
+.mh-cart .checkout-grid .mh-cart-remove form {margin:0;}
+.mh-cart .mh-cart-fallback{overflow-wrap:anywhere;}
+/* Stack the purchase summary when the fixed sidebar leaves too little space. */
+@media(max-width:1200px) {.mh-cart .checkout-grid{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:900px) {
+    .mh-cart .checkout-grid .panel {padding:14px;}
+    .mh-cart .checkout-grid table, .mh-cart .checkout-grid tbody {display:block;width:100%;min-width:0;}
+    .mh-cart .checkout-grid thead {
+        position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;
+    }
+    .mh-cart .checkout-grid tbody tr {
+        display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        gap:12px;padding:12px 10px;border:1px solid var(--pos-border);border-radius:10px;margin-bottom:10px;
+    }
+    .mh-cart .checkout-grid tbody td {display:block;min-width:0;border:0;padding:0;overflow-wrap:anywhere;}
+    .mh-cart .checkout-grid .mh-mobile-label {display:block;font-size:12px;color:#655d52;font-weight:500;margin-bottom:5px;}
+    .mh-cart .mh-cart-name, .mh-cart .mh-cart-quantity, .mh-cart .mh-cart-remove {grid-column:1/-1;}
+    .mh-cart .mh-cart-remove {text-align:right;}
+    .mh-cart .mh-cart-quantity form {display:flex;flex-wrap:wrap;}
+}
