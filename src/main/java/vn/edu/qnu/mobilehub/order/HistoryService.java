@@ -1,6 +1,8 @@
 package vn.edu.qnu.mobilehub.order;
 
 import java.util.List;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import org.salespointframework.order.*;
 import org.salespointframework.order.Order.OrderIdentifier;
 import org.springframework.stereotype.Service;
@@ -11,33 +13,106 @@ import vn.edu.qnu.mobilehub.shared.BusinessException;
 
 @Service
 public class HistoryService {
+
     private final OrderManagement<Order> orders;
     private final Accounts accounts;
-    public HistoryService(OrderManagement<Order> orders, Accounts accounts) { this.orders=orders;this.accounts=accounts; }
-    public record Line(String productId,String name,long quantity,long unitPrice,long subtotal){}
-    public record Row(String id,String seller,String date,long total,List<Line> lines){}
-    @Transactional(readOnly=true)
-    public List<Row> list(String actor) {
-        var user=accounts.get(actor);
-        if (!user.hasRole(Accounts.MANAGER) && !user.hasRole(Accounts.STAFF)) throw new AccessDeniedException("Không có quyền.");
-        var source=user.hasRole(Accounts.MANAGER)?orders.findBy(OrderStatus.COMPLETED):orders.findBy(user);
-        return source.stream().filter(Order::isCompleted).map(this::row).sorted(java.util.Comparator.comparing(Row::date).reversed()).toList();
+
+    public HistoryService(OrderManagement<Order> orders, Accounts accounts) {
+        this.orders = orders;
+        this.accounts = accounts;
     }
-    @Transactional(readOnly=true)
-    public Row detail(String actor,String id) {
-        var user=accounts.get(actor);
-        var order=orders.get(OrderIdentifier.of(id)).filter(Order::isCompleted).orElseThrow(()->new BusinessException("Không tìm thấy đơn hàng."));
-        if (!user.hasRole(Accounts.MANAGER) && (!user.hasRole(Accounts.STAFF) || !user.getId().equals(order.getUserAccountIdentifier())))
+
+    public record Line(
+        String productId,
+        String name,
+        long quantity,
+        long unitPrice,
+        long subtotal
+    ) {}
+
+    public record Row(
+        String id,
+        String seller,
+        String date,
+        long total,
+        List<Line> lines
+    ) {
+        // Định dạng ngày giờ để hiển thị trên giao diện
+        public String formattedDate() {
+            return LocalDateTime.parse(date)
+                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public List<Row> list(String actor) {
+
+        var user = accounts.get(actor);
+
+        if (!user.hasRole(Accounts.MANAGER)
+                && !user.hasRole(Accounts.STAFF)) {
+            throw new AccessDeniedException("Không có quyền.");
+        }
+
+        var source = user.hasRole(Accounts.MANAGER)
+                ? orders.findBy(OrderStatus.COMPLETED)
+                : orders.findBy(user);
+
+        return source.stream()
+                .filter(Order::isCompleted)
+                .map(this::row)
+                .sorted(java.util.Comparator.comparing(Row::date).reversed())
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public Row detail(String actor, String id) {
+
+        var user = accounts.get(actor);
+
+        var order = orders.get(OrderIdentifier.of(id))
+                .filter(Order::isCompleted)
+                .orElseThrow(() ->
+                    new BusinessException("Không tìm thấy đơn hàng.")
+                );
+
+        // Quản lý xem mọi đơn, nhân viên chỉ xem đơn của mình
+        if (!user.hasRole(Accounts.MANAGER)
+                && (!user.hasRole(Accounts.STAFF)
+                || !user.getId().equals(order.getUserAccountIdentifier()))) {
+
             throw new AccessDeniedException("Không có quyền xem đơn hàng.");
+        }
+
         return row(order);
     }
+
     private Row row(Order order) {
-        var lines=order.getOrderLines().stream().map(l -> {
-            long qty=l.getQuantity().getAmount().longValueExact();
-            long subtotal=l.getPrice().getNumber().longValueExact();
-            return new Line(l.getProductIdentifier().toString(),l.getProductName(),qty,subtotal/qty,subtotal);
+
+        var lines = order.getOrderLines().stream().map(l -> {
+
+            long qty = l.getQuantity()
+                    .getAmount().longValueExact();
+
+            long subtotal = l.getPrice()
+                    .getNumber().longValueExact();
+
+            return new Line(
+                l.getProductIdentifier().toString(),
+                l.getProductName(),
+                qty,
+                subtotal / qty,
+                subtotal
+            );
+
         }).toList();
-        return new Row(order.getId().toString(),order.getUserAccountIdentifier().toString(),order.getDateCreated().toString(),
-                order.getTotal().getNumber().longValueExact(),lines);
+
+        return new Row(
+            order.getId().toString(),
+            order.getUserAccountIdentifier().toString(),
+            order.getDateCreated().toString(),
+            order.getTotal().getNumber().longValueExact(),
+            lines
+        );
     }
 }

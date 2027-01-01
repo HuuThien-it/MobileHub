@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout :: head('Không có quyền truy cập')}"></head>
+
+<body style="
+    background: var(--color-background, #FAF8F4);
+    color: var(--color-text, #292622);
+    font-family: var(--font-body, 'Be Vietnam Pro', Inter, 'Segoe UI', Arial, sans-serif);
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 16px;
+">
+
+    <main class="auth" style="
+        width: 100%;
+        max-width: 460px;
+        margin: 0;
+        padding: clamp(24px, 5vw, 36px);
+        background: var(--color-surface, #FFFFFF);
+        border: 1px solid var(--color-border, #DED5C7);
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(41, 38, 34, 0.04);
+    ">
+
+        <div class="brand" style="color: #292622;">
+            <span class="brand-icon"
+                  style="background: var(--color-accent, #8A714D);">
+                M
+            </span>
+            <span>MobileHub</span>
+        </div>
+
+        <h1 style="
+            font-size: clamp(56px, 8vw, 72px);
+            color: var(--color-accent, #8A714D);
+            margin: 28px 0 8px;
+            font-weight: 700;
+        ">
+            403
+        </h1>
+
+        <h2 style="color: #292622; font-size: 24px;">
+            Không có quyền truy cập
+        </h2>
+
+        <p class="error" role="alert" style="
+            background: var(--color-danger-bg, #FBEAEC);
+            color: var(--color-danger, #A12D35);
+            border-radius: 6px;
+        ">
+            Bạn không có quyền thực hiện chức năng này.
+        </p>
+
+        <p class="muted" style="color: #70675C;">
+            Vui lòng quay lại hệ thống hoặc liên hệ
+            quản lý nếu cần hỗ trợ.
+        </p>
+
+        <a class="button"
+           th:href="@{/products}"
+           style="
+               display: block;
+               text-align: center;
+               background: var(--color-accent-hover, #735D3E);
+               border-color: var(--color-accent-hover, #735D3E);
+               color: #FFFFFF;
+               padding: 13px 16px;
+               border-radius: 6px;
+               white-space: normal;
+               margin-top: 24px;
+           ">
+            Quay lại hệ thống
+        </a>
+
+    </main>
+
+</body>
+</html>
