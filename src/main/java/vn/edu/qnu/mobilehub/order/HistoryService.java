@@ -16,14 +16,17 @@ public class HistoryService {
 
     private final OrderManagement<Order> orders;
     private final Accounts accounts;
+    private final jakarta.persistence.EntityManager em;
 
-    public HistoryService(OrderManagement<Order> orders, Accounts accounts) {
+    public HistoryService(OrderManagement<Order> orders, Accounts accounts, jakarta.persistence.EntityManager em) {
         this.orders = orders;
         this.accounts = accounts;
+        this.em = em;
     }
 
     public record Line(
         String productId,
+        String sku,
         String name,
         long quantity,
         long unitPrice,
@@ -60,7 +63,7 @@ public class HistoryService {
 
         return source.stream()
                 .filter(Order::isCompleted)
-                .map(this::row)
+                .map(order -> row(order, false))
                 .sorted(java.util.Comparator.comparing(Row::date).reversed())
                 .toList();
     }
@@ -84,28 +87,36 @@ public class HistoryService {
             throw new AccessDeniedException("Không có quyền xem đơn hàng.");
         }
 
-        return row(order);
+        return row(order, true);
     }
 
-    private Row row(Order order) {
+    private BusinessException snapshotError() {
+        return new BusinessException("Lỗi dữ liệu: snapshot dòng đơn hàng thiếu hoặc không hợp lệ.");
+    }
 
-        var lines = order.getOrderLines().stream().map(l -> {
-
-            long qty = l.getQuantity()
-                    .getAmount().longValueExact();
-
-            long subtotal = l.getPrice()
-                    .getNumber().longValueExact();
-
-            return new Line(
-                l.getProductIdentifier().toString(),
-                l.getProductName(),
-                qty,
-                subtotal / qty,
-                subtotal
-            );
-
-        }).toList();
+    private Row row(Order order, boolean detail) {
+        List<Line> lines = List.of();
+        if (detail) {
+            var snapshots = em.createQuery("select s from OrderLineSnapshot s where s.orderId = :id", OrderLineSnapshot.class)
+                    .setParameter("id", order.getId().toString()).getResultList();
+            var byProduct = new java.util.HashMap<String, OrderLineSnapshot>();
+            for (var snapshot : snapshots) {
+                if (byProduct.put(snapshot.productId(), snapshot) != null) throw snapshotError();
+            }
+            lines = order.getOrderLines().stream().map(line -> {
+                var snapshot = byProduct.remove(line.getProductIdentifier().toString());
+                if (snapshot == null || snapshot.sku() == null || snapshot.sku().isBlank()
+                        || snapshot.name() == null || snapshot.name().isBlank()
+                        || snapshot.quantity() != line.getQuantity().getAmount().longValueExact()
+                        || snapshot.subtotal() != line.getPrice().getNumber().longValueExact()
+                        || snapshot.unitPrice() <= 0 || snapshot.quantity() <= 0
+                        || snapshot.subtotal() / snapshot.quantity() != snapshot.unitPrice()
+                        || snapshot.subtotal() % snapshot.quantity() != 0) throw snapshotError();
+                return new Line(snapshot.productId(), snapshot.sku(), snapshot.name(),
+                        snapshot.quantity(), snapshot.unitPrice(), snapshot.subtotal());
+            }).toList();
+            if (!byProduct.isEmpty() || lines.isEmpty()) throw snapshotError();
+        }
 
         return new Row(
             order.getId().toString(),
