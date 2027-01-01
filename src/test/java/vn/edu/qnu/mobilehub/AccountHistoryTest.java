@@ -221,7 +221,8 @@ class AccountHistoryTest {
         String orderId = checkout.confirm(staff,"history-fixture",quote.id(),quote.id(),cart,quote,false).orderId();
 
         products.update(manager, productId,
-                "Cap sac da doi ten", 120000, "MobileHub", 12, false);
+                "Cap sac da doi ten", 120000, "MobileHub", 12);
+        products.discontinue(manager, productId);
 
         mvc.perform(get("/orders/" + orderId)
                 .with(user(staff).roles("STAFF")))

@@ -73,7 +73,9 @@ class MobileHubScenarioTest {
         var quote=boundQuote(staff,cart); assertEquals(250000,quote.total());
         String order=confirm(staff,quote.id(),quote,false);
         assertEquals(3,stock(a));assertEquals(3,stock(b));assertEquals(250000,history.detail(staff,order).total());
-        products.update(manager,a,"Tên mới",120000,"MobileHub",12,false);
+        products.update(manager,a,"Tên mới",120000,"MobileHub",12);
+        products.discontinue(manager,a);
+        assertFalse(products.require(a).isActive());
         var row=history.detail(staff,order);
         assertEquals(250000,row.total());assertTrue(row.lines().stream().anyMatch(l->l.productId().equals(a)&&l.unitPrice()==100000&&l.name().equals("Điện thoại mẫu")));
         assertEquals(1,history.list(staff).size());
@@ -113,7 +115,7 @@ class MobileHubScenarioTest {
     @Test void priceChangesRequireNewConfirmation(){
         String a=product(100000,2);
         var q=quote(a,1);
-        products.update(manager,a,"Tên mới",120000,"MobileHub",12,true);
+        products.update(manager,a,"Tên mới",120000,"MobileHub",12);
         assertThrows(BusinessException.class,()->confirm(staff,q.id(),q,false));
         assertEquals(2,stock(a));assertTrue(history.list(staff).isEmpty());
         var newQuote=quote(a,1);String result=confirm(staff,newQuote.id(),newQuote,false);

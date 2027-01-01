@@ -34,6 +34,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -129,9 +130,9 @@ class SalesIntegrityTest {
 
     @Test void priceNameAndActiveChangeRequireNewQuoteAndInactiveIsRemovedOnView(){
         String p=product(5);Cart c=cart(staff,p,1);var q=quote(staff,c);
-        products.update(manager,p,"Original phone",130000,"Test",12,true);
+        products.update(manager,p,"Original phone",130000,"Test",12);
         assertThrows(BusinessException.class,()->confirm(staff,id(),c,q));
-        var q2=quote(staff,c);products.update(manager,p,"Renamed",130000,"Test",12,true);
+        var q2=quote(staff,c);products.update(manager,p,"Renamed",130000,"Test",12);
         assertThrows(BusinessException.class,()->confirm(staff,id(),c,q2));
         var q3=quote(staff,c);products.discontinue(manager,p);
         assertThrows(BusinessException.class,()->confirm(staff,id(),c,q3));
@@ -150,6 +151,32 @@ class SalesIntegrityTest {
         } finally {
             // Restore only the isolated test fixture, never the application path.
             tx.executeWithoutResult(s -> inventory.save(new UniqueInventoryItem(products.require(p),Quantity.of(1))));
+        }
+    }
+
+    @Test void inventoryPageDistinguishesMissingFromZeroAndRejectsDirectReplenishment() throws Exception {
+        String missing=product(1), zero=product(0);
+        assertEquals(1,jdbc.update("delete from unique_inventory_item where product_product_id=?",missing));
+        try {
+            assertTrue(products.search("",true).stream().filter(row -> row.id().equals(missing))
+                    .findFirst().orElseThrow().missingStock());
+            assertEquals(0L,stock(zero));
+            mvc.perform(get("/inventory").with(user(manager).roles("MANAGER")))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(containsString("Thiếu mục tồn kho")))
+                    .andExpect(content().string(containsString("value=\""+zero+"\"")))
+                    .andExpect(content().string(not(containsString("value=\""+missing+"\""))));
+            mvc.perform(get("/inventory").with(user(staff).roles("STAFF")))
+                    .andExpect(status().isOk())
+                    .andExpect(content().string(containsString("Thiếu mục tồn kho")));
+            mvc.perform(post("/manage/inventory/replenish").with(user(manager).roles("MANAGER")).with(csrf())
+                    .param("id",missing).param("requestId",id()).param("quantity","1"))
+                    .andExpect(redirectedUrl("/inventory"))
+                    .andExpect(flash().attribute("error",containsString("Lỗi dữ liệu")));
+            assertEquals(0L,jdbc.queryForObject("select count(*) from unique_inventory_item where product_product_id=?",Long.class,missing));
+            assertEquals(0L,stock(zero));
+        } finally {
+            tx.executeWithoutResult(status -> inventory.save(new UniqueInventoryItem(products.require(missing),Quantity.of(1))));
         }
     }
 
@@ -179,7 +206,9 @@ class SalesIntegrityTest {
         var q=quote(staff,c);String orderId=confirm(staff,id(),c,q).orderId();
         var before=snapshots.findByOrderId(orderId);
         assertEquals(2,before.size());assertEquals(2,before.stream().map(OrderLineSnapshot::getLineId).distinct().count());
-        products.update(manager,p,"New name",999999,"Test",6,false);
+        products.update(manager,p,"New name",999999,"Test",6);
+        products.discontinue(manager,p);
+        assertFalse(products.require(p).isActive());
         var rows=tx.execute(s -> reader.readCompleted(orders.get(Order.OrderIdentifier.of(orderId)).orElseThrow()));
         assertEquals(2,rows.size());
         var row=rows.stream().filter(x->x.productId().equals(p)).findFirst().orElseThrow();

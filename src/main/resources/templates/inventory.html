@@ -22,11 +22,11 @@
         </div>
         <div class="inv-metric">
             <span>Còn tồn</span>
-            <strong class="inv-green" th:text="${#lists.size(products.?[stock > 0])}">0</strong>
+            <strong class="inv-green" th:text="${#lists.size(products.?[!missingStock and stock > 0])}">0</strong>
         </div>
         <div class="inv-metric">
             <span>Tồn bằng 0</span>
-            <strong class="inv-red" th:text="${#lists.size(products.?[stock == 0])}">0</strong>
+            <strong class="inv-red" th:text="${#lists.size(products.?[!missingStock and stock == 0])}">0</strong>
         </div>
     </div>
 
@@ -40,7 +40,7 @@
             <label>Sản phẩm
                 <select name="id" required>
                     <option value="">Chọn sản phẩm</option>
-                    <option th:each="p:${products}" th:if="${p.active}" th:value="${p.id}" th:text="${p.sku+' – '+p.name}"></option>
+                    <option th:each="p:${products}" th:if="${p.active and !p.missingStock}" th:value="${p.id}" th:text="${p.sku+' – '+p.name}"></option>
                 </select>
             </label>
             <label>Số lượng nhập
@@ -85,7 +85,8 @@
                         </td>
                         <td role="cell" class="inv-number inv-quantity">
                             <span class="inv-mobile-label" aria-hidden="true">Số lượng tồn</span>
-                            <span class="inv-qty-badge" th:classappend="${p.stock == 0 ? ' inv-qty-zero' : ' inv-qty-positive'}" th:text="${p.stock}"></span>
+                            <span th:if="${p.missingStock}" class="inv-qty-badge inv-qty-zero">Thiếu mục tồn kho</span>
+                            <span th:unless="${p.missingStock}" class="inv-qty-badge" th:classappend="${p.stock == 0 ? ' inv-qty-zero' : ' inv-qty-positive'}" th:text="${p.stock}"></span>
                         </td>
                         <td role="cell" class="inv-status">
                             <span class="inv-mobile-label" aria-hidden="true">Trạng thái</span>
