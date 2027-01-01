@@ -63,26 +63,26 @@ class SalesInventoryRegressionTest {
         String p = product(Cart.MAX_QUANTITY_PER_PRODUCT);
         inventory.replenish(manager, id(), p, 1);
         Cart c = new Cart();
-        carts.change(c, p, Cart.MAX_QUANTITY_PER_PRODUCT, true);
-        assertThrows(BusinessException.class, () -> carts.change(c, p, 1, true));
+        carts.change(staff,c, p, Cart.MAX_QUANTITY_PER_PRODUCT, true);
+        assertThrows(BusinessException.class, () -> carts.change(staff,c, p, 1, true));
         assertEquals(Cart.MAX_QUANTITY_PER_PRODUCT, c.items().get(p));
-        assertEquals(100000L * Cart.MAX_QUANTITY_PER_PRODUCT, carts.quote(c).total());
+        assertEquals(100000L * Cart.MAX_QUANTITY_PER_PRODUCT, carts.quote(staff,"test-session",c).total());
         assertThrows(BusinessException.class, () -> c.put(p, Cart.MAX_QUANTITY_PER_PRODUCT + 1));
         assertEquals(Cart.MAX_QUANTITY_PER_PRODUCT + 1L, stock(p));
     }
 
     @Test void successfulTokenRejectsDifferentPayloadAndReplaysIdentically() {
         String p = product(5);
-        Cart c = new Cart(); carts.change(c, p, 2, true);
-        var q = carts.quote(c);
-        String order = checkout.confirm(staff, q.id(), q, false);
-        assertEquals(order, checkout.confirm(staff, q.id(), q, false));
-        assertEquals(order, checkout.confirm(staff, q.id(), null, false));
-        assertThrows(BusinessException.class, () -> checkout.confirm(staff, q.id(), q, true));
-        assertThrows(BusinessException.class, () -> checkout.confirm(staff, q.id(), null, true));
+        Cart c = new Cart(); carts.change(staff,c, p, 2, true);
+        var q = carts.quote(staff,"test-session",c);
+        String order = checkout.confirm(staff,"test-session",q.id(),q.id(),c,q,false).orderId();
+        assertEquals(order, checkout.confirm(staff,"test-session",q.id(),q.id(),c,q,false).orderId());
+        assertEquals(order, checkout.confirm(staff,"test-session",q.id(),q.id(),null,null,false).orderId());
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff,"test-session",q.id(),q.id(),c,q,true));
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff,"test-session",q.id(),q.id(),null,null,true));
         var l = q.lines().getFirst();
-        var changed = new CartService.Quote(q.id(), List.of(new CartService.Line(l.id(), l.name(), 1, l.unitPrice(), l.unitPrice())), l.unitPrice());
-        assertThrows(BusinessException.class, () -> checkout.confirm(staff, q.id(), changed, false));
+        var changed = new CartService.Quote(q.id(),q.actorId(),q.sessionId(),q.cartId(),q.revision(), List.of(new CartService.Line(l.id(),l.sku(), l.name(), 1, l.unitPrice(), l.unitPrice())), l.unitPrice());
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff,"test-session",q.id(),q.id(),c,changed,false));
         assertEquals(3, stock(p));
         assertEquals(1, history.list(staff).size());
     }
@@ -189,11 +189,11 @@ class SalesInventoryRegressionTest {
                 .param("id", p).param("quantity", "2")).andExpect(redirectedUrl("/cart"));
         mvc.perform(get("/cart").with(user(staff).roles("STAFF")).session(session)).andExpect(status().isOk());
         var valid = (CartService.Quote) session.getAttribute("quote");
-        assertThrows(BusinessException.class, () -> checkout.confirm(staff, null, valid, false));
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff,session.getId(),null,valid.id(),(Cart)session.getAttribute("cart"),valid,false));
         for (String invalid : malformedRequestIds()) {
             // A structurally valid quote with a malformed ID must also be rejected by the service.
-            var fabricated = new CartService.Quote(invalid, valid.lines(), valid.total());
-            var error = assertThrows(BusinessException.class, () -> checkout.confirm(staff, invalid, fabricated, false));
+            var fabricated = new CartService.Quote(invalid,valid.actorId(),valid.sessionId(),valid.cartId(),valid.revision(),valid.lines(),valid.total());
+            var error = assertThrows(BusinessException.class, () -> checkout.confirm(staff,session.getId(),invalid,invalid,(Cart)session.getAttribute("cart"),fabricated,false));
             assertEquals("Mã xác nhận không hợp lệ.", error.getMessage());
             mvc.perform(post("/cart/checkout").with(user(staff).roles("STAFF")).with(csrf()).session(session)
                     .param("requestId", invalid))

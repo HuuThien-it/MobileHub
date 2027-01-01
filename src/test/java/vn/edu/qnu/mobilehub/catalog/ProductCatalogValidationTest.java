@@ -322,16 +322,16 @@ class ProductCatalogValidationTest {
 
         // STAFF bán 2 sản phẩm ở mức giá 100_000 VND -> tồn kho còn 3
         Cart cart = new Cart();
-        carts.change(cart, productId, 2, true);
-        CartService.Quote firstQuote = carts.quote(cart);
+        carts.change(staff,cart, productId, 2, true);
+        CartService.Quote firstQuote = carts.quote(staff,"catalog-fixture",cart);
         assertEquals(200_000L, firstQuote.total());
-        String orderId = checkout.confirm(staff, firstQuote.id(), firstQuote, false);
+        String orderId = checkout.confirm(staff,"catalog-fixture",firstQuote.id(),firstQuote.id(),cart,firstQuote,false).orderId();
         assertEquals(3L, findRowAsManager(productId).stock());
 
         // Tạo sẵn một báo giá khác trước khi ngừng bán để kiểm chứng chặn thanh toán sau khi ngừng bán
         Cart pendingCart = new Cart();
-        carts.change(pendingCart, productId, 1, true);
-        CartService.Quote staleQuote = carts.quote(pendingCart);
+        carts.change(staff,pendingCart, productId, 1, true);
+        CartService.Quote staleQuote = carts.quote(staff,"catalog-fixture",pendingCart);
 
         // Ngừng bán (discontinue) qua endpoint POST -> active = false, không xóa vật lý
         mvc.perform(post("/manage/products/" + productId + "/discontinue")
@@ -347,8 +347,8 @@ class ProductCatalogValidationTest {
 
         // Ẩn khỏi STAFF và không cho bán hoặc nhập mới khi active = false
         assertTrue(products.search(sku, false).isEmpty());
-        assertThrows(BusinessException.class, () -> carts.change(new Cart(), productId, 1, true));
-        assertThrows(BusinessException.class, () -> checkout.confirm(staff, staleQuote.id(), staleQuote, false));
+        assertThrows(BusinessException.class, () -> carts.change(staff,new Cart(), productId, 1, true));
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff,"catalog-fixture",staleQuote.id(),staleQuote.id(),pendingCart,staleQuote,false));
         assertThrows(BusinessException.class, () -> inventory.replenish(manager, uid(), productId, 2L));
         assertEquals(3L, findRowAsManager(productId).stock());
 

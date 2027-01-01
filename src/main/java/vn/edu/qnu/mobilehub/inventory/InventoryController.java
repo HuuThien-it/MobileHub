@@ -1,5 +1,6 @@
 package vn.edu.qnu.mobilehub.inventory;
 
+import jakarta.servlet.http.HttpSession;
 import java.security.Principal;
 import java.util.UUID;
 import org.springframework.stereotype.Controller;
@@ -15,26 +16,49 @@ class InventoryController {
     private final InventoryService inventory;
     private final ProductService products;
     private final Accounts accounts;
+    record PendingReceipt(String actor,String requestId,String productId,String quantity) {}
     InventoryController(InventoryService inventory,ProductService products,Accounts accounts) {
         this.inventory=inventory;this.products=products;this.accounts=accounts;
     }
     @GetMapping("/inventory")
-    String list(Principal user,Model model) {
+    String list(Principal user,HttpSession session,Model model) {
         boolean manager=accounts.isManager(user.getName());
         model.addAttribute("manager",manager);
         model.addAttribute("products",products.search("",manager));
         model.addAttribute("requestId",UUID.randomUUID().toString());
-        if(manager) model.addAttribute("receipts",inventory.receipts(user.getName()));
+        if(manager) {
+            model.addAttribute("receipts",inventory.receipts(user.getName()));
+            var pending=(PendingReceipt)session.getAttribute("pendingReceipt");
+            if (pending!=null && pending.actor().equals(user.getName())) model.addAttribute("pendingReceipt",pending);
+        }
         return "inventory";
     }
     @PostMapping("/manage/inventory/replenish")
     String replenish(@RequestParam String id,@RequestParam String requestId,@RequestParam(defaultValue="") String quantity,
-          Principal user,RedirectAttributes flash) {
-        try { long newStock=inventory.replenish(user.getName(),requestId,id,Long.parseLong(quantity));
-              flash.addFlashAttribute("success","Nhập hàng thành công. Mã phiếu: "+requestId+". Tồn hiện tại: "+newStock); }
-        catch(NumberFormatException e){flash.addFlashAttribute("error","Số lượng nhập phải là số nguyên từ 1 đến 1.000.000.");}
-        catch(BusinessException e){flash.addFlashAttribute("error",e.getMessage());}
-        catch(org.springframework.dao.DataAccessException e){flash.addFlashAttribute("error","Không hoàn tất nhập hàng. Vui lòng thử lại.");}
-        return "redirect:/inventory";
+          Principal user,HttpSession session,RedirectAttributes flash) {
+        synchronized(session) {
+            var pending=(PendingReceipt)session.getAttribute("pendingReceipt");
+            if (pending!=null && pending.actor().equals(user.getName())
+                    && (!pending.requestId().equals(requestId) || !pending.productId().equals(id) || !pending.quantity().equals(quantity))) {
+                flash.addFlashAttribute("error","Cần xác minh phiếu nhập trước bằng cùng mã và nội dung.");
+                return "redirect:/inventory";
+            }
+            session.setAttribute("pendingReceipt",new PendingReceipt(user.getName(),requestId,id,quantity));
+            try {
+                var receipt=inventory.replenishReceipt(user.getName(),requestId,id,Long.parseLong(quantity));
+                session.removeAttribute("pendingReceipt");
+                flash.addFlashAttribute("success","Nhập hàng thành công. Mã phiếu: "+receipt.getId()+". Mã yêu cầu: "+receipt.getRequestId()+". Tồn sau phiếu: "+receipt.getResultingQuantity());
+            } catch(NumberFormatException e){
+                session.removeAttribute("pendingReceipt");
+                flash.addFlashAttribute("error","Số lượng nhập phải là số nguyên từ 1 đến 1.000.000.");
+            } catch(BusinessException e){
+                session.removeAttribute("pendingReceipt");
+                flash.addFlashAttribute("error",e.getMessage());
+            } catch(org.springframework.dao.DataAccessException | org.springframework.transaction.TransactionException | jakarta.persistence.PersistenceException e){
+                session.setAttribute("pendingReceipt",new PendingReceipt(user.getName(),requestId,id,quantity));
+                flash.addFlashAttribute("error","Chưa xác định được kết quả nhập hàng. Gửi lại cùng mã và nội dung để xác minh.");
+            }
+            return "redirect:/inventory";
+        }
     }
 }
