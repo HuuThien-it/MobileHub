@@ -2,6 +2,7 @@ package vn.edu.qnu.mobilehub.catalog;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.*;
 import org.salespointframework.catalog.Product.ProductIdentifier;
@@ -23,12 +24,38 @@ public class ProductService {
                           StoreLock lock, Accounts accounts) {
         this.catalog = catalog; this.inventory = inventory; this.lock = lock; this.accounts = accounts;
     }
-    public record Row(String id, String sku, String name, String brand, int warranty, long price, boolean active, long stock) {}
+    public enum StatusFilter {
+        ALL, ACTIVE, INACTIVE;
+        public static StatusFilter from(String raw) {
+            if (raw == null || raw.isBlank()) return ALL;
+            return switch (raw.strip().trim().toUpperCase(Locale.ROOT)) {
+                case "ACTIVE" -> ACTIVE;
+                case "INACTIVE" -> INACTIVE;
+                default -> ALL;
+            };
+        }
+        public boolean matches(boolean productActive) {
+            return switch (this) {
+                case ALL -> true;
+                case ACTIVE -> productActive;
+                case INACTIVE -> !productActive;
+            };
+        }
+    }
+    public record Row(String id, String sku, String name, String brand, int warranty, long price, boolean active, Long stock) {
+        public boolean missingStock() { return stock == null; }
+    }
     @Transactional(readOnly=true)
     public List<Row> search(String keyword, boolean includeInactive) {
+        return search(keyword, includeInactive, StatusFilter.ALL);
+    }
+    @Transactional(readOnly=true)
+    public List<Row> search(String keyword, boolean includeInactive, StatusFilter statusFilter) {
         String query = keyword == null ? "" : keyword.strip().trim().toLowerCase(Locale.ROOT);
+        StatusFilter filter = statusFilter == null ? StatusFilter.ALL : statusFilter;
         return catalog.findAll().stream().filter(MobileProduct.class::isInstance).map(MobileProduct.class::cast)
             .filter(p -> includeInactive || p.isActive())
+            .filter(p -> filter.matches(p.isActive()))
             .filter(p -> (p.getSku() != null && p.getSku().toLowerCase(Locale.ROOT).contains(query))
                     || (p.getName() != null && p.getName().toLowerCase(Locale.ROOT).contains(query)))
             .map(this::row).sorted(java.util.Comparator.comparing(Row::sku)).toList();
@@ -38,12 +65,19 @@ public class ProductService {
         return catalog.findById(ProductIdentifier.of(id.strip())).filter(MobileProduct.class::isInstance)
             .map(MobileProduct.class::cast).orElseThrow(() -> new BusinessException("Không tìm thấy sản phẩm."));
     }
+    @Transactional(readOnly=true)
+    public Optional<UniqueInventoryItem> findStock(MobileProduct p) {
+        return inventory.findByProductIdentifier(p.getId());
+    }
     public UniqueInventoryItem stock(MobileProduct p) {
-        return inventory.findByProductIdentifier(p.getId()).orElseThrow(() -> new BusinessException("Sản phẩm chưa có bản ghi tồn kho."));
+        return findStock(p).orElseThrow(() -> new BusinessException("Sản phẩm chưa có bản ghi tồn kho."));
     }
     private Row row(MobileProduct p) {
+        Long currentStock = findStock(p)
+                .map(item -> item.getQuantity().getAmount().longValueExact())
+                .orElse(null);
         return new Row(p.getId().toString(), p.getSku(), p.getName(), p.getBrand(), p.getWarrantyMonths(),
-                p.getPrice().getNumber().longValueExact(), p.isActive(), stock(p).getQuantity().getAmount().longValueExact());
+                p.getPrice().getNumber().longValueExact(), p.isActive(), currentStock);
     }
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public String create(String actor, String sku, String name, long price, String brand, int warranty) {
@@ -61,11 +95,15 @@ public class ProductService {
         return p.getId().toString();
     }
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public void update(String actor, String id, String name, long price, String brand, int warranty, boolean active) {
-        update(actor, id, null, name, price, brand, warranty, Boolean.valueOf(active));
+    public void update(String actor, String id, String name, long price, String brand, int warranty) {
+        update(actor, id, null, name, price, brand, warranty);
     }
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public void update(String actor, String id, String submittedSku, String name, long price, String brand, int warranty, Boolean active) {
+    public void update(String actor, String id, String name, long price, String brand, int warranty, boolean ignoredActive) {
+        update(actor, id, null, name, price, brand, warranty);
+    }
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public void update(String actor, String id, String submittedSku, String name, long price, String brand, int warranty) {
         accounts.require(actor, Accounts.MANAGER); lock.acquire();
         var p = require(id);
         if (submittedSku != null && !normalizeSku(submittedSku).equalsIgnoreCase(p.getSku()))
@@ -73,8 +111,7 @@ public class ProductService {
         String cleanName = cleanText(name);
         String cleanBrand = cleanText(brand);
         validate(cleanName, price, cleanBrand, warranty);
-        boolean resolvedActive = active != null ? active : p.isActive();
-        p.update(cleanName, Money.of(price, "VND"), cleanBrand, warranty, resolvedActive);
+        p.updateInfo(cleanName, Money.of(price, "VND"), cleanBrand, warranty);
         catalog.save(p);
     }
     @Transactional(isolation = Isolation.READ_COMMITTED)
