@@ -10,18 +10,19 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.access.AccessDeniedException;
 import vn.edu.qnu.mobilehub.account.Accounts;
 import vn.edu.qnu.mobilehub.shared.BusinessException;
+import vn.edu.qnu.mobilehub.sales.snapshot.OrderLineSnapshotReader;
 
 @Service
 public class HistoryService {
 
     private final OrderManagement<Order> orders;
     private final Accounts accounts;
-    private final jakarta.persistence.EntityManager em;
+    private final OrderLineSnapshotReader snapshots;
 
-    public HistoryService(OrderManagement<Order> orders, Accounts accounts, jakarta.persistence.EntityManager em) {
+    public HistoryService(OrderManagement<Order> orders, Accounts accounts, OrderLineSnapshotReader snapshots) {
         this.orders = orders;
         this.accounts = accounts;
-        this.em = em;
+        this.snapshots = snapshots;
     }
 
     public record Line(
@@ -90,33 +91,11 @@ public class HistoryService {
         return row(order, true);
     }
 
-    private BusinessException snapshotError() {
-        return new BusinessException("Lỗi dữ liệu: snapshot dòng đơn hàng thiếu hoặc không hợp lệ.");
-    }
-
     private Row row(Order order, boolean detail) {
-        List<Line> lines = List.of();
-        if (detail) {
-            var snapshots = em.createQuery("select s from OrderLineSnapshot s where s.orderId = :id", OrderLineSnapshot.class)
-                    .setParameter("id", order.getId().toString()).getResultList();
-            var byProduct = new java.util.HashMap<String, OrderLineSnapshot>();
-            for (var snapshot : snapshots) {
-                if (byProduct.put(snapshot.productId(), snapshot) != null) throw snapshotError();
-            }
-            lines = order.getOrderLines().stream().map(line -> {
-                var snapshot = byProduct.remove(line.getProductIdentifier().toString());
-                if (snapshot == null || snapshot.sku() == null || snapshot.sku().isBlank()
-                        || snapshot.name() == null || snapshot.name().isBlank()
-                        || snapshot.quantity() != line.getQuantity().getAmount().longValueExact()
-                        || snapshot.subtotal() != line.getPrice().getNumber().longValueExact()
-                        || snapshot.unitPrice() <= 0 || snapshot.quantity() <= 0
-                        || snapshot.subtotal() / snapshot.quantity() != snapshot.unitPrice()
-                        || snapshot.subtotal() % snapshot.quantity() != 0) throw snapshotError();
-                return new Line(snapshot.productId(), snapshot.sku(), snapshot.name(),
-                        snapshot.quantity(), snapshot.unitPrice(), snapshot.subtotal());
-            }).toList();
-            if (!byProduct.isEmpty() || lines.isEmpty()) throw snapshotError();
-        }
+        List<Line> lines = detail ? snapshots.readCompleted(order).stream()
+                .map(line -> new Line(line.productId(), line.sku(), line.name(),
+                        line.quantity(), line.unitPrice(), line.subtotal()))
+                .toList() : List.of();
 
         return new Row(
             order.getId().toString(),
