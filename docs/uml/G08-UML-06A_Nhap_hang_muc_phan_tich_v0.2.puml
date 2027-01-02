@@ -19,12 +19,12 @@ alt Sai quyền, sai mã, lượng không nguyên hoặc ngoài 1–1.000.000
 C --> V : Từ chối; không đổi dữ liệu
 else Quyền, mã và lượng hợp lệ
 C -> R : Tìm phiếu theo mã yêu cầu
-C -> P : Xác định sản phẩm
-C -> T : Xác định tồn hiện tại
-alt Sản phẩm hoặc bản ghi tồn không tồn tại
+C -> P : Xác định sản phẩm (chỉ mã mới)
+C -> T : Xác định tồn (chỉ mã mới)
+alt Mã mới, sản phẩm hoặc tồn không tồn tại
 C --> V : Từ chối; không đổi dữ liệu
 else Mã cũ, cùng người nhập, hàng và lượng
-C --> V : Trả tồn hiện tại; không tăng lần nữa
+C --> V : Trả tồn sau phiếu cũ; không tăng tiếp
 else Mã cũ nhưng khác người, hàng hoặc lượng
 C --> V : Từ chối mã xung đột
 else Mã mới, sản phẩm ngừng bán
@@ -32,9 +32,9 @@ C --> V : Từ chối; không đổi dữ liệu
 else Mã mới, sản phẩm đang bán
 group Ghi nhận nhập nhất quán, kể cả nhiều yêu cầu đồng thời
 C -> T : Tăng tồn đúng lượng nhập
-C -> R : Ghi phiếu nhập tương ứng
+C -> R : Ghi phiếu và tồn ngay sau nhập
 alt Phiếu và tồn cùng được ghi nhận
-C --> V : Báo mã phiếu và tồn hiện tại
+C --> V : Báo mã phiếu và tồn sau phiếu
 else Không thể ghi nhận đầy đủ
 C --> V : Không thay đổi phiếu hay tồn
 end

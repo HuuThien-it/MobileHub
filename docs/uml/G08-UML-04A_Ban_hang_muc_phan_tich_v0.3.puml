@@ -23,7 +23,7 @@ alt Thêm hoặc sửa
 C -> P : Xác định hàng đang bán
 C -> T : Kiểm tra khả năng đáp ứng lượng mới
 alt Hàng đang bán, lượng nguyên 1–1.000.000, đủ tồn, tối đa 100 dòng
-C -> G : Gộp hoặc sửa dòng; bỏ báo giá cũ
+C -> G : Gộp/sửa; hủy báo giá nếu giỏ đổi
 C --> V : Cập nhật thành công
 else Không đáp ứng điều kiện
 C --> V : Từ chối; giữ giỏ cũ
@@ -39,11 +39,11 @@ C -> G : Đọc các dòng giỏ
 loop Mỗi dòng trong giỏ
 C -> P : Lấy tên, giá và trạng thái hiện tại
 end
-alt Mọi dòng có hàng đang bán, giá và lượng hợp lệ
-C -> G : Lưu báo giá mới và tổng VND
-C --> V : Hiển thị báo giá; giỏ rỗng không được bán
-else Có dòng không hợp lệ
-C --> V : Báo lỗi; bỏ báo giá cũ
+alt Giỏ không rỗng; mọi dòng đang bán, giá và lượng hợp lệ
+C -> G : Giữ báo giá nếu không đổi; đổi thì cấp mới
+C --> V : Hiển thị báo giá và tổng VND
+else Giỏ rỗng hoặc có dòng không hợp lệ
+C --> V : Không cấp báo giá; báo lỗi nếu sai
 end
 newpage
 S -> V : Xác nhận bán theo báo giá
