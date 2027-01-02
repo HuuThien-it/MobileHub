@@ -54,10 +54,7 @@ User "1" -- "0..*" Receipt : nhập
 Product "1" -- "1" Stock : có
 Product "1" -- "0..*" Receipt : được nhập
 Cart "1" *-- "0..*" CartLine
-CartLine "0..*" -- "1" Product : tham chiếu lịch sử
-Cart "1" -- "0..1" Quote : hiện hành
-Quote "1" -- "0..1" Request : tiêu thụ một lần
-Request "0..1" -- "1" Order : kết quả
+CartLine "0..*" -- "1" Product : chọn sản phẩm
 Order "1" *-- "1..*" Line
 Line "0..*" -- "1" Product : tham chiếu lịch sử
 Cart "1" -- "0..1" Quote : hiện hành
