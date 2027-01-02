@@ -14,12 +14,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>296</y>
+      <w>1330</w>
+      <h>1528</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1316;18;1316;1510;14;1510;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>19</x>
       <y>314</y>
-      <w>1302</w>
-      <h>1492</h>
+      <w>483</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Sai quyền, sai mã, lượng không nguyên hoặc ngoài giới hạn]
 valign=top
@@ -28,12 +39,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>520</y>
+      <w>1300</w>
+      <h>1277</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1286;18;1286;1259;14;1259;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>34</x>
       <y>538</y>
-      <w>1272</w>
-      <h>1241</h>
+      <w>285</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Mã đã ghi nhận của người nhập]
 valign=top
@@ -42,12 +64,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>571</y>
+      <w>1270</w>
+      <h>288</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1256;18;1256;270;14;270;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>49</x>
       <y>589</y>
-      <w>1242</w>
-      <h>252</h>
+      <w>333</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Cùng hàng/lượng và có kết quả lịch sử]
 valign=top
@@ -56,12 +89,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>995</y>
+      <w>1270</w>
+      <h>775</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1256;18;1256;757;14;757;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>49</x>
       <y>1013</y>
-      <w>1242</w>
-      <h>739</h>
+      <w>262</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Hàng hoặc tồn không hợp lệ]
 valign=top
@@ -70,12 +114,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>50</x>
+      <y>1147</y>
+      <w>1240</w>
+      <h>229</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1226;18;1226;211;14;211;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>64</x>
       <y>1165</y>
-      <w>1212</w>
-      <h>193</h>
+      <w>265</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>group [Ghi nhận nhập nhất quán]
 valign=top
@@ -84,12 +139,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>50</x>
+      <y>1354</y>
+      <w>1240</w>
+      <h>389</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1226;18;1226;371;14;371;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>64</x>
       <y>1372</y>
-      <w>1212</w>
-      <h>353</h>
+      <w>233</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Đã ghi nhận thành công]
 valign=top

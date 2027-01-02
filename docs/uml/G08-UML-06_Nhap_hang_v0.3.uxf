@@ -14,12 +14,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>452</y>
+      <w>1330</w>
+      <h>387</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1316;18;1316;369;14;369;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>19</x>
       <y>470</y>
-      <w>1302</w>
-      <h>351</h>
+      <w>135</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [MANAGER]
 valign=top
@@ -299,12 +310,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>1150</y>
+      <w>1560</w>
+      <h>1779</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1546;18;1546;1761;14;1761;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>19</x>
       <y>1168</y>
-      <w>1532</w>
-      <h>1743</h>
+      <w>363</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Pending khác nội dung hoặc sai kiểu lượng]
 valign=top
@@ -313,12 +335,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>1553</y>
+      <w>1530</w>
+      <h>982</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1516;18;1516;964;14;964;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>34</x>
       <y>1571</y>
-      <w>1502</w>
-      <h>946</h>
+      <w>156</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Tồn tại phiếu]
 valign=top
@@ -327,12 +360,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>2513</y>
+      <w>1530</w>
+      <h>389</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1516;18;1516;371;14;371;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>34</x>
       <y>2531</y>
-      <w>1502</w>
-      <h>353</h>
+      <w>197</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Kết quả đã commit]
 valign=top
@@ -341,12 +385,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>1604</y>
+      <w>1500</w>
+      <h>288</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1486;18;1486;270;14;270;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>49</x>
       <y>1622</y>
-      <w>1472</w>
-      <h>252</h>
+      <w>399</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Cùng hàng/lượng và resultingQuantity khác null]
 valign=top
@@ -355,12 +410,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>1971</y>
+      <w>1500</w>
+      <h>537</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1486;18;1486;519;14;519;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>49</x>
       <y>1989</y>
-      <w>1472</w>
-      <h>501</h>
+      <w>305</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>alt [Ngừng bán, thiếu tồn hoặc tồn âm]
 valign=top
@@ -369,12 +435,23 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>50</x>
+      <y>2123</y>
+      <w>1470</w>
+      <h>286</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1456;18;1456;268;14;268;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>64</x>
       <y>2141</y>
-      <w>1442</w>
-      <h>250</h>
+      <w>247</w>
+      <h>28</h>
     </coordinates>
     <panel_attributes>group [Trong cùng transaction]
 valign=top

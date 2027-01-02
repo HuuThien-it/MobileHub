@@ -27,14 +27,27 @@ Thymeleaf / Spring MVC</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLPackage</id>
+    <id>Relation</id>
+    <coordinates>
+      <x>41</x>
+      <y>159</y>
+      <w>1018</w>
+      <h>149</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1004;18;1004;131;14;131;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
     <coordinates>
       <x>55</x>
       <y>156</y>
-      <w>990</w>
-      <h>134</h>
+      <w>450</w>
+      <h>22</h>
     </coordinates>
     <panel_attributes>Nghiệp vụ MobileHub (Spring Boot)
+halign=left
+valign=top
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
@@ -104,14 +117,27 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLPackage</id>
+    <id>Relation</id>
+    <coordinates>
+      <x>86</x>
+      <y>331</y>
+      <w>928</w>
+      <h>237</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;914;18;914;219;14;219;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
     <coordinates>
       <x>100</x>
       <y>328</y>
-      <w>900</w>
-      <h>222</h>
+      <w>450</w>
+      <h>22</h>
     </coordinates>
     <panel_attributes>Thành phần hỗ trợ và truy xuất dữ liệu
+halign=left
+valign=top
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
