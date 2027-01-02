@@ -39,11 +39,16 @@ class Client:
     def post(self,path,page,**form):
         form['_csrf']=Inputs(page).values['_csrf']
         return self.request(Request(BASE+path,data=urlencode(form).encode()))
-def launch(root,log):
-    env=os.environ.copy();env.update(MOBILEHUB_MANAGER_PASSWORD=M_PASS,MOBILEHUB_STAFF_PASSWORD=S_PASS)
+def launch(root,log,seed=True):
+    env=os.environ.copy()
+    env.pop('MOBILEHUB_MANAGER_PASSWORD',None);env.pop('MOBILEHUB_STAFF_PASSWORD',None)
+    profile=[]
+    if seed:
+        env.update(MOBILEHUB_MANAGER_PASSWORD=M_PASS,MOBILEHUB_STAFF_PASSWORD=S_PASS)
+        profile=['--spring.profiles.active=demo']
     with log.open('w') as f:
         p=subprocess.Popen(['java','-Xms128m','-Xmx768m','-jar',str(root/'mobilehub.jar'),
-          '--spring.profiles.active=demo','--spring.datasource.url=jdbc:h2:file:./data/mobilehub-demo',
+          *profile,'--spring.datasource.url=jdbc:h2:file:./data/mobilehub-demo',
           '--spring.datasource.username=sa','--spring.datasource.password=','--server.address=127.0.0.1','--server.port=18087'],cwd=root,env=env,stdout=f,stderr=subprocess.STDOUT)
     try:
         for _ in range(90):
@@ -109,7 +114,7 @@ with tempfile.TemporaryDirectory(prefix='mobilehub-demo-') as t:
         m.post('/manage/products',m.get('/products')[2],sku='DEMO-ZERO',name='Cáp Lightning (hết hàng)',brand='MobileHub',price=99000,warranty=6)
         check('DEMO-ZERO' in s.get('/inventory')[2],'active zero-stock fixture available')
     finally:stop(p)
-    p,m,s=launch(root,evidence/'demo-restart-server.log')
+    p,m,s=launch(root,evidence/'demo-restart-server.log',seed=False)
     try:
         check('250.000' in m.get(order)[2] and 'DEMO-CAP' in s.get(order)[2],'file H2 restart preserves order and SKU')
         inv=m.get('/inventory')[2];check('>8</span>' in row(inv,'DEMO-CAP') and '>8</span>' in row(inv,k),'restart preserves current stock and historical receipt result')
@@ -127,7 +132,8 @@ Java 21 / Spring Boot 3.5.6 / Salespoint 10.1.0 / H2 file.
 
 WINDOWS: giải nén toàn bộ ZIP, mở thư mục, chạy START_MOBILEHUB.cmd. Cần Java 21 (java -version).
 Truy cập http://127.0.0.1:8080 sau khi server khởi động. Đóng cửa sổ server (Ctrl+C) trước khi sao lưu/reset.
-Mac/Linux: từ thư mục đã giải nén: java -Xms128m -Xmx768m -jar mobilehub.jar --spring.profiles.active=demo --spring.datasource.url=jdbc:h2:file:./data/mobilehub-demo --server.address=127.0.0.1 --server.port=8080
+Mac/Linux: từ thư mục đã giải nén: java -Xms128m -Xmx768m -jar mobilehub.jar --spring.datasource.url=jdbc:h2:file:./data/mobilehub-demo --server.address=127.0.0.1 --server.port=8080
+DB đã được seed và chạy lại kiểm chứng ở profile mặc định, không cần mật khẩu môi trường. Không thêm profile demo khi chạy bản đã seed.
 Tài khoản demo đã được seed trong DB:
   Quản lý: quanly / {M_PASS}
   Nhân viên: nhanvien / {S_PASS}
@@ -143,7 +149,7 @@ JAR SHA256: {sha256(root/'mobilehub.jar')}
 DB SHA256: {sha256(root/'data/mobilehub-demo.mv.db')}
 '''
     (root/'README.txt').write_text(readme,encoding='utf-8')
-    (root/'RUN_SERVER.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nwhere java >nul 2>&1 || (echo Java 21 is required. & pause & exit /b 1)\r\njava -version\r\njava -Xms128m -Xmx768m -jar mobilehub.jar --spring.profiles.active=demo --spring.datasource.url=jdbc:h2:file:./data/mobilehub-demo --server.address=127.0.0.1 --server.port=8080\r\nif errorlevel 1 pause\r\n')
+    (root/'RUN_SERVER.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nwhere java >nul 2>&1 || (echo Java 21 is required. & pause & exit /b 1)\r\nif not exist "data\\mobilehub-demo.mv.db" (echo Restore the complete demo ZIP first. & pause & exit /b 1)\r\njava -version\r\njava -Xms128m -Xmx768m -jar mobilehub.jar --spring.datasource.url=jdbc:h2:file:./data/mobilehub-demo --server.address=127.0.0.1 --server.port=8080\r\nif errorlevel 1 pause\r\n')
     (root/'START_MOBILEHUB.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\nstart "MobileHub local server" cmd /k call "%~dp0RUN_SERVER.cmd"\r\necho Wait for the server to start, then open http://127.0.0.1:8080\r\n timeout /t 8 /nobreak >nul\r\nstart "" http://127.0.0.1:8080\r\n')
     (root/'TEST-CHECKLIST.md').write_text('''# G08 — Checklist UI/UX (H2 demo)
 - [ ] Login/role: MANAGER không vào cart, STAFF không thấy nhập hàng; logout đúng.
