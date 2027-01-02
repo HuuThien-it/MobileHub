@@ -4,50 +4,43 @@ skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
 skinparam dpi 160
-
 hide footbox
 title UML-04A.1 – Quản lý giỏ và tính tiền (UC-06)
 actor "Nhân viên" as S
 boundary "Giao diện bán hàng" as V
 control "Xử lý bán hàng" as C
 entity "Giỏ hàng" as G
-entity "Danh mục" as P
-entity "Tồn kho" as T
-loop Nhân viên điều chỉnh giỏ
-S -> V : Thêm, sửa hoặc xóa dòng
-V -> C : Yêu cầu thay đổi giỏ
+entity "Danh mục / tồn kho" as P
+S -> V : Mở giỏ hoặc thêm, sửa, xóa dòng
+V -> C : Yêu cầu xem hoặc thay đổi giỏ
+C -> C : Kiểm quyền STAFF
+alt Không đúng quyền
+C --> V : Từ chối
+else Đúng quyền
+C -> G : Đọc các dòng hiện có
+C -> P : Kiểm trạng thái từng dòng
+alt Có hàng ngừng bán
+C -> G : Loại tất cả dòng ngừng bán; hủy báo giá
+C --> V : Báo lỗi; yêu cầu xem lại, không tự sửa tiếp
+else Thiếu dữ liệu danh mục
+C -> G : Hủy báo giá
+C --> V : Báo lỗi dữ liệu
+else Các dòng đang bán
 alt Thêm hoặc sửa
-C -> P : Xác định hàng đang bán
-C -> T : Kiểm lượng mới và tồn
-alt Đủ tồn, lượng 1–1.000.000, tối đa 100 SKU
-C -> G : Gộp/sửa; hủy báo giá nếu giỏ đổi
-C --> V : Cập nhật thành công
-else Điều kiện không đạt
-C --> V : Từ chối, giữ giỏ cũ
-end
-else Xóa dòng
-C -> G : Xóa; hủy báo giá nếu giỏ đổi
-C --> V : Cập nhật giỏ
+C -> P : Kiểm lượng hợp lệ, đủ tồn, giới hạn giỏ
+C -> G : Cập nhật nếu hợp lệ; hủy báo giá cũ
+else Xóa
+C -> G : Xóa dòng; hủy báo giá nếu giỏ đổi
+else Xem giỏ
+C -> G : Đọc giỏ và báo giá
+C -> P : Đối chiếu SKU, tên, giá, trạng thái
+C --> V : Tổng VND / báo giá hợp lệ; giỏ rỗng không cấp mã
 end
 end
-S -> V : Mở giỏ
-V -> C : Yêu cầu báo giá
-C -> G : Đọc giỏ và báo giá hiện có
-alt Giỏ rỗng
-C --> V : Không cấp báo giá
-else Giỏ có dòng
-loop Mỗi dòng giỏ
-C -> P : Đọc SKU, tên, giá, trạng thái
 end
-alt Snapshot hợp lệ
-C -> G : Giữ báo giá nếu người/phiên/giỏ và dữ liệu không đổi; khác thì cấp mới
-C --> V : Hiển thị thành tiền và tổng VND
-else Hàng ngừng bán hoặc dữ liệu sai
-C -> G : Loại hàng ngừng bán; hủy báo giá cũ
-C --> V : Báo lỗi, yêu cầu xem lại
-end
-end
+note over V,G : Giữ yêu cầu bán đang chờ xác minh; không dùng báo giá cũ để bán mới.
 @enduml
+
 @startuml G08-UML-04A-P2
 skinparam monochrome true
 skinparam shadowing false

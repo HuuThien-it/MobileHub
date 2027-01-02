@@ -10,12 +10,15 @@ hide empty members
 title UML-08F – Thiết kế sản phẩm
 top to bottom direction
 class "ProductController" as V {
-  products(q)
+  products(q, brand, status)
   create(), update()
 }
 class "ProductService" as S {
   search(keyword, includeInactive)
+  search(keyword, brand, includeInactive, statusFilter)
+  availableBrands(includeInactive)
   create(), update(), require()
+  discontinue(), reactivate()
 }
 class "Accounts" as A {
 }
@@ -40,4 +43,7 @@ S ..> C
 S ..> I
 C -- P : quản lý
 M --|> P
+legend bottom
+EX-04: contains không phân biệt hoa/thường, AND q/status; STAFF chỉ thấy hàng và hãng active.
+endlegend
 @enduml

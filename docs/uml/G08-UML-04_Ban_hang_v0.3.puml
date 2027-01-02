@@ -4,49 +4,51 @@ skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
 skinparam dpi 160
-
 hide footbox
 title UML-04.1 – Thiết kế giỏ và báo giá (UC-06)
 actor "Nhân viên" as S
 boundary "SalesController" as V
 control "CartService" as C
+control "Accounts" as A
 entity "Cart" as G
 control "ProductService" as P
-S -> V : POST /cart/change hoặc /remove
-alt Thêm hoặc sửa, số lượng nguyên
-V -> C : change(actor, cart, id, qty, add)
-C -> P : require(id), stock(product)
-alt STAFF, hàng active, đủ tồn, giới hạn hợp lệ
-C -> G : put(id, qty); đổi revision nếu khác
-C --> V : Cập nhật giỏ
-else Không hợp lệ
-C --> V : BusinessException; giữ giỏ
+S -> V : GET /cart hoặc POST change/remove
+alt Sửa / xóa
+V -> C : change(actor, cart, id, rawQuantity, add) / remove()
+else Xem giỏ
+V -> C : checkActive() nếu quote cache khớp; khác thì quote()
 end
-else Xóa dòng
-V -> G : remove(id); đổi revision nếu có dòng
-else Số lượng không nguyên
-V --> S : Báo lỗi; giữ giỏ
-end
-S -> V : GET /cart
-alt Có lệnh pending hoặc quote đã bán khớp giỏ
-V --> S : Hiển thị trạng thái xác minh / đã bán
-else Giỏ bình thường
-V -> C : quote(actor, sessionId, cart)
-C -> G : state(), issuedQuote()
-alt Giỏ rỗng
-C --> V : null; không phát quoteId
-else Giỏ có dòng
-C -> P : Lấy SKU, tên, giá, active
-alt Dữ liệu không hợp lệ
+C -> A : require(actor, STAFF)
+alt Không đúng quyền
+C --> V : Từ chối trước khóa giỏ
+else STAFF
+group synchronized(cart)
+C -> G : items()
+C -> P : require(id) cho mọi dòng
+alt Có dòng ngừng bán
+C -> G : remove() từng dòng; đổi revision, hủy quote
+C --> V : BusinessException; không thực hiện yêu cầu mới
+else Thiếu dữ liệu danh mục
 C -> G : invalidateIssuedQuote()
-C --> V : Báo lỗi / loại hàng ngừng bán
-else Dữ liệu hợp lệ
-C -> G : So binding, revision, lines, total
-C --> V : Quote cũ nếu khớp; khác thì lưu quote mới
+C --> V : BusinessException
+else Không cần dọn
+alt change()
+C -> P : Parse lượng, kiểm active và tồn
+C -> G : put() nếu hợp lệ
+else remove()
+C -> G : remove(id)
+else checkActive() / quote()
+C -> G : Đọc state(), đối chiếu binding
+C -> P : quote(): đọc giá, SKU, tên, active
+C --> V : Quote hợp lệ / null nếu giỏ rỗng
 end
 end
 end
+end
+V -> V : Bỏ quote/completedQuote lệch revision
+note over V,G : pendingCheckout giữ nguyên để recovery đúng mã và nội dung; lỗi không tự áp dụng edit mới.
 @enduml
+
 @startuml G08-UML-04-P2
 skinparam monochrome true
 skinparam shadowing false

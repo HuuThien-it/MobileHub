@@ -17,9 +17,10 @@ usecase "UC-02: Xem, tìm kiếm sản phẩm" as Uc2
 usecase "UC-03: Quản lý sản phẩm" as Uc3
 usecase "UC-04: Xem tồn kho" as Uc4
 usecase "UC-05: Nhập hàng" as Uc5
-usecase "UC-06: Quản lý giỏ hàng" as Uc6
+usecase "UC-06: Quản lý giỏ hàng và tính tiền" as Uc6
 usecase "UC-07: Xác nhận bán hàng" as Uc7
 usecase "UC-08: Tra cứu đơn hàng" as Uc8
+usecase "UC-09: Quản lý tài khoản nhân viên" as Uc9
 }
 Manager -- Uc1
 Manager -- Uc2
@@ -27,6 +28,7 @@ Manager -- Uc3
 Manager -- Uc4
 Manager -- Uc5
 Manager -- Uc8
+Manager -- Uc9
 Uc1 -- Staff
 Uc2 -- Staff
 Uc4 -- Staff

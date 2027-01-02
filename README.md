@@ -63,7 +63,7 @@ MobileHub is a mobile phone and accessories store management system for the Obje
 - FR-10–11: Order persistence, historical price snapshots, inventory updates and overselling prevention.
 - FR-12: Order history.
 
-EX-03 (low stock alert): manager-only inventory alerts and filters, threshold 5; see [EX-03 specification and tests](docs/G08-TH-EX03-Low-Stock.md). This extension requires separate review and UI/UX acceptance. EX-04 (brand search) remains an optional extension.
+EX-03 (low stock alert): manager-only inventory alerts and filters, threshold 5; see [EX-03 specification and tests](docs/G08-TH-EX03-Low-Stock.md). EX-04 (brand search) is implemented; see [EX-04 specification and tests](docs/G08-KY-EX04-Brand-Filter.md).
 
 ## Technology stack
 
@@ -94,7 +94,7 @@ Xem hướng dẫn tiếng Việt bên dưới (bản tích hợp đề xuất).
 
 ## Bản tích hợp đề xuất — 28/12/2026
 
-Đây là bản ứng dụng để nhóm review và tích hợp, không thay cho đóng góp cá nhân của từng thành viên. Giữ phạm vi FR-01–12 theo đúng mô tả đề án. EX-03/04 chưa triển khai.
+Đây là bản ứng dụng để nhóm review và tích hợp, không thay cho đóng góp cá nhân của từng thành viên. Giữ phạm vi FR-01–12 theo đúng mô tả đề án. EX-03 và EX-04 đã tích hợp; quản lý tài khoản nhân viên đang review ở PR #43.
 
 ### Môi trường
 - Java **JDK 21**, Maven Wrapper 3.9.9, Spring Boot 3.5.6, Salespoint 10.1.0 (đã kiểm thử, **chưa chốt phiên bản giảng viên**).

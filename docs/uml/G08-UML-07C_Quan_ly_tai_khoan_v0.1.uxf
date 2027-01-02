@@ -1,0 +1,792 @@
+<?xml version='1.0' encoding='utf-8'?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>15</x>
+      <y>10</y>
+      <w>1730</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>UML-07C.1 – Quản lý tài khoản: xem và tìm kiếm (UC-09)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>15</x>
+      <y>410</y>
+      <w>1720</w>
+      <h>575</h>
+    </coordinates>
+    <panel_attributes>alt [Không có quyền]
+valign=top
+halign=left</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLActor</id>
+    <coordinates>
+      <x>30</x>
+      <y>65</y>
+      <w>290</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>Quản lý</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>160</x>
+      <y>130</y>
+      <w>40</w>
+      <h>993</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;968</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>380</x>
+      <y>80</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;boundary&gt;&gt;
+AccountManagementController</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>130</y>
+      <w>40</w>
+      <h>993</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;968</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>730</x>
+      <y>80</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+AccountManagementService</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>130</y>
+      <w>40</w>
+      <h>993</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;968</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1080</x>
+      <y>80</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+Accounts</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1210</x>
+      <y>130</y>
+      <w>40</w>
+      <h>993</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;968</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1430</x>
+      <y>80</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;entity&gt;&gt;
+UserAccountManagement</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1560</x>
+      <y>130</y>
+      <w>40</w>
+      <h>993</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;968</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>160</x>
+      <y>190</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+GET /manage/accounts?q=...</panel_attributes>
+    <additional_attributes>15;25;365;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>265</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+search(actor, q)</panel_attributes>
+    <additional_attributes>15;25;365;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>340</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+require(actor, MANAGER)</panel_attributes>
+    <additional_attributes>15;25;365;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>470</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Từ chối</panel_attributes>
+    <additional_attributes>365;25;15;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>0</x>
+      <y>545</y>
+      <w>1760</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[MANAGER]</panel_attributes>
+    <additional_attributes>15;25;1735;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>600</y>
+      <w>740</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+findAll()</panel_attributes>
+    <additional_attributes>15;25;715;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>675</y>
+      <w>740</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+UserAccount</panel_attributes>
+    <additional_attributes>715;25;15;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>750</y>
+      <w>145</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Lọc, sắp xếp, tạo AccountRow</panel_attributes>
+    <additional_attributes>15;25;120;25;120;55;15;55</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>840</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Danh sách và editable</panel_attributes>
+    <additional_attributes>365;25;15;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>160</x>
+      <y>915</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Trang accounts, không trả mật khẩu</panel_attributes>
+    <additional_attributes>365;25;15;25</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>45</x>
+      <y>1023</y>
+      <w>1660</w>
+      <h>52</h>
+    </coordinates>
+    <panel_attributes>STAFF bị chặn tại Spring Security /manage/**; chỉ STAFF không có vai trò MANAGER được sửa.
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>15</x>
+      <y>1158</y>
+      <w>2430</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>UML-07C.2 – Quản lý tài khoản: thao tác ghi (UC-09)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>15</x>
+      <y>1483</y>
+      <w>2420</w>
+      <h>1777</h>
+    </coordinates>
+    <panel_attributes>group [Transaction]
+valign=top
+halign=left</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>35</x>
+      <y>1688</y>
+      <w>2380</w>
+      <h>933</h>
+    </coordinates>
+    <panel_attributes>alt [Tạo mới]
+valign=top
+halign=left</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>35</x>
+      <y>2649</y>
+      <w>2380</w>
+      <h>583</h>
+    </coordinates>
+    <panel_attributes>alt [Dữ liệu sai / không có quyền / lưu thất bại]
+valign=top
+halign=left</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>55</x>
+      <y>2203</y>
+      <w>2340</w>
+      <h>390</h>
+    </coordinates>
+    <panel_attributes>alt [Cập nhật hồ sơ]
+valign=top
+halign=left</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>55</x>
+      <y>2924</y>
+      <w>2340</w>
+      <h>205</h>
+    </coordinates>
+    <panel_attributes>opt [Khóa hoặc đặt lại mật khẩu]
+valign=top
+halign=left</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLActor</id>
+    <coordinates>
+      <x>30</x>
+      <y>1213</y>
+      <w>290</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>Quản lý</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>160</x>
+      <y>1278</y>
+      <w>40</w>
+      <h>2195</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;2170</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>380</x>
+      <y>1228</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;boundary&gt;&gt;
+AccountManagementController</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>1278</y>
+      <w>40</w>
+      <h>2195</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;2170</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>730</x>
+      <y>1228</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+AccountManagementService</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>1278</y>
+      <w>40</w>
+      <h>2195</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;2170</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1080</x>
+      <y>1228</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+Accounts</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1210</x>
+      <y>1278</y>
+      <w>40</w>
+      <h>2195</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;2170</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1430</x>
+      <y>1228</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;entity&gt;&gt;
+UserAccountManagement</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1560</x>
+      <y>1278</y>
+      <w>40</w>
+      <h>2195</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;2170</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1780</x>
+      <y>1228</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+StoreLock</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1910</x>
+      <y>1278</y>
+      <w>40</w>
+      <h>2195</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;2170</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2130</x>
+      <y>1228</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+SessionRegistry</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2260</x>
+      <y>1278</y>
+      <w>40</w>
+      <h>2195</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;25;15;2170</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>160</x>
+      <y>1338</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+POST tạo / update / password / status (CSRF)</panel_attributes>
+    <additional_attributes>15;25;365;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>1413</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+create / update / resetPassword / setEnabled</panel_attributes>
+    <additional_attributes>15;25;365;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>1543</y>
+      <w>1090</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+acquire()</panel_attributes>
+    <additional_attributes>15;25;1065;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>1618</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+require(actor, MANAGER)</panel_attributes>
+    <additional_attributes>15;25;365;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>1748</y>
+      <w>145</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Kiểm username, mật khẩu, hồ sơ</panel_attributes>
+    <additional_attributes>15;25;120;25;120;55;15;55</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>1838</y>
+      <w>740</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+findAll(): kiểm username trùng</panel_attributes>
+    <additional_attributes>15;25;715;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>1913</y>
+      <w>740</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+create(username, password, STAFF); save()</panel_attributes>
+    <additional_attributes>15;25;715;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>1988</y>
+      <w>2420</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Sửa tài khoản hiện có]</panel_attributes>
+    <additional_attributes>15;25;2395;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>2043</y>
+      <w>740</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+findByUsername(username)</panel_attributes>
+    <additional_attributes>15;25;715;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>2118</y>
+      <w>145</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+requireStaff(): cấm tự sửa và MANAGER</panel_attributes>
+    <additional_attributes>15;25;120;25;120;55;15;55</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>2263</y>
+      <w>740</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+save(user)</panel_attributes>
+    <additional_attributes>15;25;715;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>40</x>
+      <y>2338</y>
+      <w>2380</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Đặt lại mật khẩu]</panel_attributes>
+    <additional_attributes>15;25;2355;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>2393</y>
+      <w>740</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+changePassword(user, password)</panel_attributes>
+    <additional_attributes>15;25;715;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>40</x>
+      <y>2468</y>
+      <w>2380</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Khóa / mở khóa]</panel_attributes>
+    <additional_attributes>15;25;2355;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>2523</y>
+      <w>740</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+setEnabled trên user; save(user)</panel_attributes>
+    <additional_attributes>15;25;715;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>2709</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Từ chối; không báo thành công</panel_attributes>
+    <additional_attributes>365;25;15;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>2784</y>
+      <w>2420</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Ghi thành công]</panel_attributes>
+    <additional_attributes>15;25;2395;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>2839</y>
+      <w>145</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Commit transaction</panel_attributes>
+    <additional_attributes>15;25;120;25;120;55;15;55</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>2984</y>
+      <w>1440</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+afterCommit: tìm principal / session</panel_attributes>
+    <additional_attributes>15;25;1415;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>860</x>
+      <y>3059</y>
+      <w>1440</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+expireNow() trên từng SessionInformation</panel_attributes>
+    <additional_attributes>15;25;1415;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>3162</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Thành công</panel_attributes>
+    <additional_attributes>365;25;15;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>160</x>
+      <y>3293</y>
+      <w>390</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Redirect /manage/accounts, flash kết quả</panel_attributes>
+    <additional_attributes>365;25;15;25</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>45</x>
+      <y>3373</y>
+      <w>2360</w>
+      <h>52</h>
+    </coordinates>
+    <panel_attributes>Phiên đã đánh dấu hết hạn chuyển /login?expired ở request kế tiếp; không xóa tài khoản hoặc lịch sử.
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+</diagram>

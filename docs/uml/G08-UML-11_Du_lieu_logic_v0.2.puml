@@ -10,7 +10,9 @@ skinparam classAttributeIconSize 0
 top to bottom direction
 title UML-11 – Mô hình dữ liệu logic (Salespoint 10.1 + DR05/F06)
 class "UserAccount" as U <<Salespoint>> {
-  id, username, roles
+  id, username, roles, enabled
+  firstname, lastname, email
+  password (hash)
 }
 class "Product" as P <<Salespoint>> {
   ProductId, name, price

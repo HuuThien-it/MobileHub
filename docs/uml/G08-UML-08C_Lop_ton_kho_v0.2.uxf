@@ -299,13 +299,65 @@ flush()</panel_attributes>
       <x>12</x>
       <y>722</y>
       <w>1479</w>
-      <h>64</h>
+      <h>90</h>
     </coordinates>
-    <panel_attributes>ReceiptResult.replayed phân biệt nhập mới và xác minh cũ.
+    <panel_attributes>EX-03: chỉ MANAGER; active và tồn hợp lệ: 0 hết hàng, 1–5 sắp hết.
+ReceiptResult.replayed phân biệt nhập mới và xác minh cũ.
 StockReceipt.resultingQuantity là tồn lúc ghi phiếu, null chỉ dành cho legacy cần đối soát.
 valign=top
 halign=left
 bg=white</panel_attributes>
     <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1000</x>
+      <y>78</y>
+      <w>445</w>
+      <h>95</h>
+    </coordinates>
+    <panel_attributes>StockAlerts
+--
+THRESHOLD = 5
+evaluate(products, rawFilter): Overview</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1000</x>
+      <y>226</y>
+      <w>445</w>
+      <h>105</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+StockAlerts.Overview
+--
+filter, threshold, lowIds, outIds, rows
+attentionCount()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>95</y>
+      <w>515</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;25;490;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1205</x>
+      <y>148</y>
+      <w>40</w>
+      <h>103</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;25;15;78</additional_attributes>
   </element>
 </diagram>
