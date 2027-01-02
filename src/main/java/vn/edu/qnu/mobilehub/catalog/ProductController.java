@@ -16,14 +16,18 @@ class ProductController {
     ProductController(ProductService products, Accounts accounts) { this.products=products; this.accounts=accounts; }
     @GetMapping("/products")
     String products(@RequestParam(defaultValue="") String q,
+                    @RequestParam(defaultValue="") String brand,
                     @RequestParam(defaultValue="ALL") String status,
                     Principal user,
                     Model model) {
         boolean manager = accounts.isManager(user.getName());
         ProductService.StatusFilter filter = ProductService.StatusFilter.from(status);
+        String cleanBrand = brand == null ? "" : brand.strip().trim();
         model.addAttribute("manager", manager);
-        model.addAttribute("products", products.search(q, manager, filter));
+        model.addAttribute("products", products.search(q, cleanBrand, manager, filter));
+        model.addAttribute("brands", products.availableBrands(manager));
         model.addAttribute("q", q);
+        model.addAttribute("brand", cleanBrand);
         model.addAttribute("status", filter.name());
         return "products";
     }
