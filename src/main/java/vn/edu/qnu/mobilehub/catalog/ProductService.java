@@ -47,18 +47,39 @@ public class ProductService {
     }
     @Transactional(readOnly=true)
     public List<Row> search(String keyword, boolean includeInactive) {
-        return search(keyword, includeInactive, StatusFilter.ALL);
+        return search(keyword, null, includeInactive, StatusFilter.ALL);
     }
     @Transactional(readOnly=true)
     public List<Row> search(String keyword, boolean includeInactive, StatusFilter statusFilter) {
+        return search(keyword, null, includeInactive, statusFilter);
+    }
+    @Transactional(readOnly=true)
+    public List<Row> search(String keyword, String brand, boolean includeInactive, StatusFilter statusFilter) {
         String query = keyword == null ? "" : keyword.strip().trim().toLowerCase(Locale.ROOT);
+        String brandQuery = brand == null ? "" : brand.strip().trim().toLowerCase(Locale.ROOT);
         StatusFilter filter = statusFilter == null ? StatusFilter.ALL : statusFilter;
         return catalog.findAll().stream().filter(MobileProduct.class::isInstance).map(MobileProduct.class::cast)
             .filter(p -> includeInactive || p.isActive())
             .filter(p -> filter.matches(p.isActive()))
-            .filter(p -> (p.getSku() != null && p.getSku().toLowerCase(Locale.ROOT).contains(query))
+            .filter(p -> brandQuery.isEmpty()
+                    || (p.getBrand() != null && p.getBrand().strip().trim().toLowerCase(Locale.ROOT).contains(brandQuery)))
+            .filter(p -> query.isEmpty()
+                    || (p.getSku() != null && p.getSku().toLowerCase(Locale.ROOT).contains(query))
                     || (p.getName() != null && p.getName().toLowerCase(Locale.ROOT).contains(query)))
             .map(this::row).sorted(java.util.Comparator.comparing(Row::sku)).toList();
+    }
+    @Transactional(readOnly=true)
+    public List<String> availableBrands(boolean includeInactive) {
+        var distinct = new java.util.TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
+        catalog.findAll().stream()
+                .filter(MobileProduct.class::isInstance)
+                .map(MobileProduct.class::cast)
+                .filter(p -> includeInactive || p.isActive())
+                .map(MobileProduct::getBrand)
+                .filter(b -> b != null && !b.isBlank())
+                .map(ProductService::cleanText)
+                .forEach(b -> distinct.putIfAbsent(b, b));
+        return List.copyOf(distinct.values());
     }
     public MobileProduct require(String id) {
         if (id == null || id.isBlank()) throw new BusinessException("Không tìm thấy sản phẩm.");

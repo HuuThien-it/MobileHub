@@ -600,4 +600,88 @@ class ProductCatalogValidationTest {
         // Xác nhận sau khi tra cứu vẫn tuyệt đối KHÔNG tự tạo bản ghi UniqueInventoryItem giả trong DB
         assertTrue(uniqueInventory.findByProductIdentifier(orphan.getId()).isEmpty());
     }
+
+    @Test
+    void ex04BrandFilterCaseInsensitiveCombinedWithKeywordStatusAndStaffRole() throws Exception {
+        String tag = "EX04" + shortTag();
+        String appleActiveSku = tag + "-AP-PRO";
+        String appleInactiveSku = tag + "-AP-MINI";
+        String samsungActiveSku = tag + "-SS-ULTRA";
+        String secretInactiveBrand = "ExclusiveInactive-" + tag;
+        String secretInactiveSku = tag + "-SEC-OFF";
+
+        String appleBrand = "Apple-" + tag;
+        String samsungBrand = "Samsung-" + tag;
+
+        products.create(manager, appleActiveSku, "iPhone 16 Pro " + tag, 28_000_000L, appleBrand, 12);
+        String appleInactiveId = products.create(manager, appleInactiveSku, "iPhone 13 Mini " + tag, 14_000_000L, appleBrand, 12);
+        products.create(manager, samsungActiveSku, "Galaxy S24 Ultra " + tag, 26_000_000L, samsungBrand, 12);
+        String secretInactiveId = products.create(manager, secretInactiveSku, "Máy hãng ngừng bán " + tag, 9_000_000L, secretInactiveBrand, 12);
+
+        products.discontinue(manager, appleInactiveId);
+        products.discontinue(manager, secretInactiveId);
+
+        // 1. Lọc theo hãng không phân biệt chữ hoa/thường và tự cắt khoảng trắng thừa ("apple...", "APPLE...", "  Samsung... ")
+        assertEquals(2, products.search("", appleBrand.toLowerCase(), true, ProductService.StatusFilter.ALL).size());
+        assertEquals(2, products.search("", appleBrand.toUpperCase(), true, ProductService.StatusFilter.ALL).size());
+        assertEquals(1, products.search("", "  " + samsungBrand.toLowerCase() + "  ", true, ProductService.StatusFilter.ALL).size());
+
+        mvc.perform(get("/products")
+                        .param("brand", "  " + samsungBrand.toUpperCase() + " ")
+                        .with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("brand", samsungBrand.toUpperCase()))
+                .andExpect(content().string(containsString("name=\"brand\"")))
+                .andExpect(content().string(containsString("value=\"" + samsungBrand.toUpperCase() + "\"")))
+                .andExpect(content().string(containsString(samsungActiveSku)))
+                .andExpect(content().string(not(containsString(appleActiveSku))));
+
+        // 2. Kết hợp đồng thời (AND): hãng + từ khóa tên/SKU + trạng thái (ALL / ACTIVE / INACTIVE)
+        mvc.perform(get("/products")
+                        .param("q", "iphone")
+                        .param("brand", appleBrand.toLowerCase())
+                        .param("status", "ACTIVE")
+                        .with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("q", "iphone"))
+                .andExpect(model().attribute("brand", appleBrand.toLowerCase()))
+                .andExpect(model().attribute("status", "ACTIVE"))
+                .andExpect(content().string(containsString(appleActiveSku)))
+                .andExpect(content().string(not(containsString(appleInactiveSku))))
+                .andExpect(content().string(not(containsString(samsungActiveSku))));
+
+        mvc.perform(get("/products")
+                        .param("q", tag)
+                        .param("brand", appleBrand.toUpperCase())
+                        .param("status", "INACTIVE")
+                        .with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(appleInactiveSku)))
+                .andExpect(content().string(not(containsString(appleActiveSku))))
+                .andExpect(content().string(not(containsString(secretInactiveSku))));
+
+        // 3. STAFF lọc theo hãng chỉ thấy sản phẩm đang bán (và danh sách gợi ý hãng cũng không lộ hãng chỉ có SP ngừng bán)
+        mvc.perform(get("/products")
+                        .param("brand", appleBrand.toLowerCase())
+                        .with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(appleActiveSku)))
+                .andExpect(content().string(not(containsString(appleInactiveSku))))
+                .andExpect(content().string(not(containsString(secretInactiveBrand))));
+
+        mvc.perform(get("/products")
+                        .param("brand", secretInactiveBrand)
+                        .with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString(secretInactiveSku))))
+                .andExpect(content().string(containsString("Không tìm thấy sản phẩm.")));
+
+        // 4. Hãng không tồn tại trả về danh sách rỗng an toàn (HTTP 200, không lỗi 500) và có liên kết Xóa lọc về /products
+        mvc.perform(get("/products")
+                        .param("brand", "Hang-Khong-Ton-Tai-" + uid())
+                        .with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Không tìm thấy sản phẩm.")))
+                .andExpect(content().string(containsString("href=\"/products\"")));
+    }
 }

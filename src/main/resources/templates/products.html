@@ -42,6 +42,13 @@
     main.catalog-workspace .catalog-table tbody tr.catalog-row-inactive {
         background: #faf6ef;
     }
+    main.catalog-workspace .catalog-brand-field {
+        flex: 0 1 180px;
+        min-width: 145px;
+    }
+    main.catalog-workspace .catalog-brand-field input {
+        width: 100%;
+    }
     main.catalog-workspace .catalog-status-filter {
         width: auto;
         min-width: 158px;
@@ -109,15 +116,20 @@
         main.catalog-workspace .catalog-form-note {
             padding: 0 12px 14px;
         }
+        main.catalog-workspace .catalog-brand-field {
+            flex: 1 1 170px;
+        }
         main.catalog-workspace .catalog-manager-actions {
             width: 100%;
         }
     }
-        @media (max-width: 480px) {
+    @media (max-width: 480px) {
+        main.catalog-workspace .catalog-brand-field,
         main.catalog-workspace .catalog-status-filter,
         main.catalog-workspace .catalog-search .catalog-button,
         main.catalog-workspace .catalog-buy {
             width: 100%;
+            flex: 1 1 100%;
         }
         main.catalog-workspace .catalog-buy input[type=number] {
             flex: 0 0 72px;
@@ -175,6 +187,13 @@
                 <div class="catalog-search-field">
                     <span class="catalog-search-icon" aria-hidden="true"></span>
                     <input name="q" th:value="${q}" placeholder="Tìm theo mã SKU hoặc tên sản phẩm" aria-label="Tìm theo mã SKU hoặc tên sản phẩm">
+                </div>
+                <div class="catalog-brand-field">
+                    <input name="brand" list="catalog-brand-options" maxlength="100" th:value="${brand}"
+                           placeholder="Lọc theo hãng" aria-label="Lọc theo hãng sản xuất">
+                    <datalist id="catalog-brand-options">
+                        <option th:each="b : ${brands}" th:value="${b}"></option>
+                    </datalist>
                 </div>
                 <select th:if="${manager}" name="status" class="catalog-status-filter" aria-label="Lọc theo trạng thái">
                     <option value="ALL" th:selected="${status == null or status == 'ALL'}">Tất cả</option>
