@@ -63,7 +63,7 @@ MobileHub is a mobile phone and accessories store management system for the Obje
 - FR-10–11: Order persistence, historical price snapshots, inventory updates and overselling prevention.
 - FR-12: Order history.
 
-EX-03 (low stock alert) and EX-04 (brand search) are optional extensions, pending completion of the mandatory MVP.
+EX-03 (low stock alert): manager-only inventory alerts and filters, threshold 5; see [EX-03 specification and tests](docs/G08-TH-EX03-Low-Stock.md). This extension requires separate review and UI/UX acceptance. EX-04 (brand search) remains an optional extension.
 
 ## Technology stack
 

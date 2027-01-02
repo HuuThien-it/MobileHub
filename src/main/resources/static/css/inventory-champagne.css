@@ -209,3 +209,30 @@ main.inventory-workspace .inv-mobile-label {display:none}
 @media(prefers-reduced-motion:reduce){
     main.inventory-workspace .inv-button{transition:none}
 }
+
+/* EX-03: manager-only filters; retain the original stock and receipt layout. */
+main.inventory-workspace .inv-alert-body {padding:14px 20px 18px}
+main.inventory-workspace .inv-alert-note {
+    margin:0 0 12px;color:var(--inv-muted);font-size:13px;line-height:1.5;
+}
+main.inventory-workspace .inv-alert-filters {display:flex;flex-wrap:wrap;gap:8px}
+main.inventory-workspace .inv-alert-filter {
+    display:inline-flex;align-items:center;gap:6px;min-height:42px;
+    padding:8px 12px;border:1px solid var(--inv-line);border-radius:8px;
+    color:var(--inv-ink);background:var(--inv-paper);text-decoration:none;font-size:13px;
+}
+main.inventory-workspace .inv-alert-filter:hover {border-color:var(--inv-accent-dark)}
+main.inventory-workspace .inv-alert-filter[aria-current="page"] {
+    outline:2px solid var(--inv-accent-dark);outline-offset:-2px;font-weight:650;
+}
+main.inventory-workspace .inv-alert-low {background:#fff2ce;color:#725114}
+main.inventory-workspace .inv-alert-out {background:var(--inv-bad-bg);color:var(--inv-bad)}
+main.inventory-workspace .inv-stock-alert {
+    display:inline-flex;align-items:center;white-space:nowrap;
+    margin:4px 0 0;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:650;
+}
+@media(max-width:900px){
+    main.inventory-workspace .inv-alert-body {padding:12px 14px 14px}
+    main.inventory-workspace .inv-alert-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    main.inventory-workspace .inv-alert-filter {justify-content:center;flex-wrap:wrap}
+}

@@ -62,10 +62,33 @@
         <p class="inv-form-note">Số lượng hợp lệ: 1 – 1.000.000.</p>
     </section>
 
+    <section th:if="${manager}" class="panel inv-panel inv-alerts" aria-labelledby="inv-alert-title">
+        <div class="inv-panel-heading">
+            <h2 id="inv-alert-title">Cảnh báo tồn kho</h2>
+            <span class="inv-count" th:text="|${alerts.attentionCount()} mặt hàng cần nhập|">0 mặt hàng cần nhập</span>
+        </div>
+        <div class="inv-alert-body">
+            <p class="inv-alert-note" th:text="|Áp dụng cho sản phẩm đang bán: hết hàng (0), sắp hết (1–${alerts.threshold}).|"></p>
+            <nav class="inv-alert-filters" aria-label="Lọc tồn kho theo cảnh báo">
+                <a class="inv-alert-filter" th:href="@{/inventory(alert='all')}"
+                   th:attr="aria-current=${alerts.filter.key() == 'all' ? 'page' : null}">Tất cả</a>
+                <a class="inv-alert-filter" th:href="@{/inventory(alert='attention')}"
+                   th:attr="aria-current=${alerts.filter.key() == 'attention' ? 'page' : null}">
+                    Cần nhập <strong th:text="${alerts.attentionCount()}">0</strong></a>
+                <a class="inv-alert-filter inv-alert-low" th:href="@{/inventory(alert='low')}"
+                   th:attr="aria-current=${alerts.filter.key() == 'low' ? 'page' : null}">
+                    Sắp hết <strong th:text="${#sets.size(alerts.lowIds)}">0</strong></a>
+                <a class="inv-alert-filter inv-alert-out" th:href="@{/inventory(alert='out')}"
+                   th:attr="aria-current=${alerts.filter.key() == 'out' ? 'page' : null}">
+                    Hết hàng <strong th:text="${#sets.size(alerts.outIds)}">0</strong></a>
+            </nav>
+        </div>
+    </section>
+
     <section class="panel inv-panel" aria-labelledby="inv-stock-title">
         <div class="inv-panel-heading">
             <h2 id="inv-stock-title">Tồn kho hiện tại</h2>
-            <span class="inv-count" th:text="${#lists.size(products) + ' mặt hàng'}">0 mặt hàng</span>
+            <span class="inv-count" th:text="${#lists.size(stockRows) + ' mặt hàng'}">0 mặt hàng</span>
         </div>
         <div class="table-wrap inv-table-wrap" role="region" tabindex="0" aria-label="Bảng tồn kho">
             <table class="inv-table inv-stock-table" role="table">
@@ -78,7 +101,7 @@
                     </tr>
                 </thead>
                 <tbody role="rowgroup">
-                    <tr role="row" th:each="p:${products}">
+                    <tr role="row" th:each="p:${stockRows}">
                         <td role="cell" class="inv-sku">
                             <span class="inv-mobile-label" aria-hidden="true">SKU</span>
                             <span th:text="${p.sku}"></span>
@@ -95,10 +118,15 @@
                         <td role="cell" class="inv-status">
                             <span class="inv-mobile-label" aria-hidden="true">Trạng thái</span>
                             <span class="inv-status-badge" th:classappend="${p.active ? ' inv-active' : ' inv-inactive'}" th:text="${p.active?'Đang bán':'Ngừng bán'}"></span>
+                            <th:block th:if="${manager}">
+                                <span th:if="${alerts.lowIds.contains(p.id)}" class="inv-stock-alert inv-alert-low">Sắp hết</span>
+                                <span th:if="${alerts.outIds.contains(p.id)}" class="inv-stock-alert inv-alert-out">Hết hàng</span>
+                            </th:block>
                         </td>
                     </tr>
-                    <tr role="row" th:if="${products.empty}">
-                        <td role="cell" colspan="4" class="empty inv-empty">Chưa có sản phẩm.</td>
+                    <tr role="row" th:if="${stockRows.empty}">
+                        <td role="cell" colspan="4" class="empty inv-empty"
+                            th:text="${manager and alerts.filter.key() != 'all' ? 'Không có sản phẩm phù hợp cảnh báo này.' : 'Chưa có sản phẩm.'}">Chưa có sản phẩm.</td>
                     </tr>
                 </tbody>
             </table>
