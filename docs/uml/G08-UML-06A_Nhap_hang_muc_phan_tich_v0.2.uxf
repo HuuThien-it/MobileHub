@@ -35,7 +35,7 @@ bg=white</panel_attributes>
       <w>1799</w>
       <h>1112</h>
     </coordinates>
-    <panel_attributes>alt [Sản phẩm hoặc bản ghi tồn không tồn tại]
+    <panel_attributes>alt [Mã mới, sản phẩm hoặc tồn không tồn tại]
 valign=top
 halign=left
 bg=white</panel_attributes>
@@ -275,7 +275,7 @@ Tìm phiếu theo mã yêu cầu</panel_attributes>
       <h>54</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Xác định sản phẩm</panel_attributes>
+Xác định sản phẩm (chỉ mã mới)</panel_attributes>
     <additional_attributes>13;14;323;14</additional_attributes>
   </element>
   <element>
@@ -287,7 +287,7 @@ Xác định sản phẩm</panel_attributes>
       <h>54</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Xác định tồn hiện tại</panel_attributes>
+Xác định tồn (chỉ mã mới)</panel_attributes>
     <additional_attributes>13;14;633;14</additional_attributes>
   </element>
   <element>
@@ -323,7 +323,7 @@ Từ chối; không đổi dữ liệu</panel_attributes>
       <h>54</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Trả tồn hiện tại; không tăng lần nữa</panel_attributes>
+Trả tồn sau phiếu cũ; không tăng tiếp</panel_attributes>
     <additional_attributes>323;14;13;14</additional_attributes>
   </element>
   <element>
@@ -407,7 +407,7 @@ Tăng tồn đúng lượng nhập</panel_attributes>
       <h>54</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Ghi phiếu nhập tương ứng</panel_attributes>
+Ghi phiếu và tồn ngay sau nhập</panel_attributes>
     <additional_attributes>13;14;943;14</additional_attributes>
   </element>
   <element>
@@ -419,7 +419,7 @@ Ghi phiếu nhập tương ứng</panel_attributes>
       <h>54</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Báo mã phiếu và tồn hiện tại</panel_attributes>
+Báo mã phiếu và tồn sau phiếu</panel_attributes>
     <additional_attributes>323;14;13;14</additional_attributes>
   </element>
   <element>

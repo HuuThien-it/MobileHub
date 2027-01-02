@@ -49,7 +49,7 @@ bg=white</panel_attributes>
       <w>2765</w>
       <h>328</h>
     </coordinates>
-    <panel_attributes>alt [Mọi dòng có hàng đang bán, giá và lượng hợp lệ]
+    <panel_attributes>alt [Giỏ không rỗng; mọi dòng đang bán, giá và lượng hợp lệ]
 valign=top
 halign=left
 bg=white</panel_attributes>
@@ -458,7 +458,7 @@ Kiểm tra khả năng đáp ứng lượng mới</panel_attributes>
       <h>54</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Gộp hoặc sửa dòng; bỏ báo giá cũ</panel_attributes>
+Gộp/sửa; hủy báo giá nếu giỏ đổi</panel_attributes>
     <additional_attributes>13;14;323;14</additional_attributes>
   </element>
   <element>
@@ -590,7 +590,7 @@ Lấy tên, giá và trạng thái hiện tại</panel_attributes>
       <h>54</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Lưu báo giá mới và tổng VND</panel_attributes>
+Giữ báo giá nếu không đổi; đổi thì cấp mới</panel_attributes>
     <additional_attributes>13;14;323;14</additional_attributes>
   </element>
   <element>
@@ -602,7 +602,7 @@ Lưu báo giá mới và tổng VND</panel_attributes>
       <h>54</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Hiển thị báo giá; giỏ rỗng không được bán</panel_attributes>
+Hiển thị báo giá và tổng VND</panel_attributes>
     <additional_attributes>323;14;13;14</additional_attributes>
   </element>
   <element>
@@ -614,7 +614,7 @@ Hiển thị báo giá; giỏ rỗng không được bán</panel_attributes>
       <h>42</h>
     </coordinates>
     <panel_attributes>lt=..
-[Có dòng không hợp lệ]</panel_attributes>
+[Giỏ rỗng hoặc có dòng không hợp lệ]</panel_attributes>
     <additional_attributes>13;14;2752;14</additional_attributes>
   </element>
   <element>
@@ -626,7 +626,7 @@ Hiển thị báo giá; giỏ rỗng không được bán</panel_attributes>
       <h>54</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Báo lỗi; bỏ báo giá cũ</panel_attributes>
+Không cấp báo giá; báo lỗi nếu sai</panel_attributes>
     <additional_attributes>323;14;13;14</additional_attributes>
   </element>
   <element>
