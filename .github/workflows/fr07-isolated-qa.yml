@@ -1,0 +1,96 @@
+name: FR07 exact candidate H2 and MySQL QA
+on:
+  push:
+    branches: ['qa/thien-fr07-20270102']
+permissions:
+  contents: read
+env:
+  CANDIDATE: e527a27a2b8e5e95f4b470a692dee97215ef0682
+jobs:
+  h2:
+    name: H2 / full regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Test exact feature commit
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$CANDIDATE" HEAD
+          git checkout --detach "$CANDIDATE"
+          git rev-parse HEAD
+          bash ./mvnw -B clean verify 2>&1 | tee fr07-h2.log
+          grep -F 'Tests run: 67, Failures: 0, Errors: 0, Skipped: 0' fr07-h2.log
+          grep -F 'BUILD SUCCESS' fr07-h2.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fr07-h2-evidence
+          path: |
+            fr07-h2.log
+            target/surefire-reports/
+          retention-days: 14
+  mysql:
+    name: MySQL 8.0.46 / full regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8.0.46
+        env:
+          MYSQL_ROOT_PASSWORD: isolated-root-fixture-only
+          MYSQL_DATABASE: mobilehub_fr07_qa
+          MYSQL_USER: mobilehub_qa
+          MYSQL_PASSWORD: mobilehub-qa-fixture-only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Test exact feature commit against isolated MySQL
+        env:
+          QA_PORT: ${{ job.services.mysql.ports[3306] }}
+          MYSQL_PWD: mobilehub-qa-fixture-only
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$CANDIDATE" HEAD
+          git checkout --detach "$CANDIDATE"
+          git rev-parse HEAD
+          mysql -h 127.0.0.1 -P "$QA_PORT" -u mobilehub_qa mobilehub_fr07_qa \
+            -e 'SELECT VERSION(),DATABASE(),@@transaction_isolation' | tee fr07-mysql-info.log
+          grep -F '8.0.46' fr07-mysql-info.log
+          export SPRING_DATASOURCE_URL="jdbc:mysql://127.0.0.1:$QA_PORT/mobilehub_fr07_qa?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+          export SPRING_DATASOURCE_USERNAME=mobilehub_qa SPRING_DATASOURCE_PASSWORD="$MYSQL_PWD"
+          export SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop
+          bash ./mvnw -B clean verify "-Dspring.datasource.url=$SPRING_DATASOURCE_URL" "-Dspring.datasource.username=$SPRING_DATASOURCE_USERNAME" "-Dspring.datasource.password=$SPRING_DATASOURCE_PASSWORD" -Dspring.jpa.hibernate.ddl-auto=create-drop 2>&1 | tee fr07-mysql.log
+          grep -F 'com.mysql.cj.jdbc.ConnectionImpl' fr07-mysql.log
+          grep -F 'Tests run: 67, Failures: 0, Errors: 0, Skipped: 0' fr07-mysql.log
+          grep -F 'BUILD SUCCESS' fr07-mysql.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fr07-mysql-evidence
+          path: |
+            fr07-mysql*.log
+            target/surefire-reports/
+          retention-days: 14
