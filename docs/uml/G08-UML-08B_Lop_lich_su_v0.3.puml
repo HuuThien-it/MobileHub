@@ -1,0 +1,107 @@
+@startuml
+title UML-08B v0.3 — Lớp thiết kế lịch sử đơn hàng
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+left to right direction
+class HistoryController <<controller>> {
+  +history(user, model): String
+  +detail(id, user, model, redirectAttributes): String
+}
+class HistoryService <<service>> {
+  +list(actor): List<Row>
+  +detail(actor, id): Row
+  -row(order, detail): Row
+}
+class Accounts {
+  +get(actor)
+  +isManager(actor): boolean
+}
+class "OrderManagement<Order>" as OM <<Salespoint>> {
+  +findBy(status)
+  +findBy(user)
+  +get(id)
+}
+class Order <<Salespoint>> {
+  +getId()
+  +isCompleted(): boolean
+  +getUserAccountIdentifier()
+  +getDateCreated()
+  +getTotal()
+  +getOrderLines()
+}
+class OrderLine <<Salespoint>> {
+  +getId()
+  +getProductIdentifier()
+  +getProductName()
+  +getQuantity()
+  +getPrice()
+}
+class OrderLineSnapshotReader <<service>> {
+  +readCompleted(order: Order): List<Line>
+  -invalid(orderId): BusinessException
+}
+interface OrderLineSnapshotRepository <<read-only>> {
+  +findByOrderId(orderId: String): List<OrderLineSnapshot>
+}
+class OrderLineSnapshot <<entity, immutable>> {
+  -lineId: String {PK}
+  -orderId: String {indexed}
+  -productId: String
+  -sku: String
+  -name: String
+  -unitPrice: long
+  -quantity: long
+  -subtotal: long
+}
+class "HistoryService.Row" as Row <<record>> {
+  id, seller, date: String
+  total: long
+  lines: List<HistoryService.Line>
+}
+class "HistoryService.Line" as HLine <<record>> {
+  productId, sku, name: String
+  quantity, unitPrice, subtotal: long
+}
+class "OrderLineSnapshotReader.Line" as RLine <<record>> {
+  lineId, productId, sku, name: String
+  unitPrice, quantity, subtotal: long
+}
+HistoryController --> HistoryService
+HistoryController --> Accounts
+HistoryService --> Accounts
+HistoryService --> OM
+HistoryService --> OrderLineSnapshotReader : sau kiểm quyền / ownership
+HistoryService ..> Row : tạo DTO
+Row "1" *-- "0..*" HLine
+OM ..> Order
+Order "1" *-- "0..*" OrderLine
+OrderLineSnapshotReader --> OrderLineSnapshotRepository
+OrderLineSnapshotReader ..> Order : đối chiếu dòng đã lưu
+OrderLineSnapshotReader ..> RLine : trả DTO bất biến
+OrderLineSnapshotRepository ..> OrderLineSnapshot
+OrderLine "1" .. "0..1" OrderLineSnapshot : line_id (định danh logic)
+note right of HistoryService
+  list: chỉ COMPLETED, không đọc snapshot.
+  detail: MANAGER hoặc STAFF đúng ownership
+  trước khi gọi reader; sai quyền: 403.
+end note
+note bottom of OrderLineSnapshotReader
+  readOnly; thiếu/trùng/dư/sai snapshot:
+  BusinessException, không fallback catalog.
+  Controller báo lỗi và redirect /orders.
+end note
+note bottom of OrderLineSnapshot
+  Bảng order_line_snapshot; line_id là PK.
+  Mỗi dòng COMPLETED hợp lệ phải có đúng 1 snapshot.
+  0 biểu thị dữ liệu thiếu (legacy), không được hiển thị.
+  Liên hệ logic theo ID, không mô tả quan hệ JPA.
+  Không sửa snapshot từ lịch sử.
+end note
+note bottom of OrderLine
+  getPrice() là thành tiền dòng (VND).
+  Đối chiếu productId, tên, SL, thành tiền;
+  SKU và đơn giá lấy từ snapshot lúc bán.
+end note
+footer DR05/F06 | integration 5d29697 | Salespoint 10.1.0 | SP11 runtime NOT RUN
+@enduml

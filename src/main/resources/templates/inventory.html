@@ -22,11 +22,15 @@
         </div>
         <div class="inv-metric">
             <span>Còn tồn</span>
-            <strong class="inv-green" th:text="${#lists.size(products.?[stock > 0])}">0</strong>
+            <strong class="inv-green" th:text="${#lists.size(products.?[!missingStock and stock > 0])}">0</strong>
         </div>
         <div class="inv-metric">
             <span>Tồn bằng 0</span>
-            <strong class="inv-red" th:text="${#lists.size(products.?[stock == 0])}">0</strong>
+            <strong class="inv-red" th:text="${#lists.size(products.?[!missingStock and stock == 0])}">0</strong>
+        </div>
+        <div class="inv-metric">
+            <span>Cần đối soát</span>
+            <strong class="inv-red" th:text="${#lists.size(products.?[missingStock or stock &lt; 0])}">0</strong>
         </div>
     </div>
 
@@ -35,12 +39,12 @@
             <h2 id="inv-replenish-title">Nhập hàng</h2>
             <p>Chọn sản phẩm đang kinh doanh và số lượng cần nhập.</p>
         </div>
-        <form method="post" th:action="@{/manage/inventory/replenish}" class="form-grid inv-form">
+        <form th:unless="${pendingReceipt != null}" method="post" th:action="@{/manage/inventory/replenish}" class="form-grid inv-form">
             <input type="hidden" name="requestId" th:value="${requestId}">
             <label>Sản phẩm
                 <select name="id" required>
                     <option value="">Chọn sản phẩm</option>
-                    <option th:each="p:${products}" th:if="${p.active}" th:value="${p.id}" th:text="${p.sku+' – '+p.name}"></option>
+                    <option th:each="p:${products}" th:if="${p.active and !p.missingStock and p.stock >= 0}" th:value="${p.id}" th:text="${p.sku+' – '+p.name}"></option>
                 </select>
             </label>
             <label>Số lượng nhập
@@ -48,13 +52,43 @@
             </label>
             <button class="inv-button">Xác nhận nhập</button>
         </form>
+        <form th:if="${pendingReceipt != null}" method="post" th:action="@{/manage/inventory/replenish}">
+            <input type="hidden" name="requestId" th:value="${pendingReceipt.requestId}">
+            <input type="hidden" name="id" th:value="${pendingReceipt.productId}">
+            <input type="hidden" name="quantity" th:value="${pendingReceipt.quantity}">
+            <p>Chưa rõ kết quả nhập. Vui lòng xác minh lại đúng mã và số lượng cũ.</p>
+            <button class="inv-button">Xác minh lại cùng mã</button>
+        </form>
         <p class="inv-form-note">Số lượng hợp lệ: 1 – 1.000.000.</p>
+    </section>
+
+    <section th:if="${manager}" class="panel inv-panel inv-alerts" aria-labelledby="inv-alert-title">
+        <div class="inv-panel-heading">
+            <h2 id="inv-alert-title">Cảnh báo tồn kho</h2>
+            <span class="inv-count" th:text="|${alerts.attentionCount()} mặt hàng cần nhập|">0 mặt hàng cần nhập</span>
+        </div>
+        <div class="inv-alert-body">
+            <p class="inv-alert-note" th:text="|Áp dụng cho sản phẩm đang bán: hết hàng (0), sắp hết (1–${alerts.threshold}).|"></p>
+            <nav class="inv-alert-filters" aria-label="Lọc tồn kho theo cảnh báo">
+                <a class="inv-alert-filter" th:href="@{/inventory(alert='all')}"
+                   th:attr="aria-current=${alerts.filter.key() == 'all' ? 'page' : null}">Tất cả</a>
+                <a class="inv-alert-filter" th:href="@{/inventory(alert='attention')}"
+                   th:attr="aria-current=${alerts.filter.key() == 'attention' ? 'page' : null}">
+                    Cần nhập <strong th:text="${alerts.attentionCount()}">0</strong></a>
+                <a class="inv-alert-filter inv-alert-low" th:href="@{/inventory(alert='low')}"
+                   th:attr="aria-current=${alerts.filter.key() == 'low' ? 'page' : null}">
+                    Sắp hết <strong th:text="${#sets.size(alerts.lowIds)}">0</strong></a>
+                <a class="inv-alert-filter inv-alert-out" th:href="@{/inventory(alert='out')}"
+                   th:attr="aria-current=${alerts.filter.key() == 'out' ? 'page' : null}">
+                    Hết hàng <strong th:text="${#sets.size(alerts.outIds)}">0</strong></a>
+            </nav>
+        </div>
     </section>
 
     <section class="panel inv-panel" aria-labelledby="inv-stock-title">
         <div class="inv-panel-heading">
             <h2 id="inv-stock-title">Tồn kho hiện tại</h2>
-            <span class="inv-count" th:text="${#lists.size(products) + ' mặt hàng'}">0 mặt hàng</span>
+            <span class="inv-count" th:text="${#lists.size(stockRows) + ' mặt hàng'}">0 mặt hàng</span>
         </div>
         <div class="table-wrap inv-table-wrap" role="region" tabindex="0" aria-label="Bảng tồn kho">
             <table class="inv-table inv-stock-table" role="table">
@@ -67,7 +101,7 @@
                     </tr>
                 </thead>
                 <tbody role="rowgroup">
-                    <tr role="row" th:each="p:${products}">
+                    <tr role="row" th:each="p:${stockRows}">
                         <td role="cell" class="inv-sku">
                             <span class="inv-mobile-label" aria-hidden="true">SKU</span>
                             <span th:text="${p.sku}"></span>
@@ -78,15 +112,21 @@
                         </td>
                         <td role="cell" class="inv-number inv-quantity">
                             <span class="inv-mobile-label" aria-hidden="true">Số lượng tồn</span>
-                            <span class="inv-qty-badge" th:classappend="${p.stock == 0 ? ' inv-qty-zero' : ' inv-qty-positive'}" th:text="${p.stock}"></span>
+                            <span th:if="${p.missingStock}" class="inv-qty-badge inv-qty-zero">Thiếu mục tồn kho</span>
+                            <span th:unless="${p.missingStock}" class="inv-qty-badge" th:classappend="${p.stock <= 0 ? ' inv-qty-zero' : ' inv-qty-positive'}" th:text="${p.stock &lt; 0 ? 'Tồn âm ('+p.stock+')' : p.stock}"></span>
                         </td>
                         <td role="cell" class="inv-status">
                             <span class="inv-mobile-label" aria-hidden="true">Trạng thái</span>
                             <span class="inv-status-badge" th:classappend="${p.active ? ' inv-active' : ' inv-inactive'}" th:text="${p.active?'Đang bán':'Ngừng bán'}"></span>
+                            <th:block th:if="${manager}">
+                                <span th:if="${alerts.lowIds.contains(p.id)}" class="inv-stock-alert inv-alert-low">Sắp hết</span>
+                                <span th:if="${alerts.outIds.contains(p.id)}" class="inv-stock-alert inv-alert-out">Hết hàng</span>
+                            </th:block>
                         </td>
                     </tr>
-                    <tr role="row" th:if="${products.empty}">
-                        <td role="cell" colspan="4" class="empty inv-empty">Chưa có sản phẩm.</td>
+                    <tr role="row" th:if="${stockRows.empty}">
+                        <td role="cell" colspan="4" class="empty inv-empty"
+                            th:text="${manager and alerts.filter.key() != 'all' ? 'Không có sản phẩm phù hợp cảnh báo này.' : 'Chưa có sản phẩm.'}">Chưa có sản phẩm.</td>
                     </tr>
                 </tbody>
             </table>
@@ -105,6 +145,7 @@
                         <th scope="col" role="columnheader">Mã phiếu</th>
                         <th scope="col" role="columnheader">SKU</th>
                         <th scope="col" role="columnheader" class="inv-number">Số lượng</th>
+                        <th scope="col" role="columnheader" class="inv-number">Tồn ngay sau phiếu</th>
                         <th scope="col" role="columnheader">Người nhập</th>
                         <th scope="col" role="columnheader">Thời điểm</th>
                     </tr>
@@ -114,6 +155,7 @@
                         <td role="cell" class="inv-receipt-id">
                             <span class="inv-mobile-label" aria-hidden="true">Mã phiếu</span>
                             <span th:text="${r.id}"></span>
+                            <small th:if="${r.requestId != r.id}" th:text="|Mã yêu cầu: ${r.requestId}|"></small>
                         </td>
                         <td role="cell" class="inv-sku">
                             <span class="inv-mobile-label" aria-hidden="true">SKU</span>
@@ -122,6 +164,11 @@
                         <td role="cell" class="inv-number inv-received">
                             <span class="inv-mobile-label" aria-hidden="true">Số lượng</span>
                             <strong th:text="${r.quantity}"></strong>
+                        </td>
+                        <td role="cell" class="inv-number inv-receipt-result">
+                            <span class="inv-mobile-label" aria-hidden="true">Tồn ngay sau phiếu</span>
+                            <span th:if="${r.resultingQuantity != null}" th:text="${r.resultingQuantity}"></span>
+                            <span th:if="${r.resultingQuantity == null}" class="inv-legacy-note">Chưa có dữ liệu</span>
                         </td>
                         <td role="cell" class="inv-actor">
                             <span class="inv-mobile-label" aria-hidden="true">Người nhập</span>
@@ -133,7 +180,7 @@
                         </td>
                     </tr>
                     <tr role="row" th:if="${receipts.empty}">
-                        <td role="cell" colspan="5" class="empty inv-empty">Chưa có phiếu nhập.</td>
+                        <td role="cell" colspan="6" class="empty inv-empty">Chưa có phiếu nhập.</td>
                     </tr>
                 </tbody>
             </table>

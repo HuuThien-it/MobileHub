@@ -103,9 +103,9 @@ Bốn UC thuộc phần Thiện được đặc tả chi tiết ở các trang k
 |Tiền điều kiện|Đã đăng nhập MANAGER; có mã sản phẩm; nhập mới yêu cầu sản phẩm đang bán.|
 |Hậu điều kiện|Tồn tăng đúng lượng và một phiếu được lưu; lần gửi lặp hợp lệ không tăng thêm. Lỗi không đổi dữ liệu.|
 |Sự kiện kích hoạt|Chọn sản phẩm, nhập lượng và xác nhận.|
-|Luồng sự kiện chính|1. Chọn sản phẩm, nhập số lượng. 2. Hệ thống kiểm quyền, lượng 1–1.000.000 nguyên và UUID hợp lệ. 3. Xác định phiếu theo mã, sản phẩm và bản ghi tồn. 4. Với yêu cầu mới, kiểm sản phẩm đang bán. 5. Ghi nhận tăng tồn và phiếu nhập (mã, sản phẩm, lượng, người nhập, thời điểm) nhất quán, kể cả có nhập/bán đồng thời. 6. Chỉ báo thành công khi cả hai được ghi nhận.|
-|Luồng thay thế|3a. Mã cũ cùng người, sản phẩm và lượng: trả tồn hiện tại, không nhập lại, kể cả sản phẩm hiện ngừng bán.|
-|Luồng ngoại lệ|2a. Sai quyền/lượng/mã: từ chối. 3b. Mã cũ nhưng khác người nhập, sản phẩm hoặc lượng: từ chối. 3c. Không có sản phẩm/bản ghi tồn: từ chối. 4a. Mã mới cho hàng ngừng bán: từ chối. 5a. Lỗi ghi: tồn và phiếu đều không thay đổi.|
+|Luồng sự kiện chính|1. Chọn sản phẩm, nhập số lượng. 2. Hệ thống kiểm quyền, lượng 1–1.000.000 nguyên và UUID hợp lệ. 3. Khóa chung; tìm phiếu cũ theo người nhập/mã. 4. Với yêu cầu mới, kiểm sản phẩm đang bán và bản ghi tồn. 5. Ghi nhận tăng tồn và phiếu nhập (mã, sản phẩm, lượng, người nhập, thời điểm, tồn sau phiếu) nhất quán, kể cả có nhập/bán đồng thời. 6. Chỉ báo thành công khi cả hai được ghi nhận.|
+|Luồng thay thế|3a. Mã cũ cùng người, sản phẩm và lượng: trả phiếu cũ và tồn ngay sau phiếu tại thời điểm ghi, không nhập lại, kể cả sản phẩm hiện ngừng bán. Nếu phiếu cũ thiếu kết quả lịch sử thì báo lỗi dữ liệu, không suy từ tồn hiện tại.|
+|Luồng ngoại lệ|2a. Sai quyền/lượng/mã: từ chối. 3b. Mã cũ cùng người nhưng khác sản phẩm hoặc lượng: từ chối. 3c. Phiếu legacy thiếu tồn sau phiếu: cần đối soát, không suy từ tồn hiện tại. 4a. Mã mới cho hàng ngừng bán hoặc thiếu sản phẩm/bản ghi tồn: từ chối. 5a. Lỗi ghi xác định rollback: tồn và phiếu đều không đổi. Khi chưa rõ kết quả, chỉ xác minh lại cùng mã và nội dung.|
 |Quy tắc|BR-01, BR-09; yêu cầu lặp không cộng tồn; tồn phải chính xác cả khi nhập/bán đồng thời.|
 |Đối chiếu|InventoryService, StockReceipt, UML-06A; TC-FR06-01/02; QA S04–S09, S30.|
 <!--PAGE-->
@@ -118,8 +118,8 @@ Bốn UC thuộc phần Thiện được đặc tả chi tiết ở các trang k
 |Tiền điều kiện|Đã đăng nhập STAFF.|
 |Hậu điều kiện|Giỏ phiên HTTP được cập nhật hợp lệ; báo giá từ máy chủ; không giữ chỗ hay giảm tồn.|
 |Sự kiện kích hoạt|Thêm sản phẩm, sửa lượng, xóa dòng hoặc mở giỏ.|
-|Luồng sự kiện chính|1. Chọn hàng đang bán và lượng. 2. Kiểm quyền, sản phẩm, số lượng và tồn; giới hạn 100 dòng khác nhau, 1–1.000.000 đơn vị mỗi SKU. 3. Gộp nếu đã có sản phẩm; hủy hiệu lực báo giá cũ khi giỏ đổi. Lặp 1–3 cho đến khi nhân viên hoàn tất điều chỉnh. 4. Khi mở giỏ, đọc tên, giá hiện hành từ máy chủ; tính từng thành tiền = lượng × giá và tổng VND chính xác. 5. Lưu báo giá bất biến và hiển thị.|
-|Luồng thay thế|1a. Sửa lượng: kiểm như thêm; cập nhật dòng. 1b. Xóa dòng: bỏ dòng, hủy báo giá, không kiểm lượng nhập. 4a. Giỏ rỗng: tổng 0, không xác nhận bán.|
+|Luồng sự kiện chính|1. Chọn hàng đang bán và lượng. 2. Kiểm quyền, sản phẩm, số lượng và tồn; giới hạn 100 dòng khác nhau, 1–1.000.000 đơn vị mỗi SKU. 3. Gộp nếu đã có sản phẩm; hủy hiệu lực báo giá cũ khi giỏ đổi. Lặp 1–3 cho đến khi nhân viên hoàn tất điều chỉnh. 4. Khi mở giỏ, đọc tên, giá hiện hành từ máy chủ; tính từng thành tiền = lượng × giá và tổng VND chính xác. 5. Lưu báo giá bất biến và hiển thị. Với cùng người/phiên/giỏ/revision và snapshot không đổi, trả đúng báo giá cũ; chỉ cấp báo giá mới khi dữ liệu có ý nghĩa thay đổi.|
+|Luồng thay thế|1a. Sửa lượng: kiểm như thêm; cập nhật dòng. 1b. Xóa dòng: bỏ dòng, hủy báo giá, không kiểm lượng nhập. 4a. Giỏ rỗng: không phát báo giá, không xác nhận bán.|
 |Luồng ngoại lệ|2a. Sai lượng, vượt tồn, quá giới hạn, sản phẩm không hợp lệ: giữ giỏ cũ. 4b. Sản phẩm ngừng bán hoặc dữ liệu báo giá sai: báo lỗi, hủy báo giá cũ. Không đặt giữ tồn khi báo giá.|
 |Quy tắc|BR-01–05, BR-09. Khi báo giá không đặt giữ tồn; kiểm lại tại UC-07.|
 |Đối chiếu|CartService, Cart, SalesController; UML-04A phần 1; QA S10–S15, S32.|
@@ -133,11 +133,11 @@ Bốn UC thuộc phần Thiện được đặc tả chi tiết ở các trang k
 |Tiền điều kiện|STAFF; yêu cầu mới có giỏ không rỗng, báo giá máy chủ, UUID hợp lệ. Gửi lại hợp lệ có thể không còn giỏ.|
 |Hậu điều kiện|Đơn hoàn tất, mã yêu cầu được ghi nhận và tồn giảm đúng một lần, cùng thành công hoặc cùng không thay đổi. Chỉ xóa giỏ tương ứng sau thành công; lỗi giữ giỏ.|
 |Sự kiện kích hoạt|Nhấn Xác nhận bán (thanh toán mô phỏng).|
-|Luồng sự kiện chính|1. Gửi mã xác nhận và tùy chọn mô phỏng lỗi nếu có. 2. Kiểm quyền, mã hợp lệ; xác định yêu cầu theo người bán. 3. Nếu mới: kiểm báo giá, lặp kiểm từng dòng (trạng thái, tên/giá, lượng, tồn), kiểm tổng. 4. Kiểm tra thanh toán tiền mặt mô phỏng; nếu được chấp nhận, ghi nhận đơn và dữ liệu lúc bán. 5. Hoàn tất đơn, xuất kho duy nhất và gắn mã yêu cầu với đơn, cùng thành công. 6. Xóa giỏ tương ứng, trả đơn thành công.|
-|Luồng thay thế|2a. Mã đã thành công của cùng người bán: trả đơn cũ nếu dữ liệu tương thích và không yêu cầu mô phỏng lỗi; không bán thêm. Chỉ xóa giỏ nếu khớp báo giá cũ, giữ giỏ mới. 3a. Tên/giá thay đổi: yêu cầu mở giỏ xem báo giá mới và xác nhận lại; không tự bán.|
-|Luồng ngoại lệ|2b. Sai quyền, UUID hoặc dữ liệu gửi lại mâu thuẫn: từ chối. 3b. Báo giá thiếu/sai, hàng ngừng bán, thiếu tồn, tổng sai hoặc dòng trùng: từ chối. 4a. Thanh toán mô phỏng thất bại: không ghi đơn thành công. 5a. Lỗi khi ghi đơn/tồn/mã: không ghi nhận thay đổi nào, giữ giỏ.|
+|Luồng sự kiện chính|1. Gửi mã xác nhận và tùy chọn mô phỏng lỗi nếu có. 2. Kiểm quyền, mã hợp lệ; xác định yêu cầu theo người bán. 3. Nếu mới: kiểm báo giá phía máy chủ, actor/phiên/cartId/revision và mã báo giá chưa dùng; lặp kiểm từng dòng (trạng thái, SKU/tên/giá, lượng, tồn), kiểm tổng. 4. Kiểm tra thanh toán tiền mặt mô phỏng; nếu được chấp nhận, ghi nhận đơn và dữ liệu lúc bán. 5. Hoàn tất đơn, xuất kho duy nhất, ghi snapshot SKU/tên/giá/lượng/thành tiền và gắn mã yêu cầu/báo giá với đơn trong cùng giao dịch. 6. Sau commit, chỉ xóa giỏ của lần bán mới nếu đúng cartId/revision, trả đơn thành công.|
+|Luồng thay thế|2a. Mã đã thành công: chỉ trả đơn cũ khi cùng người bán, cùng phiên, cùng mã báo giá, binding/nội dung tương thích, đơn COMPLETED đúng chủ và snapshot hợp lệ; không bán thêm hoặc xóa giỏ mới. 3a. Tên/giá thay đổi: yêu cầu mở giỏ xem báo giá mới và xác nhận lại; không tự bán.|
+|Luồng ngoại lệ|2b. Sai quyền, UUID hoặc dữ liệu gửi lại mâu thuẫn: từ chối. 3b. Báo giá thiếu/sai, hàng ngừng bán, thiếu tồn, tổng sai hoặc dòng trùng: từ chối. 4a. Thanh toán mô phỏng thất bại: không ghi đơn thành công. 5a. Lỗi nghiệp vụ/giao dịch xác định rollback: giữ giỏ và không ghi đơn/tồn/mã. 5b. Chưa xác định kết quả commit: giữ nguyên lệnh pending, tra cứu kết quả đã commit; nếu chưa rõ, chỉ xác minh lại cùng mã và nội dung, không tự khẳng định rollback.|
 |Quy tắc|BR-01–10. Không hủy, hoàn tiền, nhập số tiền khách đưa, chọn phương thức hoặc thanh toán thật trong phạm vi.|
-|Đối chiếu|CheckoutService, PaymentSimulation, SalesController; UML-04A phần 2, UML-10; QA S16–S34, E01, R02–R03.|
+|Đối chiếu|CheckoutService, PaymentSimulation, SalesController; UML-04A phần 2–3, UML-10; QA S16–S34, E01, R02–R03.|
 <!--PAGE-->
 # CHƯƠNG 3. PHÂN TÍCH HƯỚNG ĐỐI TƯỢNG
 ## 3.1. Xác định các lớp phân tích
@@ -145,11 +145,11 @@ Bốn UC thuộc phần Thiện được đặc tả chi tiết ở các trang k
 |---|---|
 |Sản phẩm|Định danh, tên, giá, trạng thái; miền danh mục của Mlô.|
 |Tồn kho|Số lượng hiện tại của một sản phẩm; tăng khi nhập, giảm khi bán thành công.|
-|Phiếu nhập|Lưu lượng, sản phẩm, người nhập, thời điểm, mã chống gửi lặp.|
+|Phiếu nhập|Lưu lượng, sản phẩm, người nhập, thời điểm, mã chống gửi lặp và tồn ngay sau phiếu; thiếu giá trị legacy thì cần đối soát.|
 |Giỏ hàng / Dòng giỏ|Giữ sản phẩm, lượng tạm theo phiên; gộp/sửa/xóa; không đặt giữ tồn.|
-|Báo giá / Dòng báo giá|Ảnh chụp tên, giá, lượng và tổng máy chủ tại thời điểm báo giá.|
-|Đơn hàng / Dòng đơn|Lưu đơn, người bán, thời điểm, trạng thái và giá/tên lịch sử.|
-|Yêu cầu bán|Liên kết mã xác nhận và người bán với đơn đã hoàn tất; chống bán lặp.|
+|Báo giá / Dòng báo giá|Ảnh chụp SKU, tên, giá, lượng và tổng máy chủ tại thời điểm báo giá; gắn người, phiên và revision giỏ.|
+|Đơn hàng / Dòng đơn|Lưu đơn, người bán, thời điểm, trạng thái và snapshot bất biến SKU, tên, đơn giá, lượng, thành tiền tại lúc bán.|
+|Yêu cầu bán|Liên kết mã xác nhận, mã báo giá và binding người/phiên/giỏ với đơn đã hoàn tất; chống bán lặp.|
 |Tài khoản|Tác nhân đã xác thực và quyền; miền tài khoản do Nhân phụ trách.|
 Các khái niệm trên là trách nhiệm nghiệp vụ, không bắt buộc ánh xạ 1–1 thành lớp Java hoặc bảng. Quan hệ đối chiếu: sản phẩm 1–1 tồn; sản phẩm 1–0..* phiếu nhập; giỏ 1–0..* dòng giỏ; đơn 1–1..* dòng đơn khi hoàn tất; tài khoản 1–0..* đơn; dòng đơn gắn sản phẩm đã bán. Báo giá thuộc giỏ tại một thời điểm, không phải đơn đã lưu.
 ## 3.2. Analysis Class Diagram
@@ -157,19 +157,23 @@ Tham chiếu UML-03 v0.2 của Mlô trong 02. Analysis. Nhóm cần kiểm tra q
 <!--LANDSCAPE-->
 ## 3.3. Sequence Diagram mức phân tích
 ### 3.3.1. Bán hàng (UC-06, UC-07)
-UML-04A v0.3 — Phần 1: lặp thao tác giỏ, kiểm lượng và tồn khi cập nhật, tạo báo giá máy chủ. Phân tích tập trung vào tác nhân, điều phối nghiệp vụ và đối tượng miền; không đưa API framework hoặc SQL vào biểu đồ.
+UML-04A.1 — Phần 1: lặp thao tác giỏ, kiểm lượng và tồn khi cập nhật, tạo/tái sử dụng báo giá máy chủ, giỏ rỗng không có báo giá. Phân tích tập trung vào tác nhân, điều phối nghiệp vụ và đối tượng miền; không đưa API framework hoặc SQL vào biểu đồ.
 [Nguồn UML-04A (PlantUML)](uml/G08-UML-04A_Ban_hang_muc_phan_tich_v0.3.puml) · [UMLet](uml/G08-UML-04A_Ban_hang_muc_phan_tich_v0.3.uxf)
 <!--PAGE-->
 ### 3.3.1. Bán hàng (tiếp theo)
-UML-04A v0.3 — Phần 2: xác nhận bán, mã cũ/mới, báo giá lại, thanh toán tiền mặt mô phỏng và ghi nhận nhất quán. Kiểm quyền STAFF trước xử lý; lỗi đầu tiên được phát hiện sẽ được báo.
+UML-04A.2 — Phần 2: xác nhận bán, phân nhánh mã cũ/mới, binding và quote chưa tiêu thụ, kiểm từng dòng. Khi hợp lệ, tiếp tục phần 3 trong cùng nghiệp vụ; không phải yêu cầu HTTP mới.
+[Nguồn UML-04A (PlantUML)](uml/G08-UML-04A_Ban_hang_muc_phan_tich_v0.3.puml) · [UMLet](uml/G08-UML-04A_Ban_hang_muc_phan_tich_v0.3.uxf)
+<!--PAGE-->
+### 3.3.1. Bán hàng (ghi nhận giao dịch)
+UML-04A.3 — Phần 3: thanh toán tiền mặt mô phỏng; hoàn tất đơn, xuất kho một lần, ghi snapshot và mã xác nhận trong cùng giao dịch. Giao diện chỉ dọn giỏ của lần bán mới sau commit; nếu kết quả ghi chưa rõ thì xác minh cùng mã.
 [Nguồn UML-04A (PlantUML)](uml/G08-UML-04A_Ban_hang_muc_phan_tich_v0.3.puml) · [UMLet](uml/G08-UML-04A_Ban_hang_muc_phan_tich_v0.3.uxf)
 <!--PAGE-->
 ### 3.3.2. Nhập hàng (UC-05)
-UML-06A v0.2 — Nhập hàng; phân nhánh rõ mã cũ cùng/khác nội dung, hàng ngừng bán và tính nhất quán kể cả khi có yêu cầu đồng thời.
+UML-06A — Nhập hàng theo người nhập và mã; replay trả tồn sau phiếu cũ, legacy thiếu kết quả thì fail closed; kiểm hàng/tồn hiện tại chỉ cho mã mới. Phân biệt xác định lỗi với trạng thái chưa rõ kết quả.
 [Nguồn UML-06A (PlantUML)](uml/G08-UML-06A_Nhap_hang_muc_phan_tich_v0.2.puml) · [UMLet](uml/G08-UML-06A_Nhap_hang_muc_phan_tich_v0.2.uxf)
 <!--PORTRAIT-->
 ## 3.4. Phân tích trạng thái đối tượng
-Đơn mới có các trạng thái OPEN, PAID, COMPLETED. Chỉ COMPLETED đã commit là đơn bán thành công trong phạm vi này. Thanh toán thất bại, thiếu tồn hoặc lỗi ghi không tạo trạng thái FAILED/CANCELED bền vững; giao dịch rollback. Sơ đồ UML-10 v0.2 giữ nguyên từ main; báo giá và giỏ không phải trạng thái của đơn.
+Đơn mới có các trạng thái OPEN, PAID, COMPLETED. Chỉ COMPLETED đã commit là đơn bán thành công trong phạm vi này. Thanh toán thất bại, thiếu tồn hoặc lỗi ghi không tạo trạng thái FAILED/CANCELED bền vững; giao dịch rollback. Sơ đồ UML-10 giữ nguyên ba trạng thái nghiệp vụ nhưng nêu rõ phạm vi commit, rollback và xác minh khi kết quả chưa rõ; báo giá và giỏ không phải trạng thái của đơn.
 ### Trạng thái đơn hàng — UML-10 v0.2
 [Nguồn UML-10 (PlantUML)](uml/G08-UML-10_Trang_thai_don_hang_v0.2.puml) · [UMLet](uml/G08-UML-10_Trang_thai_don_hang_v0.2.uxf)
 <!--PAGE-->
@@ -184,4 +188,6 @@ UML-06A v0.2 — Nhập hàng; phân nhánh rõ mã cũ cùng/khác nội dung, 
 |Phiếu đánh giá|A1.1, A1.2, A1.3, A1.7; hỗ trợ bảo vệ B1.2–B1.4. Không tự chấm điểm.|
 Nguồn đối chiếu: Mô tả đồ án OOSD, Mẫu báo cáo, Phiếu đánh giá; SRS v1.1 của Mlô ngày 30/12/2026; đặc tả Nhân v0.1, Mlô v0.2; mã main 7b4573b (InventoryService, CartService, CheckoutService, PaymentSimulation, SalesController, FoundationSecurity, HistoryService). QA MySQL laptop 35 + 3 + 22 + 5 = 65 ca đạt theo log người dùng cung cấp, trên baseline 83856d3 và bản Final Polish; không phải kết quả chạy mới trên main. Cần kiểm thử lại sau khi tích hợp phần cả nhóm. Không xác nhận EX-03/04 đã hoàn thành.
 
-Đối chiếu triển khai (không đưa vào biểu đồ phân tích): CartService.change kiểm lượng/tồn và giới hạn dòng; CartService.quote đọc giá/tên hiện hành, không giữ tồn. SalesController chỉ xóa giỏ khớp mã sau khi CheckoutService trả thành công. CheckoutService dùng khóa ghi chung, mã theo người bán, PaymentSimulation.accept, OrderManagement.payOrder/completeOrder; InventoryService dùng cùng khóa, phiếu theo mã và so người/hàng/lượng. Cơ chế cụ thể thuộc UML mức thiết kế và chương 4.
+Đối chiếu triển khai (không đưa vào biểu đồ phân tích): CartService.change kiểm lượng/tồn và giới hạn dòng; CartService.quote đọc giá/tên hiện hành, không giữ tồn. SalesController giữ Pending trước giao dịch, chỉ xóa giỏ của lần bán mới đúng cartId/revision khi xác định đã commit. CheckoutService dùng khóa ghi chung, mã theo người bán, PaymentSimulation.accept, OrderManagement.payOrder/completeOrder; InventoryService dùng cùng khóa, phiếu theo mã và so người/hàng/lượng. Cơ chế cụ thể thuộc UML mức thiết kế và chương 4.
+
+**Checkpoint tài liệu bàn giao 02/01/2027:** các hình phần Thiện đối chiếu integration `978f8d7` đã merge #35–37 (runtime giống #36 `9e6c13d`), SP10.1.0 thực tế. Dùng các panel 04A.1–3 ở Chương 3; 04.1–3, 06.1–2, 08C/D/E ở Chương 4; UML-09, 10, 11 dùng phiên bản cùng checkpoint. UML-03 chung và lịch sử UML-07B/08B cần Mlô/Nhân xác nhận bổ sung theo contract F06. Mã file cũ được giữ để không hỏng liên kết. Không coi tài liệu là nghiệm thu UI/UX hoặc SP11.

@@ -18,9 +18,9 @@ Champagne Luxury: sidebar, login 3D, catalog, inventory, cart and order history.
 
 [Design system](docs/design-system/README.md) · [Architecture](docs/architecture/README.md) · [Contribution guide](CONTRIBUTING.md)
 
-## Integration status — 29/12/2026
+## Integration checkpoint — 02/01/2027
 
-PR [#25](https://github.com/HuuThien-it/MobileHub/pull/25) and [#23](https://github.com/HuuThien-it/MobileHub/pull/23) are merged into the integration baseline. Individual QA reported 65/65 MySQL checks and 77/77 responsive checks; these are not final team acceptance. PR #24 and remaining catalog contributions require integration review. CI and final MySQL verification remain pending.
+Integration `1fb2a3d1ea452a8f641bb1d7aef67673a193e933` contains PRs #23, #25, #31, #33, #34 and #35. F06 writer/reader use one canonical snapshot. [Integration CI](https://github.com/HuuThien-it/MobileHub/actions/runs/53238679007): 56/56 PASS (H2/SP10.1). [Isolated MySQL QA](https://github.com/HuuThien-it/MobileHub/actions/runs/53233774880) verified 58/58 tests and both migration paths on pre-#35 baseline `ad39e7e`, not final integration. The UI handoff follow-up fixes stable quote identity and immutable receipt result presentation; verify the exact candidate before handoff. UI acceptance, joint MySQL verification and SP11 remain separate gates. Older QA counts, SRS and migration evidence below are historical.
 
 ## Source layout
 
@@ -63,7 +63,7 @@ MobileHub is a mobile phone and accessories store management system for the Obje
 - FR-10–11: Order persistence, historical price snapshots, inventory updates and overselling prevention.
 - FR-12: Order history.
 
-EX-03 (low stock alert) and EX-04 (brand search) are optional extensions, pending completion of the mandatory MVP.
+EX-03 (low stock alert): manager-only inventory alerts and filters, threshold 5; see [EX-03 specification and tests](docs/G08-TH-EX03-Low-Stock.md). This extension requires separate review and UI/UX acceptance. EX-04 (brand search) remains an optional extension.
 
 ## Technology stack
 

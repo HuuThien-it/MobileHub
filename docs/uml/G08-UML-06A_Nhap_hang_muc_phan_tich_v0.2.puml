@@ -1,42 +1,46 @@
-@startuml
+@startuml G08-UML-06A-P1
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
-skinparam defaultFontSize 15
-skinparam dpi 180
-skinparam ParticipantPadding 14
+skinparam defaultFontSize 14
+skinparam dpi 160
+
 hide footbox
-title UML-06A – Nhập hàng (mức phân tích) – v0.2
-actor "Quản lý" as A
+title UML-06A – Nhập hàng mức phân tích (UC-05)
+actor "Quản lý" as M
 boundary "Giao diện tồn kho" as V
 control "Xử lý nhập hàng" as C
+entity "Phiếu nhập" as R
 entity "Danh mục" as P
 entity "Tồn kho" as T
-entity "Phiếu nhập" as R
-A -> V : Chọn hàng, nhập lượng, xác nhận
+M -> V : Chọn hàng, nhập lượng, xác nhận
 V -> C : Gửi mã yêu cầu, hàng và lượng
-alt Sai quyền, sai mã, lượng không nguyên hoặc ngoài 1–1.000.000
+alt Sai quyền, sai mã, lượng không nguyên hoặc ngoài giới hạn
 C --> V : Từ chối; không đổi dữ liệu
 else Quyền, mã và lượng hợp lệ
-C -> R : Tìm phiếu theo mã yêu cầu
-C -> P : Xác định sản phẩm
-C -> T : Xác định tồn hiện tại
-alt Sản phẩm hoặc bản ghi tồn không tồn tại
+C -> R : Tra phiếu theo người nhập và mã
+alt Mã đã ghi nhận của người nhập
+alt Cùng hàng/lượng và có kết quả lịch sử
+C --> V : Trả phiếu cũ, tồn sau phiếu cũ; không nhập thêm
+else Nội dung khác hoặc thiếu kết quả lịch sử
+C --> V : Từ chối / báo lỗi cần đối soát
+end
+else Mã mới
+C -> P : Kiểm sản phẩm đang bán
+C -> T : Kiểm bản ghi tồn thật, không âm
+alt Hàng hoặc tồn không hợp lệ
 C --> V : Từ chối; không đổi dữ liệu
-else Mã cũ, cùng người nhập, hàng và lượng
-C --> V : Trả tồn hiện tại; không tăng lần nữa
-else Mã cũ nhưng khác người, hàng hoặc lượng
-C --> V : Từ chối mã xung đột
-else Mã mới, sản phẩm ngừng bán
-C --> V : Từ chối; không đổi dữ liệu
-else Mã mới, sản phẩm đang bán
-group Ghi nhận nhập nhất quán, kể cả nhiều yêu cầu đồng thời
+else Hợp lệ
+group Ghi nhận nhập nhất quán
 C -> T : Tăng tồn đúng lượng nhập
-C -> R : Ghi phiếu nhập tương ứng
-alt Phiếu và tồn cùng được ghi nhận
-C --> V : Báo mã phiếu và tồn hiện tại
-else Không thể ghi nhận đầy đủ
-C --> V : Không thay đổi phiếu hay tồn
+C -> R : Ghi phiếu và tồn ngay sau nhập
+end
+alt Đã ghi nhận thành công
+C --> V : Mã phiếu và tồn sau phiếu
+else Xác định ghi thất bại
+C --> V : Không thay đổi phiếu hoặc tồn
+else Kết quả ghi chưa rõ
+C --> V : Giữ nguyên mã và nội dung để xác minh
 end
 end
 end

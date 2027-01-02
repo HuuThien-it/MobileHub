@@ -13,17 +13,18 @@
     <section class="panel mh-orders-panel" aria-label="Chi tiết đơn hàng">
         <div class="order-meta mh-order-meta">
             <div><span class="muted">Trạng thái</span><strong class="green">Hoàn tất</strong></div>
-            <div><span class="muted">Thời điểm</span><strong th:text="${order.date}"></strong></div>
+            <div><span class="muted">Thời điểm</span><strong th:text="${order.formattedDate()}"></strong></div>
             <div><span class="muted">Tổng tiền</span><strong th:text="${#numbers.formatInteger(order.total,1,'POINT')+' đ'}"></strong></div>
         </div>
         <div class="table-wrap" role="region" tabindex="0" aria-label="Bảng sản phẩm đã bán">
             <table class="mh-orders-table" role="table">
                 <thead role="rowgroup">
-                    <tr role="row"><th scope="col" role="columnheader">Tên sản phẩm tại lúc bán</th><th scope="col" role="columnheader">Số lượng</th><th scope="col" role="columnheader">Đơn giá</th><th scope="col" role="columnheader">Thành tiền</th></tr>
+                    <tr role="row"><th scope="col" role="columnheader">Tên sản phẩm tại lúc bán</th><th scope="col" role="columnheader">SKU lúc bán</th><th scope="col" role="columnheader">Số lượng</th><th scope="col" role="columnheader">Đơn giá</th><th scope="col" role="columnheader">Thành tiền</th></tr>
                 </thead>
                 <tbody role="rowgroup">
                     <tr role="row" th:each="l:${order.lines}">
                         <td role="cell" class="mh-order-name" th:text="${l.name}"></td>
+                        <td role="cell" class="mh-order-sku"><span class="mh-mobile-label" aria-hidden="true">SKU lúc bán</span><span th:text="${l.sku}"></span></td>
                         <td role="cell" class="mh-order-qty"><span class="mh-mobile-label" aria-hidden="true">Số lượng</span><span th:text="${l.quantity}"></span></td>
                         <td role="cell" class="mh-order-price"><span class="mh-mobile-label" aria-hidden="true">Đơn giá</span><span th:text="${#numbers.formatInteger(l.unitPrice,1,'POINT')+' đ'}"></span></td>
                         <td role="cell" class="mh-order-amount"><span class="mh-mobile-label" aria-hidden="true">Thành tiền</span><strong th:text="${#numbers.formatInteger(l.subtotal,1,'POINT')+' đ'}"></strong></td>

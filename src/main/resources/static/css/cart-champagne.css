@@ -46,3 +46,5 @@ main:has(.checkout-grid) .page-heading{margin-bottom:24px;}
     .mh-cart .mh-cart-remove {text-align:right;}
     .mh-cart .mh-cart-quantity form {display:flex;flex-wrap:wrap;}
 }
+
+.mh-cart .mh-cart-sku {display:block;color:#6d655b;font-size:12px;font-weight:400;overflow-wrap:anywhere;margin-top:4px;}

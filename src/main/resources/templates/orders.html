@@ -18,7 +18,7 @@
                 <tbody role="rowgroup">
                     <tr role="row" th:each="o:${orders}">
                         <td role="cell" class="mh-order-id"><span class="mh-mobile-label" aria-hidden="true">Mã đơn hàng</span><span class="mono" th:text="${o.id}"></span></td>
-                        <td role="cell" class="mh-order-date"><span class="mh-mobile-label" aria-hidden="true">Thời điểm</span><span th:text="${o.date}"></span></td>
+                        <td role="cell" class="mh-order-date"><span class="mh-mobile-label" aria-hidden="true">Thời điểm</span><span th:text="${o.formattedDate()}"></span></td>
                         <td role="cell" class="mh-order-amount"><span class="mh-mobile-label" aria-hidden="true">Tổng tiền</span><strong th:text="${#numbers.formatInteger(o.total,1,'POINT')+' đ'}"></strong></td>
                         <td role="cell" class="mh-order-action"><a class="button secondary mh-order-link" th:href="@{/orders/{id}(id=${o.id})}" th:aria-label="|Chi tiết đơn hàng ${o.id}|">Chi tiết</a></td>
                     </tr>
