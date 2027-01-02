@@ -99,7 +99,10 @@ class MobileHubScenarioTest {
         assertThrows(BusinessException.class,()->carts.change(staff,cart,a,9,false));
         assertEquals(1,cart.items().get(a));assertEquals(8,stock(a));
         cart.remove(a);assertTrue(cart.items().isEmpty());
-        var empty=boundQuote(staff,cart);assertThrows(BusinessException.class,()->confirm(staff,empty.id(),empty,false));
+        assertNull(carts.quote(staff,"test-session-"+staff,cart));
+        String emptyRequest=id();
+        assertThrows(BusinessException.class,()->checkout.confirm(staff,"test-session-"+staff,emptyRequest,emptyRequest,cart,null,false));
+        assertEquals(8,stock(a));assertTrue(history.list(staff).isEmpty());
     }
 
     @Test void failedPaymentAndStaleStockNeverChangeOrderOrInventory(){

@@ -427,9 +427,10 @@ class SalesIntegrityTest {
     }
 
     private String receiptRow(String page,String receiptId){
-        int index=page.indexOf(receiptId);assertTrue(index>=0,"Receipt not rendered: "+receiptId);
-        int start=page.lastIndexOf("<tr",index),end=page.indexOf("</tr>",index);
-        assertTrue(start>=0 && end>index);return page.substring(start,end);
+        // A replay flash can mention the same receipt ID before the history table.
+        var rows=java.util.regex.Pattern.compile("<tr\\b[^>]*>.*?</tr>",java.util.regex.Pattern.DOTALL).matcher(page);
+        while(rows.find()) if(rows.group().contains(receiptId) && rows.group().contains("inv-receipt-result")) return rows.group();
+        fail("Receipt history row not rendered: "+receiptId);return "";
     }
 
     @Test void permissionsAreEnforcedAtServiceAndHttpBoundary() throws Exception{
