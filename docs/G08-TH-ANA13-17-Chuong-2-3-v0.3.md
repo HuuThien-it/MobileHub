@@ -104,7 +104,7 @@ Bốn UC thuộc phần Thiện được đặc tả chi tiết ở các trang k
 |Hậu điều kiện|Tồn tăng đúng lượng và một phiếu được lưu; lần gửi lặp hợp lệ không tăng thêm. Lỗi không đổi dữ liệu.|
 |Sự kiện kích hoạt|Chọn sản phẩm, nhập lượng và xác nhận.|
 |Luồng sự kiện chính|1. Chọn sản phẩm, nhập số lượng. 2. Hệ thống kiểm quyền, lượng 1–1.000.000 nguyên và UUID hợp lệ. 3. Xác định phiếu theo mã, sản phẩm và bản ghi tồn. 4. Với yêu cầu mới, kiểm sản phẩm đang bán. 5. Ghi nhận tăng tồn và phiếu nhập (mã, sản phẩm, lượng, người nhập, thời điểm) nhất quán, kể cả có nhập/bán đồng thời. 6. Chỉ báo thành công khi cả hai được ghi nhận.|
-|Luồng thay thế|3a. Mã cũ cùng người, sản phẩm và lượng: trả tồn hiện tại, không nhập lại, kể cả sản phẩm hiện ngừng bán.|
+|Luồng thay thế|3a. Mã cũ cùng người, sản phẩm và lượng: trả phiếu cũ và tồn ngay sau phiếu tại thời điểm ghi, không nhập lại, kể cả sản phẩm hiện ngừng bán. Nếu phiếu cũ thiếu kết quả lịch sử thì báo lỗi dữ liệu, không suy từ tồn hiện tại.|
 |Luồng ngoại lệ|2a. Sai quyền/lượng/mã: từ chối. 3b. Mã cũ nhưng khác người nhập, sản phẩm hoặc lượng: từ chối. 3c. Không có sản phẩm/bản ghi tồn: từ chối. 4a. Mã mới cho hàng ngừng bán: từ chối. 5a. Lỗi ghi: tồn và phiếu đều không thay đổi.|
 |Quy tắc|BR-01, BR-09; yêu cầu lặp không cộng tồn; tồn phải chính xác cả khi nhập/bán đồng thời.|
 |Đối chiếu|InventoryService, StockReceipt, UML-06A; TC-FR06-01/02; QA S04–S09, S30.|
@@ -118,8 +118,8 @@ Bốn UC thuộc phần Thiện được đặc tả chi tiết ở các trang k
 |Tiền điều kiện|Đã đăng nhập STAFF.|
 |Hậu điều kiện|Giỏ phiên HTTP được cập nhật hợp lệ; báo giá từ máy chủ; không giữ chỗ hay giảm tồn.|
 |Sự kiện kích hoạt|Thêm sản phẩm, sửa lượng, xóa dòng hoặc mở giỏ.|
-|Luồng sự kiện chính|1. Chọn hàng đang bán và lượng. 2. Kiểm quyền, sản phẩm, số lượng và tồn; giới hạn 100 dòng khác nhau, 1–1.000.000 đơn vị mỗi SKU. 3. Gộp nếu đã có sản phẩm; hủy hiệu lực báo giá cũ khi giỏ đổi. Lặp 1–3 cho đến khi nhân viên hoàn tất điều chỉnh. 4. Khi mở giỏ, đọc tên, giá hiện hành từ máy chủ; tính từng thành tiền = lượng × giá và tổng VND chính xác. 5. Lưu báo giá bất biến và hiển thị.|
-|Luồng thay thế|1a. Sửa lượng: kiểm như thêm; cập nhật dòng. 1b. Xóa dòng: bỏ dòng, hủy báo giá, không kiểm lượng nhập. 4a. Giỏ rỗng: tổng 0, không xác nhận bán.|
+|Luồng sự kiện chính|1. Chọn hàng đang bán và lượng. 2. Kiểm quyền, sản phẩm, số lượng và tồn; giới hạn 100 dòng khác nhau, 1–1.000.000 đơn vị mỗi SKU. 3. Gộp nếu đã có sản phẩm; hủy hiệu lực báo giá cũ khi giỏ đổi. Lặp 1–3 cho đến khi nhân viên hoàn tất điều chỉnh. 4. Khi mở giỏ, đọc tên, giá hiện hành từ máy chủ; tính từng thành tiền = lượng × giá và tổng VND chính xác. 5. Lưu báo giá bất biến và hiển thị. Với cùng người/phiên/giỏ/revision và snapshot không đổi, trả đúng báo giá cũ; chỉ cấp báo giá mới khi dữ liệu có ý nghĩa thay đổi.|
+|Luồng thay thế|1a. Sửa lượng: kiểm như thêm; cập nhật dòng. 1b. Xóa dòng: bỏ dòng, hủy báo giá, không kiểm lượng nhập. 4a. Giỏ rỗng: không phát báo giá, không xác nhận bán.|
 |Luồng ngoại lệ|2a. Sai lượng, vượt tồn, quá giới hạn, sản phẩm không hợp lệ: giữ giỏ cũ. 4b. Sản phẩm ngừng bán hoặc dữ liệu báo giá sai: báo lỗi, hủy báo giá cũ. Không đặt giữ tồn khi báo giá.|
 |Quy tắc|BR-01–05, BR-09. Khi báo giá không đặt giữ tồn; kiểm lại tại UC-07.|
 |Đối chiếu|CartService, Cart, SalesController; UML-04A phần 1; QA S10–S15, S32.|

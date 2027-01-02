@@ -22,12 +22,18 @@ public class InventoryService {
                             Accounts accounts, StoreLock lock, EntityManager em) {
         this.products=products; this.inventory=inventory; this.accounts=accounts; this.lock=lock; this.em=em;
     }
+    /** Keep the same persisted receipt; distinguish a committed replay from a newly created receipt. */
+    public record ReceiptResult(StockReceipt receipt, boolean replayed) {}
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public long replenish(String actor, String requestId, String productId, long quantity) {
-        return replenishReceipt(actor,requestId,productId,quantity).getResultingQuantity();
+        return replenishReceiptResult(actor,requestId,productId,quantity).receipt().getResultingQuantity();
     }
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public StockReceipt replenishReceipt(String actor, String requestId, String productId, long quantity) {
+        return replenishReceiptResult(actor,requestId,productId,quantity).receipt();
+    }
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public ReceiptResult replenishReceiptResult(String actor, String requestId, String productId, long quantity) {
         String actorId=accounts.require(actor, Accounts.MANAGER).getId().toString(); lock.acquire();
         if (quantity <= 0 || quantity > 1_000_000) throw new BusinessException("Số lượng nhập phải là số nguyên dương hợp lệ.");
         if (requestId == null || !requestId.matches("[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}")) throw new BusinessException("Mã yêu cầu nhập không hợp lệ.");
@@ -42,7 +48,7 @@ public class InventoryService {
                 throw new BusinessException("Mã yêu cầu đã được sử dụng.");
             if (old.getResultingQuantity()==null)
                 throw new BusinessException("Lỗi dữ liệu: phiếu nhập cũ thiếu tồn tại lúc ghi phiếu; cần đối soát.");
-            return old;
+            return new ReceiptResult(old,true);
         }
         var p = products.require(productId);
         UniqueInventoryItem item;
@@ -56,7 +62,7 @@ public class InventoryService {
                 item.getQuantity().getAmount().longValueExact());
         em.persist(receipt);
         em.flush();
-        return receipt;
+        return new ReceiptResult(receipt,false);
     }
     @Transactional(readOnly=true)
     public List<StockReceipt> receipts(String actor) {

@@ -48,26 +48,43 @@ public class CartService {
         if (sessionId == null || sessionId.isBlank()) throw new BusinessException("Phiên bán hàng không hợp lệ.");
         synchronized (cart) {
             var state = cart.state();
+            if (state.items().isEmpty()) return null; // no sale command for an empty cart
             var lines = new ArrayList<Line>();
             var inactive = new ArrayList<String>();
             long total=0;
-            for (var entry: state.items().entrySet()) {
-                var p = products.require(entry.getKey());
-                if (!p.isActive()) { inactive.add(entry.getKey()); continue; }
-                long price=p.getPrice().getNumber().longValueExact();
-                int quantity=entry.getValue();
-                if (price<=0 || quantity<=0 || quantity>Cart.MAX_QUANTITY_PER_PRODUCT)
-                    throw new BusinessException("Giá hoặc số lượng không hợp lệ.");
-                long subtotal=Math.multiplyExact(price,quantity);
-                total=Math.addExact(total,subtotal);
-                lines.add(new Line(entry.getKey(),p.getSku(),p.getName(),quantity,price,subtotal));
-            }
-            if (!inactive.isEmpty()) {
-                inactive.forEach(cart::remove);
-                throw new BusinessException("Đã loại sản phẩm ngừng kinh doanh khỏi giỏ. Vui lòng xem lại báo giá.");
+            try {
+                for (var entry: state.items().entrySet()) {
+                    var p = products.require(entry.getKey());
+                    if (!p.isActive()) { inactive.add(entry.getKey()); continue; }
+                    long price=p.getPrice().getNumber().longValueExact();
+                    int quantity=entry.getValue();
+                    if (price<=0 || quantity<=0 || quantity>Cart.MAX_QUANTITY_PER_PRODUCT)
+                        throw new BusinessException("Giá hoặc số lượng không hợp lệ.");
+                    long subtotal=Math.multiplyExact(price,quantity);
+                    total=Math.addExact(total,subtotal);
+                    lines.add(new Line(entry.getKey(),p.getSku(),p.getName(),quantity,price,subtotal));
+                }
+                if (!inactive.isEmpty()) {
+                    inactive.forEach(cart::remove);
+                    throw new BusinessException("Đã loại sản phẩm ngừng kinh doanh khỏi giỏ. Vui lòng xem lại báo giá.");
+                }
+            } catch (BusinessException | ArithmeticException e) {
+                cart.invalidateIssuedQuote();
+                if (e instanceof BusinessException business) throw business;
+                throw new BusinessException("Giá hoặc tổng tiền không hợp lệ.");
             }
             lines.sort(Comparator.comparing(Line::id));
-            return new Quote(UUID.randomUUID().toString(), actorId, sessionId, state.id(), state.revision(), lines,total);
+            var previous=cart.issuedQuote();
+            if (previous!=null && previous.matchesCart(state)
+                    && actorId.equals(previous.actorId()) && sessionId.equals(previous.sessionId())
+                    && previous.total()==total && previous.lines().equals(lines)) {
+                return previous;
+            }
+            cart.invalidateIssuedQuote();
+            state=cart.state();
+            var issued=new Quote(UUID.randomUUID().toString(), actorId, sessionId, state.id(), state.revision(), lines,total);
+            cart.rememberQuote(issued);
+            return issued;
         }
     }
 }

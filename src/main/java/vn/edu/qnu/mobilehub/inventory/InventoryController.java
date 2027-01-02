@@ -45,9 +45,11 @@ class InventoryController {
             }
             session.setAttribute("pendingReceipt",new PendingReceipt(user.getName(),requestId,id,quantity));
             try {
-                var receipt=inventory.replenishReceipt(user.getName(),requestId,id,Long.parseLong(quantity));
+                var result=inventory.replenishReceiptResult(user.getName(),requestId,id,Long.parseLong(quantity));
+                var receipt=result.receipt();
                 session.removeAttribute("pendingReceipt");
-                flash.addFlashAttribute("success","Nhập hàng thành công. Mã phiếu: "+receipt.getId()+". Mã yêu cầu: "+receipt.getRequestId()+". Tồn sau phiếu: "+receipt.getResultingQuantity());
+                String message=result.replayed()?"Đã xác minh phiếu nhập cũ; không nhập thêm.":"Nhập hàng thành công.";
+                flash.addFlashAttribute("success",message+" Mã phiếu: "+receipt.getId()+". Mã yêu cầu: "+receipt.getRequestId()+". Tồn sau phiếu: "+receipt.getResultingQuantity());
             } catch(NumberFormatException e){
                 session.removeAttribute("pendingReceipt");
                 flash.addFlashAttribute("error","Số lượng nhập phải là số nguyên từ 1 đến 1.000.000.");
