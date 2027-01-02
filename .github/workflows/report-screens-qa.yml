@@ -1,0 +1,81 @@
+name: Report real screenshots
+on:
+  push:
+    branches: ['qa/thien-report-screens-20270102']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: MobileHub-Demo-9e6c13d
+          run-id: 53239993680
+          github-token: ${{ github.token }}
+          path: artifact
+      - name: Capture real browser pages from verified H2 demo
+        run: |
+          set -euo pipefail
+          unzip -q artifact/MobileHub-Demo-9e6c13d.zip -d demo
+          cd demo/MobileHub-Demo-9e6c13d
+          echo '172cf23e9160a9d7a56f65e0e62bef79f6b0afbd5b4452c427e1927ac4d99cd5  mobilehub.jar' | sha256sum -c -
+          java -Xmx640m -jar mobilehub.jar --spring.datasource.url=jdbc:h2:file:./data/mobilehub-demo --server.address=127.0.0.1 --server.port=18085 > ../../server.log 2>&1 &
+          PID=$!
+          trap 'kill $PID || true' EXIT
+          cd ../..
+          python -m pip install playwright
+          mkdir -p report-audit/screens
+          cat > capture.py <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import time, re, urllib.request, json
+          from urllib.parse import urlsplit
+          B='http://127.0.0.1:18085'
+          d=Path('report-audit/screens')
+          for i in range(40):
+           try:
+            urllib.request.urlopen(B+'/login',timeout=2);break
+           except Exception:time.sleep(1)
+          with sync_playwright() as p:
+           b=p.chromium.launch(executable_path='/usr/bin/google-chrome',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+           def context():return b.new_context(viewport={'width':1440,'height':1030},device_scale_factor=1)
+           def shot(page,name):
+            page.screenshot(path=str(d/name),animations='disabled')
+           def login(ctx,user,pw):
+            pg=ctx.new_page();pg.goto(B+'/login');pg.locator('#username').fill(user);pg.locator('#password').fill(pw);pg.locator('form button[type=submit]').click();pg.wait_for_url('**/products');return pg
+           a=context(); l=a.new_page();l.goto(B+'/login');shot(l,'01-login.png');l.close()
+           m=login(a,'quanly','DemoManager2027!'); sctx=context(); s=login(sctx,'nhanvien','DemoStaff2027!')
+           shot(s,'02-products.png')
+           m.goto(B+'/inventory');shot(m,'03-inventory.png')
+           # Actual sale through the page and CSRF-protected form.
+           s.goto(B+'/products?q=DEMO-CAP')
+           form=s.locator('form[action="/cart/change"]').first
+           assert form.count()==1
+           form.locator('input[name=quantity]').fill('1')
+           form.locator('button[type=submit]').click()
+           s.goto(B+'/cart'); assert s.locator('input[name=quoteId]').count()==1
+           shot(s,'04-cart.png')
+           s.locator('form[action="/cart/checkout"] button').click()
+           s.wait_for_url('**/orders/*');assert '120.000' in s.locator('body').inner_text()
+           shot(s,'05-order.png')
+           s.goto(B+'/orders');shot(s,'06-history.png')
+           b.close()
+           print('six screenshots captured')
+          PY
+          python capture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-real-screens
+          path: |
+            report-audit/screens/*.png
+            server.log
+          if-no-files-found: error
+          retention-days: 7
