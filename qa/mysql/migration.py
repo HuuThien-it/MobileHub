@@ -17,7 +17,7 @@ evidence.mkdir(exist_ok=True)
 port="18080"
 base="http://127.0.0.1:"+port
 password="QA-Fake-Password-Only"
-mysql=["mysql","--protocol=tcp","--host=127.0.0.1","--port="+os.environ["QA_MYSQL_PORT"],"--user=mobilehub_qa","--database=mobilehub_mysql_qa","--batch","--skip-column-names"]
+mysql=["mysql","--protocol=tcp","--host=127.0.0.1","--port="+os.environ["QA_MYSQL_PORT"],"--user=mobilehub_qa","--database=mobilehub_mysql_qa","--batch","--skip-column-names","--binary-as-hex","--default-character-set=utf8mb4"]
 def sql(query):
     return subprocess.check_output(mysql+["-e",query],text=True).strip()
 def expect(query, expected):
@@ -122,7 +122,7 @@ legacy_receipt=sql(f"SELECT id,actor,product_id,quantity,received_at,sku FROM st
 legacy_saved=row_dump("orders",f"order_id={qorder}")
 legacy_lines=sql(f"SELECT ol.* FROM order_line ol JOIN orders_order_lines o ON ol.order_line_id=o.order_lines_order_line_id WHERE o.order_order_id={qorder}")
 with (evidence/"legacy-backup.sql").open("w") as out:
-    subprocess.run(["mysqldump","--protocol=tcp","--host=127.0.0.1","--port="+os.environ["QA_MYSQL_PORT"],"--user=mobilehub_qa","--no-tablespaces","--single-transaction","--skip-lock-tables","mobilehub_mysql_qa"],stdout=out,check=True)
+    subprocess.run(["mysqldump","--protocol=tcp","--host=127.0.0.1","--port="+os.environ["QA_MYSQL_PORT"],"--user=mobilehub_qa","--no-tablespaces","--single-transaction","--skip-lock-tables","--hex-blob","mobilehub_mysql_qa"],stdout=out,check=True)
 if mode=="manual":
     import_file("database/migrations/20270102-sales-integrity-mysql.sql")
 candidate=start(candidate_jar,"candidate-app","validate" if mode=="manual" else "update")
