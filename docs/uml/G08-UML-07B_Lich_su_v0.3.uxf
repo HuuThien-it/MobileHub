@@ -1,0 +1,757 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>30</x>
+      <y>20</y>
+      <w>2160</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>UML-07B v0.3 — Tra cứu lịch sử đơn hàng | FR-12 / DEC-02 / F06 (DR05)
+bg=white
+fg=black</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>30</x>
+      <y>85</y>
+      <w>2160</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>A. Danh sách COMPLETED — không đọc snapshot
+bg=white
+fg=black</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>5</x>
+      <y>135</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>MANAGER / STAFF
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>135</x>
+      <y>158</y>
+      <w>30</w>
+      <h>604</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;582</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>325</x>
+      <y>135</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>HistoryController
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>455</x>
+      <y>158</y>
+      <w>30</w>
+      <h>604</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;582</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>645</x>
+      <y>135</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>HistoryService
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>158</y>
+      <w>30</w>
+      <h>604</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;582</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>965</x>
+      <y>135</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>Accounts
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1095</x>
+      <y>158</y>
+      <w>30</w>
+      <h>604</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;582</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1285</x>
+      <y>135</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>OrderManagement&lt;Order&gt;
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1415</x>
+      <y>158</y>
+      <w>30</w>
+      <h>604</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;582</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1605</x>
+      <y>135</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>OrderLineSnapshotReader
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1735</x>
+      <y>158</y>
+      <w>30</w>
+      <h>604</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;582</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1925</x>
+      <y>135</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>OrderLineSnapshotRepository
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2055</x>
+      <y>158</y>
+      <w>30</w>
+      <h>604</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;582</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>135</x>
+      <y>188</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+GET /orders</panel_attributes>
+    <additional_attributes>15;22;335;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>455</x>
+      <y>233</y>
+      <w>670</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+isManager(actor)</panel_attributes>
+    <additional_attributes>15;22;655;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>455</x>
+      <y>278</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+list(actor)</panel_attributes>
+    <additional_attributes>15;22;335;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>323</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+get(actor)</panel_attributes>
+    <additional_attributes>15;22;335;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>368</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+user</panel_attributes>
+    <additional_attributes>335;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>30</x>
+      <y>416</y>
+      <w>1260</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>[Không có vai trò MANAGER/STAFF] AccessDeniedException → Spring Security trả 403.
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>478</y>
+      <w>670</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+[MANAGER] findBy(COMPLETED)</panel_attributes>
+    <additional_attributes>15;22;655;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>523</y>
+      <w>670</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+[STAFF] findBy(user)</panel_attributes>
+    <additional_attributes>15;22;655;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>568</y>
+      <w>670</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+các đơn</panel_attributes>
+    <additional_attributes>655;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>900</x>
+      <y>610</y>
+      <w>1070</w>
+      <h>55</h>
+    </coordinates>
+    <panel_attributes>Lọc COMPLETED; row(order,false); lines rỗng; sắp xếp ngày giảm dần.
+Không gọi reader hoặc catalog.
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>455</x>
+      <y>663</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+List&lt;Row&gt;</panel_attributes>
+    <additional_attributes>335;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>135</x>
+      <y>703</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+view orders</panel_attributes>
+    <additional_attributes>335;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>30</x>
+      <y>780</y>
+      <w>2160</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>B. Chi tiết COMPLETED — chỉ đọc snapshot sau kiểm quyền
+bg=white
+fg=black</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>5</x>
+      <y>830</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>MANAGER / STAFF
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>135</x>
+      <y>853</y>
+      <w>30</w>
+      <h>1069</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;1047</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>325</x>
+      <y>830</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>HistoryController
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>455</x>
+      <y>853</y>
+      <w>30</w>
+      <h>1069</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;1047</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>645</x>
+      <y>830</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>HistoryService
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>853</y>
+      <w>30</w>
+      <h>1069</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;1047</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>965</x>
+      <y>830</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>Accounts
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1095</x>
+      <y>853</y>
+      <w>30</w>
+      <h>1069</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;1047</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1285</x>
+      <y>830</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>OrderManagement&lt;Order&gt;
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1415</x>
+      <y>853</y>
+      <w>30</w>
+      <h>1069</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;1047</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1605</x>
+      <y>830</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>OrderLineSnapshotReader
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1735</x>
+      <y>853</y>
+      <w>30</w>
+      <h>1069</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;1047</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1925</x>
+      <y>830</y>
+      <w>290</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>OrderLineSnapshotRepository
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2055</x>
+      <y>853</y>
+      <w>30</w>
+      <h>1069</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>15;22;15;1047</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>135</x>
+      <y>883</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+GET /orders/{id}</panel_attributes>
+    <additional_attributes>15;22;335;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>455</x>
+      <y>928</y>
+      <w>670</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+isManager(actor)</panel_attributes>
+    <additional_attributes>15;22;655;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>455</x>
+      <y>973</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+detail(actor,id)</panel_attributes>
+    <additional_attributes>15;22;335;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>1018</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+get(actor)</panel_attributes>
+    <additional_attributes>15;22;335;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>1063</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+user</panel_attributes>
+    <additional_attributes>335;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>1108</y>
+      <w>670</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+get(OrderIdentifier.of(id))</panel_attributes>
+    <additional_attributes>15;22;655;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>1153</y>
+      <w>670</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Optional&lt;Order&gt;</panel_attributes>
+    <additional_attributes>655;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>30</x>
+      <y>1198</y>
+      <w>1410</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>[Không tìm thấy / chưa COMPLETED] BusinessException → flash error; redirect:/orders.
+[Không được phép] AccessDeniedException → 403; không đọc snapshot.
+[Được phép] MANAGER hoặc STAFF đúng chủ đơn; mới tiếp tục đọc snapshot.
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>1278</y>
+      <w>990</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+[Được phép] readCompleted(order)</panel_attributes>
+    <additional_attributes>15;22;975;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1735</x>
+      <y>1328</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+findByOrderId(orderId)</panel_attributes>
+    <additional_attributes>15;22;335;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1735</x>
+      <y>1378</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+List&lt;OrderLineSnapshot&gt;</panel_attributes>
+    <additional_attributes>335;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>1270</x>
+      <y>1424</y>
+      <w>900</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>Map snapshot theo line_id = OrderLine.getId().
+Đối chiếu productId, tên, số lượng, thành tiền dòng đã lưu.
+SKU không rỗng; đơn giá và SL &gt; 0; thành tiền = đơn giá × SL.
+Không trùng/thiếu/dư snapshot, danh sách không rỗng.
+Không đọc catalog hiện tại.
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>1563</y>
+      <w>990</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+[Thiếu / sai snapshot] BusinessException (lỗi dữ liệu)</panel_attributes>
+    <additional_attributes>975;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>455</x>
+      <y>1608</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+BusinessException</panel_attributes>
+    <additional_attributes>335;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>135</x>
+      <y>1653</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+flash error; redirect:/orders</panel_attributes>
+    <additional_attributes>335;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>1708</y>
+      <w>990</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+[Hợp lệ] List&lt;Reader.Line&gt; bất biến</panel_attributes>
+    <additional_attributes>975;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>455</x>
+      <y>1753</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Row (lines từ snapshot)</panel_attributes>
+    <additional_attributes>335;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>135</x>
+      <y>1798</y>
+      <w>350</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+view order</panel_attributes>
+    <additional_attributes>335;22;15;22</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>30</x>
+      <y>1845</y>
+      <w>1120</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>Hiển thị SKU, tên, đơn giá, SL, thành tiền lúc bán — không đọc catalog.
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>30</x>
+      <y>1930</y>
+      <w>2160</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>integration 5d29697 | Salespoint 10.1.0 | Lịch sử read-only | SP11 runtime NOT RUN
+bg=white
+fg=black</panel_attributes>
+    <additional_attributes />
+  </element>
+</diagram>
