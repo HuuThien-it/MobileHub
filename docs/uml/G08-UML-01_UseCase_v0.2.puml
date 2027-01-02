@@ -5,6 +5,7 @@ skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
 skinparam classAttributeIconSize 0
 skinparam dpi 160
+skinparam linetype polyline
 hide empty members
 
 title UML-01 – Use Case tổng thể
@@ -21,6 +22,8 @@ usecase "UC-06: Quản lý giỏ hàng và tính tiền" as Uc6
 usecase "UC-07: Xác nhận bán hàng" as Uc7
 usecase "UC-08: Tra cứu đơn hàng" as Uc8
 usecase "UC-09: Quản lý tài khoản nhân viên" as Uc9
+usecase "EX-03: Xem và lọc cảnh báo tồn thấp" as Ex3
+usecase "EX-04: Lọc sản phẩm theo hãng" as Ex4
 }
 Manager -- Uc1
 Manager -- Uc2
@@ -29,10 +32,15 @@ Manager -- Uc4
 Manager -- Uc5
 Manager -- Uc8
 Manager -- Uc9
+Manager -- Ex3
+Manager -- Ex4
 Uc1 -- Staff
 Uc2 -- Staff
 Uc4 -- Staff
 Uc6 -- Staff
 Uc7 -- Staff
 Uc8 -- Staff
+Ex4 -- Staff
+Ex3 .up.> Uc4 : <<extend>>\n[MANAGER xem/lọc cảnh báo]
+Ex4 .up.> Uc2 : <<extend>>\n[chọn hãng]
 @enduml

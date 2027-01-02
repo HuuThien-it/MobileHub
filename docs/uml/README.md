@@ -11,7 +11,7 @@
 
 | Mã | Nội dung | Đối chiếu |
 |---|---|---|
-| UML-01 | Use case toàn hệ thống | UC-01–08; UC-09 quản lý tài khoản chỉ MANAGER (#43 đã merge) |
+| UML-01 | Use case toàn hệ thống | UC-01–08; UC-09 quản lý tài khoản chỉ MANAGER; EX-03 mở rộng UC-04, EX-04 mở rộng UC-02 (#43 đã merge) |
 | UML-03 | Lớp phân tích | Tài khoản, sản phẩm, tồn, phiếu nhập, giỏ, báo giá, yêu cầu bán, đơn, SKU và giá lịch sử |
 | UML-04A.1–3 | Phân tích bán hàng | UC-06/07; FR-07 dọn hàng ngừng bán, DR05/F06 và phục hồi |
 | UML-04.1–3 | Thiết kế bán hàng | CartService, CheckoutService, binding, snapshot và replay |
@@ -35,6 +35,7 @@
 
 - FR-07: kiểm STAFF trước khóa giỏ; dọn toàn bộ dòng ngừng bán trước parse/sửa/xóa/quote hoặc hiển thị quote cache. Nếu đã dọn, báo lỗi và không tự áp dụng thao tác mới; bỏ báo giá lệch revision, giữ pendingCheckout đúng nội dung phục hồi.
 - F06: danh sách chỉ đọc đơn COMPLETED; chi tiết kiểm MANAGER hoặc STAFF đúng ownership rồi mới gọi OrderLineSnapshotReader. Reader đối chiếu line_id; SKU, tên, giá, lượng, thành tiền từ snapshot. Thiếu/trùng/dư/sai snapshot: BusinessException, không fallback catalog.
+- UML-01: EX-03 «extend» UC-04 khi MANAGER xem/lọc cảnh báo; EX-04 «extend» UC-02 khi QL/NV chọn lọc hãng. Giữ nguyên mã EX-03/04, không đổi thành FR bắt buộc.
 - EX-03: chỉ MANAGER; active, có tồn và không âm; 0 hết hàng, 1–5 sắp hết. Không lọc lịch sử phiếu hoặc lựa chọn nhập. EX-04: MANAGER/STAFF, contains hãng không phân biệt hoa/thường, kết hợp q/status; STAFF chỉ thấy sản phẩm và gợi ý hãng đang bán.
 - PR #43: MANAGER xem danh sách, chỉ tạo/tác động tài khoản STAFF không có role MANAGER; không xóa vật lý và không đổi ownership đơn cũ. Khóa/đặt lại mật khẩu đánh dấu phiên hết hạn sau commit; request kế tiếp chuyển /login?expired, phạm vi single-instance. Sơ đồ không mô tả chức năng xóa tài khoản hoặc cấp MANAGER vì code không hỗ trợ.
 
