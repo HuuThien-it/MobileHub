@@ -24,22 +24,39 @@ public class InventoryService {
     }
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public long replenish(String actor, String requestId, String productId, long quantity) {
-        accounts.require(actor, Accounts.MANAGER); lock.acquire();
+        return replenishReceipt(actor,requestId,productId,quantity).getResultingQuantity();
+    }
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public StockReceipt replenishReceipt(String actor, String requestId, String productId, long quantity) {
+        String actorId=accounts.require(actor, Accounts.MANAGER).getId().toString(); lock.acquire();
         if (quantity <= 0 || quantity > 1_000_000) throw new BusinessException("Số lượng nhập phải là số nguyên dương hợp lệ.");
         if (requestId == null || !requestId.matches("[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}")) throw new BusinessException("Mã yêu cầu nhập không hợp lệ.");
-        var old = em.find(StockReceipt.class, requestId);
-        var p = products.require(productId);
-        var item = products.stock(p);
+        var old = em.createQuery("""
+            select r from StockReceipt r
+            where (r.actorId=:actorId and r.requestId=:key)
+               or (r.actorId is null and r.requestId is null and r.actor=:actor and r.id=:key)
+            """,StockReceipt.class).setParameter("actorId",actorId).setParameter("actor",actor)
+                .setParameter("key",requestId).getResultList().stream().findFirst().orElse(null);
         if (old != null) {
-            if (!old.getActor().equals(actor) || !old.getProductId().equals(productId) || old.getQuantity()!=quantity)
+            if (!old.getProductId().equals(productId) || old.getQuantity()!=quantity)
                 throw new BusinessException("Mã yêu cầu đã được sử dụng.");
-            return item.getQuantity().getAmount().longValueExact();
+            if (old.getResultingQuantity()==null)
+                throw new BusinessException("Lỗi dữ liệu: phiếu nhập cũ thiếu tồn tại lúc ghi phiếu; cần đối soát.");
+            return old;
         }
+        var p = products.require(productId);
+        UniqueInventoryItem item;
+        try { item=products.stock(p); }
+        catch (BusinessException missing) { throw new BusinessException("Lỗi dữ liệu: "+missing.getMessage()); }
+        if (item.getQuantity().getAmount().signum()<0) throw new BusinessException("Lỗi dữ liệu: tồn kho âm.");
         if (!p.isActive()) throw new BusinessException("Sản phẩm đã ngừng kinh doanh.");
         item.increaseQuantity(Quantity.of(quantity));
         inventory.save(item);
-        em.persist(new StockReceipt(requestId, productId, p.getSku(), actor, quantity));
-        return item.getQuantity().getAmount().longValueExact();
+        var receipt=new StockReceipt(requestId,productId,p.getSku(),actor,actorId,quantity,
+                item.getQuantity().getAmount().longValueExact());
+        em.persist(receipt);
+        em.flush();
+        return receipt;
     }
     @Transactional(readOnly=true)
     public List<StockReceipt> receipts(String actor) {

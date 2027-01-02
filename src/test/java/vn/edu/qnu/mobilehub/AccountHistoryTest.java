@@ -139,12 +139,12 @@ class AccountHistoryTest {
 
         Cart cart = new Cart();
 
-        carts.change(cart, productId, 1, true);
+        carts.change(staff,cart, productId, 1, true);
 
-        var quote = carts.quote(cart);
+        var quote = carts.quote(staff,"history-fixture",cart);
 
         String orderId = checkout.confirm(
-                staff, quote.id(), quote, false);
+                staff,"history-fixture",quote.id(),quote.id(),cart,quote,false).orderId();
 
         // Nhân viên khác không được xem
         mvc.perform(get("/orders/" + orderId)
@@ -216,12 +216,13 @@ class AccountHistoryTest {
                 productId, 5);
 
         Cart cart = new Cart();
-        carts.change(cart, productId, 2, true);
-        var quote = carts.quote(cart);
-        String orderId = checkout.confirm(staff, quote.id(), quote, false);
+        carts.change(staff,cart, productId, 2, true);
+        var quote = carts.quote(staff,"history-fixture",cart);
+        String orderId = checkout.confirm(staff,"history-fixture",quote.id(),quote.id(),cart,quote,false).orderId();
 
         products.update(manager, productId,
-                "Cap sac da doi ten", 120000, "MobileHub", 12, false);
+                "Cap sac da doi ten", 120000, "MobileHub", 12);
+        products.discontinue(manager, productId);
 
         mvc.perform(get("/orders/" + orderId)
                 .with(user(staff).roles("STAFF")))
