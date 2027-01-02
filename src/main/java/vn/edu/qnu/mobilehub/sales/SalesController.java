@@ -37,14 +37,18 @@ class SalesController {
                 var completed=(CartService.Quote)session.getAttribute("completedQuote");
                 boolean completedCart=completed!=null && completed.matchesCart(cart.state());
                 model.addAttribute("completedCart",completedCart);
+                boolean pendingCart=pending!=null && pending.quote()!=null && pending.quote().matchesCart(cart.state());
+                if (completedCart || pendingCart) carts.checkActive(seller.getName(),cart);
                 var quote=completedCart ? completed
-                        : pending!=null && pending.quote()!=null && pending.quote().matchesCart(cart.state()) ? pending.quote()
+                        : pendingCart ? pending.quote()
                         : carts.quote(seller.getName(),session.getId(),cart);
                 if (completed!=null && !completed.matchesCart(cart.state())) session.removeAttribute("completedQuote");
                 session.setAttribute("quote",quote);
                 model.addAttribute("quote",quote);
             } catch(BusinessException e){
                 session.removeAttribute("quote");
+                discardStaleSessionQuotes(session,cart);
+                model.addAttribute("completedCart",false);
                 model.addAttribute("error",e.getMessage());
             }
             model.addAttribute("items",cart.items());
@@ -55,18 +59,33 @@ class SalesController {
     String change(@RequestParam String id,@RequestParam(defaultValue="") String quantity,@RequestParam(defaultValue="false") boolean add,
                 @RequestParam(defaultValue="false") boolean fromProducts,Principal seller,HttpSession session,RedirectAttributes flash){
         synchronized(session){
-            try {carts.change(seller.getName(),cart(session),id,Integer.parseInt(quantity),add);session.removeAttribute("quote");
+            var cart=cart(session);
+            try {carts.change(seller.getName(),cart,id,quantity,add);session.removeAttribute("quote");
               flash.addFlashAttribute("success","Đã cập nhật giỏ hàng.");}
-            catch(NumberFormatException e){flash.addFlashAttribute("error","Số lượng phải là số nguyên từ 1 đến 1.000.000.");}
             catch(BusinessException e){flash.addFlashAttribute("error",e.getMessage());}
+            finally {discardStaleSessionQuotes(session,cart);}
         }
         return fromProducts?"redirect:/products":"redirect:/cart";
     }
     @PostMapping("/remove")
-    String remove(@RequestParam String id,HttpSession session){
-        synchronized(session){cart(session).remove(id);session.removeAttribute("quote");}
+    String remove(@RequestParam String id,Principal seller,HttpSession session,RedirectAttributes flash){
+        synchronized(session){
+            var cart=cart(session);
+            try {carts.remove(seller.getName(),cart,id);session.removeAttribute("quote");}
+            catch(BusinessException e){flash.addFlashAttribute("error",e.getMessage());}
+            finally {discardStaleSessionQuotes(session,cart);}
+        }
         return "redirect:/cart";
     }
+    private void discardStaleSessionQuotes(HttpSession session,Cart cart) {
+        var state=cart.state();
+        for (String key : java.util.List.of("quote","completedQuote")) {
+            var quote=(CartService.Quote)session.getAttribute(key);
+            if (quote!=null && !quote.matchesCart(state)) session.removeAttribute(key);
+        }
+        // pendingCheckout is the exact recovery command, NOT a current quote.
+    }
+
     @PostMapping("/checkout")
     String checkout(@RequestParam String requestId,@RequestParam(required=false) String quoteId,
                     @RequestParam(defaultValue="false") boolean simulateFailure,

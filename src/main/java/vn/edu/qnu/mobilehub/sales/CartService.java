@@ -27,8 +27,19 @@ public class CartService {
 
     @Transactional(readOnly=true)
     public void change(String actor, Cart cart, String id, int quantity, boolean add) {
+        change(actor, cart, id, Integer.toString(quantity), add);
+    }
+
+    @Transactional(readOnly=true)
+    public void change(String actor, Cart cart, String id, String rawQuantity, boolean add) {
         accounts.require(actor, Accounts.STAFF);
         synchronized (cart) {
+            pruneInactive(cart);
+            int quantity;
+            try { quantity = Integer.parseInt(rawQuantity); }
+            catch (NumberFormatException e) {
+                throw new BusinessException("Số lượng phải là số nguyên từ 1 đến 1.000.000.");
+            }
             if (quantity <= 0 || quantity > Cart.MAX_QUANTITY_PER_PRODUCT) throw new BusinessException("Số lượng phải từ 1 đến 1.000.000.");
             var current = cart.items();
             long next = add ? (long) current.getOrDefault(id,0) + quantity : quantity;
@@ -43,10 +54,49 @@ public class CartService {
     }
 
     @Transactional(readOnly=true)
+    public void remove(String actor, Cart cart, String id) {
+        accounts.require(actor, Accounts.STAFF);
+        synchronized (cart) {
+            pruneInactive(cart);
+            cart.remove(id);
+        }
+    }
+
+    // Used before re-displaying a cached pending/completed quote; never changes the pending command.
+    @Transactional(readOnly=true)
+    public void checkActive(String actor, Cart cart) {
+        accounts.require(actor, Accounts.STAFF);
+        synchronized (cart) { pruneInactive(cart); }
+    }
+
+    /** Must be called under the cart monitor, before validating any new edit. */
+    private void pruneInactive(Cart cart) {
+        var inactive = new ArrayList<String>();
+        BusinessException invalid = null;
+        for (var id : cart.items().keySet()) {
+            try {
+                if (!products.require(id).isActive()) inactive.add(id);
+            } catch (BusinessException e) {
+                // Missing catalogue data is not equivalent to inactive; fail closed, but
+                // still remove any confirmed inactive lines in the same cart.
+                invalid = e;
+            }
+        }
+        inactive.forEach(cart::remove);
+        if (!inactive.isEmpty())
+            throw new BusinessException("Đã loại sản phẩm ngừng kinh doanh khỏi giỏ. Vui lòng xem lại báo giá.");
+        if (invalid != null) {
+            cart.invalidateIssuedQuote();
+            throw invalid;
+        }
+    }
+
+    @Transactional(readOnly=true)
     public Quote quote(String actor, String sessionId, Cart cart) {
         String actorId = accounts.require(actor, Accounts.STAFF).getId().toString();
         if (sessionId == null || sessionId.isBlank()) throw new BusinessException("Phiên bán hàng không hợp lệ.");
         synchronized (cart) {
+            pruneInactive(cart);
             var state = cart.state();
             if (state.items().isEmpty()) return null; // no sale command for an empty cart
             var lines = new ArrayList<Line>();

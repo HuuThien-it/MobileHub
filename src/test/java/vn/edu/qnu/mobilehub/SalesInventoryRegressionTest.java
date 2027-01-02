@@ -210,4 +210,115 @@ class SalesInventoryRegressionTest {
         assertEquals(3, stock(p));
         assertEquals(1, history.list(staff).size());
     }
+    @Test void fr07InvalidCatalogEditsPruneImmediatelyBeforeRedirect() throws Exception {
+        for (String bad : List.of("0","-1","1.5","","1000001","999999999999999999999")) {
+            String inactive = product(5), active = product(7);
+            var session = new MockHttpSession();
+            Cart c = new Cart();
+            carts.change(staff,c,inactive,1,true);
+            carts.change(staff,c,active,2,true);
+            session.setAttribute("cart",c);
+            var old = carts.quote(staff,session.getId(),c);
+            session.setAttribute("quote",old);
+            products.discontinue(manager,inactive);
+            mvc.perform(post("/cart/change").session(session).with(user(staff).roles("STAFF")).with(csrf())
+                    .param("id",active).param("quantity",bad).param("add","true").param("fromProducts","true"))
+                    .andExpect(redirectedUrl("/products"))
+                    .andExpect(flash().attribute("error",containsString("Đã loại sản phẩm ngừng kinh doanh")));
+            assertEquals(java.util.Map.of(active,2),c.items()); // no GET /cart yet
+            assertNull(session.getAttribute("quote"));
+            assertFalse(old.matchesCart(c.state()));
+            assertThrows(BusinessException.class,() -> checkout.confirm(staff,session.getId(),id(),old.id(),c,old,false));
+            assertEquals(5,stock(inactive)); assertEquals(7,stock(active));
+            assertTrue(history.list(staff).isEmpty());
+            mvc.perform(get("/cart").session(session).with(user(staff).roles("STAFF")))
+                    .andExpect(status().isOk());
+            var fresh=(CartService.Quote)session.getAttribute("quote");
+            assertNotEquals(old.id(),fresh.id());
+            assertEquals(200000L,fresh.total());
+        }
+    }
+
+    @Test void fr07DirectServicePrunesAllInactiveBeforeValidOrInvalidMutation() {
+        String a=product(3), b=product(4), keep=product(5);
+        Cart c=new Cart();
+        carts.change(staff,c,a,1,true);carts.change(staff,c,b,1,true);carts.change(staff,c,keep,1,true);
+        var old=carts.quote(staff,"session",c);
+        products.discontinue(manager,a);products.discontinue(manager,b);
+        assertTrue(assertThrows(BusinessException.class,()->carts.change(staff,c,keep,2,false))
+                .getMessage().contains("Đã loại"));
+        assertEquals(java.util.Map.of(keep,1),c.items());
+        assertFalse(old.matchesCart(c.state()));
+        carts.change(staff,c,keep,2,false);
+        assertEquals(2,c.items().get(keep));
+        products.reactivate(manager,a);
+        carts.change(staff,c,a,1,true);
+        products.discontinue(manager,a);
+        assertThrows(BusinessException.class,()->carts.change(staff,c,keep,0,false));
+        assertEquals(java.util.Map.of(keep,2),c.items());
+        assertEquals(3,stock(a)); assertEquals(4,stock(b)); assertEquals(5,stock(keep));
+    }
+
+    @Test void fr07RemovePrunesAndWarnsWithoutSilentlyApplyingSecondEdit() throws Exception {
+        String a=product(3), b=product(3);var session=new MockHttpSession();
+        Cart c=new Cart();session.setAttribute("cart",c);
+        carts.change(staff,c,a,1,true);carts.change(staff,c,b,1,true);
+        var old=carts.quote(staff,session.getId(),c);session.setAttribute("quote",old);
+        products.discontinue(manager,a);
+        mvc.perform(post("/cart/remove").session(session).with(user(staff).roles("STAFF")).with(csrf()).param("id",b))
+                .andExpect(redirectedUrl("/cart")).andExpect(flash().attribute("error",containsString("Đã loại")));
+        assertEquals(java.util.Map.of(b,1),c.items());assertNull(session.getAttribute("quote"));
+        mvc.perform(post("/cart/remove").session(session).with(user(staff).roles("STAFF")).with(csrf()).param("id",b))
+                .andExpect(redirectedUrl("/cart"));
+        assertTrue(c.items().isEmpty());assertNull(carts.quote(staff,session.getId(),c));
+        assertEquals(3,stock(a));assertEquals(3,stock(b));
+    }
+
+    @Test void fr07UnauthorizedRequestDoesNotPruneStaffCart() throws Exception {
+        String a=product(3);var session=new MockHttpSession();Cart c=new Cart();session.setAttribute("cart",c);
+        carts.change(staff,c,a,1,true);
+        var old=carts.quote(staff,session.getId(),c);session.setAttribute("quote",old);
+        products.discontinue(manager,a);
+        assertThrows(BusinessException.class,()->carts.change(manager,c,a,0,false));
+        assertThrows(BusinessException.class,()->carts.remove(manager,c,a));
+        mvc.perform(post("/cart/change").session(session).with(user(manager).roles("MANAGER")).with(csrf())
+                .param("id",a).param("quantity","0")).andExpect(status().isForbidden());
+        assertTrue(old.matchesCart(c.state()));assertSame(old,session.getAttribute("quote"));
+    }
+
+    @Test void fr07CachedCompletedQuoteCannotHideInactiveItems() throws Exception {
+        String a=product(3);var session=new MockHttpSession();Cart c=new Cart();session.setAttribute("cart",c);
+        carts.change(staff,c,a,1,true);
+        var old=carts.quote(staff,session.getId(),c);
+        session.setAttribute("quote",old);session.setAttribute("completedQuote",old);
+        products.discontinue(manager,a);
+        mvc.perform(get("/cart").session(session).with(user(staff).roles("STAFF"))
+                .andExpect(status().isOk()).andExpect(model().attribute("error",containsString("Đã loại")));
+        assertTrue(c.items().isEmpty());assertNull(session.getAttribute("quote"));assertNull(session.getAttribute("completedQuote"));
+        assertFalse(old.matchesCart(c.state()));assertEquals(3,stock(a));
+    }
+
+    @Test void fr07PruneDoesNotDiscardPendingCommittedRecoveryCommand() throws Exception {
+        String a=product(3);var session=new MockHttpSession();Cart c=new Cart();session.setAttribute("cart",c);
+        carts.change(staff,c,a,1,true);
+        var old=carts.quote(staff,session.getId(),c);
+        session.setAttribute("quote",old);String key=id();
+        // Force a completed order with the session still holding its original command.
+        var order=checkout.confirm(staff,session.getId(),key,old.id(),c,old,false).orderId();
+        // Pending is a package-local controller record; use the actual type, not a fake quote.
+        var ctor=Class.forName("vn.edu.qnu.mobilehub.sales.SalesController$Pending")
+                .getDeclaredConstructor(String.class,String.class,CartService.Quote.class,boolean.class);
+        ctor.setAccessible(true);Object pending=ctor.newInstance(key,old.id(),old,false);
+        session.setAttribute("pendingCheckout",pending);
+        products.discontinue(manager,a);
+        mvc.perform(get("/cart").session(session).with(user(staff).roles("STAFF"))
+                .andExpect(status().isOk()).andExpect(model().attribute("error",containsString("Đã loại")));
+        assertTrue(c.items().isEmpty());assertNull(session.getAttribute("quote"));
+        assertSame(pending,session.getAttribute("pendingCheckout"));
+        mvc.perform(post("/cart/checkout").session(session).with(user(staff).roles("STAFF")).with(csrf())
+                .param("requestId",key).param("quoteId",old.id())).andExpect(redirectedUrl("/orders/"+order));
+        assertNull(session.getAttribute("pendingCheckout"));assertEquals(2,stock(a));
+        assertEquals(1,history.list(staff).size());
+    }
+
 }
