@@ -1,25 +1,25 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <diagram program="umlet" version="15.1">
   <zoom_level>10</zoom_level>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
       <x>20</x>
-      <y>12</y>
-      <w>550</w>
-      <h>45</h>
+      <y>10</y>
+      <w>760</w>
+      <h>42</h>
     </coordinates>
-    <panel_attributes>UML-10 – Trạng thái đơn hàng Salespoint
+    <panel_attributes>UML-10 – Trạng thái đơn bán (Salespoint 10.1)
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>154</x>
-      <y>80</y>
-      <w>25</w>
-      <h>25</h>
+      <x>163</x>
+      <y>75</y>
+      <w>24</w>
+      <h>24</h>
     </coordinates>
     <panel_attributes>type=initial</panel_attributes>
     <additional_attributes />
@@ -27,10 +27,10 @@ bg=white</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>63</x>
-      <y>196</y>
-      <w>208</w>
-      <h>57</h>
+      <x>45</x>
+      <y>190</y>
+      <w>260</w>
+      <h>62</h>
     </coordinates>
     <panel_attributes>Đơn mở (OPEN)</panel_attributes>
     <additional_attributes />
@@ -38,10 +38,10 @@ bg=white</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>35</x>
-      <y>345</y>
-      <w>264</w>
-      <h>57</h>
+      <x>45</x>
+      <y>350</y>
+      <w>260</w>
+      <h>62</h>
     </coordinates>
     <panel_attributes>Đã thanh toán (PAID)</panel_attributes>
     <additional_attributes />
@@ -49,10 +49,10 @@ bg=white</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>25</x>
-      <y>494</y>
-      <w>283</w>
-      <h>57</h>
+      <x>45</x>
+      <y>510</y>
+      <w>260</w>
+      <h>62</h>
     </coordinates>
     <panel_attributes>Hoàn tất (COMPLETED)</panel_attributes>
     <additional_attributes />
@@ -60,10 +60,10 @@ bg=white</panel_attributes>
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>148</x>
-      <y>642</y>
-      <w>37</w>
-      <h>37</h>
+      <x>157</x>
+      <y>670</y>
+      <w>36</w>
+      <h>36</h>
     </coordinates>
     <panel_attributes>type=final</panel_attributes>
     <additional_attributes />
@@ -71,49 +71,68 @@ bg=white</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>153</x>
-      <y>91</y>
-      <w>109</w>
-      <h>118</h>
+      <x>161</x>
+      <y>71</y>
+      <w>219</w>
+      <h>137</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-tạo đơn [báo giá hợp lệ]</panel_attributes>
-    <additional_attributes>13;14;13;31;13;63;13;90</additional_attributes>
+Tạo đơn [đã kiểm báo giá]</panel_attributes>
+    <additional_attributes>14;28;14;119</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>153</x>
-      <y>240</y>
-      <w>105</w>
-      <h>118</h>
+      <x>161</x>
+      <y>224</y>
+      <w>206</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 payOrder() [thành công]</panel_attributes>
-    <additional_attributes>13;14;13;35;13;65;13;90</additional_attributes>
+    <additional_attributes>14;28;14;126</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>153</x>
-      <y>389</y>
-      <w>141</w>
-      <h>118</h>
+      <x>161</x>
+      <y>384</y>
+      <w>280</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 completeOrder() / OrderCompleted</panel_attributes>
-    <additional_attributes>13;14;13;35;13;65;13;90</additional_attributes>
+    <additional_attributes>14;28;14;126</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>153</x>
-      <y>537</y>
-      <w>77</w>
-      <h>118</h>
+      <x>161</x>
+      <y>544</y>
+      <w>273</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-commit giao dịch</panel_attributes>
-    <additional_attributes>13;14;13;36;13;67;13;90</additional_attributes>
+Commit đơn, tồn, snapshot và mã</panel_attributes>
+    <additional_attributes>14;28;14;126</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>390</x>
+      <y>235</y>
+      <w>378</w>
+      <h>206</h>
+    </coordinates>
+    <panel_attributes>Ghi chú
+Chỉ COMPLETED đã commit là
+đơn bán thành công.
+Lỗi đã xác định: rollback; không tạo
+FAILED/CANCELED bền vững.
+Kết quả chưa rõ: xác minh cùng mã.
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
   </element>
 </diagram>
