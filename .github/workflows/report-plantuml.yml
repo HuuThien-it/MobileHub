@@ -18,6 +18,8 @@ jobs:
         run: |
           set -euo pipefail
           curl --fail --location --retry 2 https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.4/plantuml-1.2025.4.jar -o "$RUNNER_TEMP/plantuml.jar"
+          sudo apt-get update -qq
+          sudo apt-get install -y graphviz fonts-dejavu-core
           dot -V
           java -jar "$RUNNER_TEMP/plantuml.jar" -version
           mkdir -p "$PWD/uml-render/png" "$PWD/uml-render/svg"
