@@ -279,8 +279,8 @@ class SalesInventoryRegressionTest {
         carts.change(staff,c,a,1,true);
         var old=carts.quote(staff,session.getId(),c);session.setAttribute("quote",old);
         products.discontinue(manager,a);
-        assertThrows(BusinessException.class,()->carts.change(manager,c,a,0,false));
-        assertThrows(BusinessException.class,()->carts.remove(manager,c,a));
+        assertThrows(org.springframework.security.access.AccessDeniedException.class,()->carts.change(manager,c,a,0,false));
+        assertThrows(org.springframework.security.access.AccessDeniedException.class,()->carts.remove(manager,c,a));
         mvc.perform(post("/cart/change").session(session).with(user(manager).roles("MANAGER")).with(csrf())
                 .param("id",a).param("quantity","0")).andExpect(status().isForbidden());
         assertTrue(old.matchesCart(c.state()));assertSame(old,session.getAttribute("quote"));
@@ -292,7 +292,7 @@ class SalesInventoryRegressionTest {
         var old=carts.quote(staff,session.getId(),c);
         session.setAttribute("quote",old);session.setAttribute("completedQuote",old);
         products.discontinue(manager,a);
-        mvc.perform(get("/cart").session(session).with(user(staff).roles("STAFF"))
+        mvc.perform(get("/cart").session(session).with(user(staff).roles("STAFF")))
                 .andExpect(status().isOk()).andExpect(model().attribute("error",containsString("Đã loại")));
         assertTrue(c.items().isEmpty());assertNull(session.getAttribute("quote"));assertNull(session.getAttribute("completedQuote"));
         assertFalse(old.matchesCart(c.state()));assertEquals(3,stock(a));
@@ -311,7 +311,7 @@ class SalesInventoryRegressionTest {
         ctor.setAccessible(true);Object pending=ctor.newInstance(key,old.id(),old,false);
         session.setAttribute("pendingCheckout",pending);
         products.discontinue(manager,a);
-        mvc.perform(get("/cart").session(session).with(user(staff).roles("STAFF"))
+        mvc.perform(get("/cart").session(session).with(user(staff).roles("STAFF")))
                 .andExpect(status().isOk()).andExpect(model().attribute("error",containsString("Đã loại")));
         assertTrue(c.items().isEmpty());assertNull(session.getAttribute("quote"));
         assertSame(pending,session.getAttribute("pendingCheckout"));
