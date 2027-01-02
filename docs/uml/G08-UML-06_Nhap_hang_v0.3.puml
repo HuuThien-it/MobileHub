@@ -4,28 +4,32 @@ skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
 skinparam dpi 160
-
 hide footbox
-title UML-06.1 – Thiết kế xem tồn kho (UC-04)
+title UML-06.1 – Thiết kế xem tồn kho (UC-04, EX-03)
 actor "QL / Nhân viên" as U
 boundary "InventoryController" as V
 control "Accounts" as A
 control "ProductService" as P
 entity "UniqueInventory" as I
 control "InventoryService" as S
-U -> V : GET /inventory
+control "StockAlerts" as T
+U -> V : GET /inventory?alert=...
 V -> A : isManager(actor)
 V -> P : search("", manager)
-P -> I : Đọc tồn hiện tại của sản phẩm
+P -> I : Đọc tồn hiện tại
 P --> V : Hàng đúng quyền; tồn 0 hoặc thiếu dữ liệu
 alt MANAGER
+V -> T : evaluate(products, alert)
+T --> V : Overview: rows, lowIds, outIds, counts
 V -> S : receipts(actor)
-S --> V : Phiếu, resultingQuantity hoặc chưa có dữ liệu
-V --> U : Tất cả hàng và lịch sử nhập
+S --> V : Phiếu, resultingQuantity hoặc thiếu dữ liệu
+V --> U : Tồn kho, cảnh báo, lịch sử và form nhập
 else STAFF
-V --> U : Chỉ hàng active; không có form nhập
+V --> U : Chỉ hàng active; không cảnh báo / form nhập
 end
+note over V,T : EX-03: active + tồn hợp lệ; 0 hết hàng, 1–5 sắp hết; không lọc lịch sử hoặc lựa chọn nhập.
 @enduml
+
 @startuml G08-UML-06-P2
 skinparam monochrome true
 skinparam shadowing false

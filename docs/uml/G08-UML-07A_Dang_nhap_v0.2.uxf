@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <diagram program="umlet" version="15.1">
   <zoom_level>10</zoom_level>
   <element>
@@ -35,7 +35,7 @@ bg=white</panel_attributes>
       <w>190</w>
       <h>87</h>
     </coordinates>
-    <panel_attributes>Người dùng</panel_attributes>
+    <panel_attributes>Quản lý / Nhân viên</panel_attributes>
     <additional_attributes />
   </element>
   <element>
@@ -163,7 +163,7 @@ Tra tài khoản và vai trò</panel_attributes>
       <h>42</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Tài khoản, mật khẩu đã mã hóa</panel_attributes>
+Tài khoản, mật khẩu đã băm</panel_attributes>
     <additional_attributes>243;14;13;14</additional_attributes>
   </element>
   <element>
@@ -187,7 +187,7 @@ Kiểm tra mật khẩu, trạng thái</panel_attributes>
       <h>42</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Tạo phiên; chuyển /products</panel_attributes>
+Đăng ký phiên; chuyển /products</panel_attributes>
     <additional_attributes>243;14;13;14</additional_attributes>
   </element>
   <element>
@@ -213,5 +213,19 @@ Tạo phiên; chuyển /products</panel_attributes>
     <panel_attributes>lt=..&gt;
 Thông báo đăng nhập sai</panel_attributes>
     <additional_attributes>243;14;13;14</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>20</x>
+      <y>1005</y>
+      <w>960</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>Phiên hết hạn do khóa/đặt lại mật khẩu: /login?expired (single-instance).
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
   </element>
 </diagram>

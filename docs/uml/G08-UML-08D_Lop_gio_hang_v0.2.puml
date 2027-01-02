@@ -16,6 +16,9 @@ class "SalesController" as V {
 class "CartService" as S {
   change(actor, cart, id, qty, add)
   quote(actor, sessionId, cart): Quote
+  remove(actor, cart, id)
+  checkActive(actor, cart)
+  -pruneInactive(cart)
 }
 class "Cart" as C {
   id: String
@@ -56,6 +59,8 @@ C "1" -- "0..1" Q
 Q "1" *-- "1..*" L
 legend bottom
 Cart thuộc HTTP session, không lưu database và không giữ chỗ tồn.
+STAFF được kiểm trước khóa giỏ; pruneInactive chạy trước parse/sửa/xóa/quote hoặc quote cache.
+Loại dòng ngừng bán, hủy quote cũ; không tự áp dụng thao tác mới, giữ pendingCheckout.
 Giỏ rỗng không có quote. Một quote bất biến: tái sử dụng khi cùng actor/session/cart/revision/snapshot.
 endlegend
 @enduml

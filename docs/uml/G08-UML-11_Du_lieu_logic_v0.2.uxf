@@ -19,12 +19,12 @@ bg=white</panel_attributes>
       <x>300</x>
       <y>152</y>
       <w>123</w>
-      <h>280</h>
+      <h>320</h>
     </coordinates>
     <panel_attributes>lt=-
 m1=1
 m2=0..*</panel_attributes>
-    <additional_attributes>109;18;63;45;14;74;14;74;14;74;14;206;14;206;14;206;20;229;28;262</additional_attributes>
+    <additional_attributes>109;58;63;85;14;114;14;114;14;114;14;246;14;246;14;246;20;269;28;302</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -32,12 +32,12 @@ m2=0..*</panel_attributes>
       <x>558</x>
       <y>150</y>
       <w>142</w>
-      <h>94</h>
+      <h>134</h>
     </coordinates>
     <panel_attributes>lt=-
 m1=1
 m2=0..*</panel_attributes>
-    <additional_attributes>14;18;47;35;85;54;128;76</additional_attributes>
+    <additional_attributes>14;60;47;75;85;94;128;116</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -45,18 +45,18 @@ m2=0..*</panel_attributes>
       <x>472</x>
       <y>152</y>
       <w>28</w>
-      <h>102</h>
+      <h>142</h>
     </coordinates>
     <panel_attributes>lt=-
 m1=1
 m2=0..*</panel_attributes>
-    <additional_attributes>14;18;14;36;14;56;14;84</additional_attributes>
+    <additional_attributes>14;58;14;76;14;96;14;124</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>801</x>
-      <y>666</y>
+      <y>706</y>
       <w>28</w>
       <h>122</h>
     </coordinates>
@@ -69,7 +69,7 @@ m2=1</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>801</x>
-      <y>488</y>
+      <y>528</y>
       <w>28</w>
       <h>122</h>
     </coordinates>
@@ -80,7 +80,7 @@ m2=1</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>208</x>
-      <y>508</y>
+      <y>548</y>
       <w>88</w>
       <h>92</h>
     </coordinates>
@@ -93,7 +93,7 @@ m2=1..*</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>268</x>
-      <y>508</y>
+      <y>548</y>
       <w>80</w>
       <h>260</h>
     </coordinates>
@@ -106,7 +106,7 @@ m2=0..*</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>384</x>
-      <y>508</y>
+      <y>548</y>
       <w>94</w>
       <h>102</h>
     </coordinates>
@@ -119,7 +119,7 @@ m2=0..*</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>177</x>
-      <y>676</y>
+      <y>716</y>
       <w>56</w>
       <h>92</h>
     </coordinates>
@@ -132,7 +132,7 @@ m2=0..1</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>801</x>
-      <y>340</y>
+      <y>380</y>
       <w>28</w>
       <h>112</h>
     </coordinates>
@@ -145,7 +145,7 @@ m2=1</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>374</x>
-      <y>330</y>
+      <y>370</y>
       <w>82</w>
       <h>102</h>
     </coordinates>
@@ -159,20 +159,22 @@ m2=1</panel_attributes>
     <coordinates>
       <x>401</x>
       <y>78</y>
-      <w>171</w>
-      <h>92</h>
+      <w>210</w>
+      <h>132</h>
     </coordinates>
     <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
 UserAccount
 --
-id, username, roles</panel_attributes>
+id, username, roles, enabled
+firstname, lastname, email
+password (hash)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>718</x>
-      <y>592</y>
+      <y>632</y>
       <w>195</w>
       <h>92</h>
     </coordinates>
@@ -186,7 +188,7 @@ ProductId, name, price</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>673</x>
-      <y>434</y>
+      <y>474</y>
       <w>284</w>
       <h>72</h>
     </coordinates>
@@ -199,7 +201,7 @@ sku, brand, warrantyMonths, active</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>719</x>
-      <y>770</y>
+      <y>810</y>
       <w>192</w>
       <h>92</h>
     </coordinates>
@@ -213,7 +215,7 @@ id, productId, quantity</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>242</x>
-      <y>414</y>
+      <y>454</y>
       <w>200</w>
       <h>112</h>
     </coordinates>
@@ -228,7 +230,7 @@ dateCreated, status</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>35</x>
-      <y>582</y>
+      <y>622</y>
       <w>255</w>
       <h>112</h>
     </coordinates>
@@ -243,7 +245,7 @@ quantity, price (subtotal)</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>131</x>
-      <y>750</y>
+      <y>790</y>
       <w>243</w>
       <h>132</h>
     </coordinates>
@@ -259,7 +261,7 @@ quantity, subtotal</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>395</x>
-      <y>592</y>
+      <y>632</y>
       <w>228</w>
       <h>92</h>
     </coordinates>
@@ -273,7 +275,7 @@ amount = 0 VND (bán mới)</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>675</x>
-      <y>226</y>
+      <y>266</y>
       <w>280</w>
       <h>132</h>
     </coordinates>
@@ -289,7 +291,7 @@ resultingQuantity (legacy nullable)</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>332</x>
-      <y>236</y>
+      <y>276</y>
       <w>309</w>
       <h>112</h>
     </coordinates>
@@ -303,7 +305,7 @@ sessionFingerprint, cartId, cartRevision</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>606</x>
+      <x>660</x>
       <y>88</y>
       <w>155</w>
       <h>72</h>
@@ -317,7 +319,7 @@ id = 1</panel_attributes>
     <id>UMLGeneric</id>
     <coordinates>
       <x>12</x>
-      <y>910</y>
+      <y>950</y>
       <w>968</w>
       <h>84</h>
     </coordinates>

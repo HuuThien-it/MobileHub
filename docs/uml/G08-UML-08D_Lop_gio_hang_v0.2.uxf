@@ -30,10 +30,10 @@ bg=white</panel_attributes>
       <x>265</x>
       <y>152</y>
       <w>257</w>
-      <h>240</h>
+      <h>305</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>243;18;200;45;154;74;154;74;154;74;82;150;14;222</additional_attributes>
+    <additional_attributes>243;18;200;45;154;74;154;74;154;74;82;150;14;287</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -41,10 +41,10 @@ bg=white</panel_attributes>
       <x>637</x>
       <y>152</y>
       <w>217</w>
-      <h>468</h>
+      <h>533</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>14;18;57;45;102;74;102;74;102;74;203;222;203;222;203;222;203;355;203;450</additional_attributes>
+    <additional_attributes>14;18;57;45;102;74;102;74;102;74;203;287;203;287;203;287;203;420;203;515</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -52,10 +52,10 @@ bg=white</panel_attributes>
       <x>347</x>
       <y>300</y>
       <w>154</w>
-      <h>97</h>
+      <h>162</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>140;18;104;35;62;56;14;79</additional_attributes>
+    <additional_attributes>140;83;104;100;62;121;14;144</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -63,10 +63,10 @@ bg=white</panel_attributes>
       <x>485</x>
       <y>300</y>
       <w>83</w>
-      <h>132</h>
+      <h>197</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>69;18;53;45;34;79;14;114</additional_attributes>
+    <additional_attributes>69;83;53;110;34;144;14;179</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -74,10 +74,10 @@ bg=white</panel_attributes>
       <x>591</x>
       <y>300</y>
       <w>89</w>
-      <h>142</h>
+      <h>207</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>14;18;31;48;54;87;75;124</additional_attributes>
+    <additional_attributes>14;83;31;113;54;152;75;189</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -85,16 +85,16 @@ bg=white</panel_attributes>
       <x>666</x>
       <y>300</y>
       <w>180</w>
-      <h>320</h>
+      <h>385</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>14;18;74;45;139;74;139;74;139;74;155;207;166;302</additional_attributes>
+    <additional_attributes>14;83;74;110;139;139;139;139;139;139;155;272;166;367</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>347</x>
-      <y>520</y>
+      <y>585</y>
       <w>388</w>
       <h>134</h>
     </coordinates>
@@ -107,7 +107,7 @@ m2=0..1</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>184</x>
-      <y>528</y>
+      <y>593</y>
       <w>28</w>
       <h>112</h>
     </coordinates>
@@ -118,7 +118,7 @@ m2=0..1</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>826</x>
-      <y>716</y>
+      <y>781</y>
       <w>28</w>
       <h>92</h>
     </coordinates>
@@ -147,19 +147,22 @@ change(), remove(), checkout()</panel_attributes>
       <x>436</x>
       <y>226</y>
       <w>286</w>
-      <h>92</h>
+      <h>157</h>
     </coordinates>
     <panel_attributes>CartService
 --
 change(actor, cart, id, qty, add)
-quote(actor, sessionId, cart): Quote</panel_attributes>
+quote(actor, sessionId, cart): Quote
+remove(actor, cart, id)
+checkActive(actor, cart)
+-pruneInactive(cart)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>35</x>
-      <y>374</y>
+      <y>439</y>
       <w>326</w>
       <h>172</h>
     </coordinates>
@@ -177,7 +180,7 @@ invalidateIssuedQuote(), clearIfRevision()</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>395</x>
-      <y>414</y>
+      <y>479</y>
       <w>155</w>
       <h>92</h>
     </coordinates>
@@ -191,7 +194,7 @@ stock(product)</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>585</x>
-      <y>424</y>
+      <y>489</y>
       <w>203</w>
       <h>72</h>
     </coordinates>
@@ -204,7 +207,7 @@ require(username, role)</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>721</x>
-      <y>602</y>
+      <y>667</y>
       <w>238</w>
       <h>132</h>
     </coordinates>
@@ -220,7 +223,7 @@ matchesCart(state): boolean</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>725</x>
-      <y>790</y>
+      <y>855</y>
       <w>231</w>
       <h>112</h>
     </coordinates>
@@ -235,7 +238,7 @@ quantity, unitPrice, subtotal</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>118</x>
-      <y>622</y>
+      <y>687</y>
       <w>161</w>
       <h>92</h>
     </coordinates>
@@ -249,11 +252,13 @@ id, revision, items</panel_attributes>
     <id>UMLGeneric</id>
     <coordinates>
       <x>12</x>
-      <y>929</y>
+      <y>994</y>
       <w>969</w>
-      <h>64</h>
+      <h>110</h>
     </coordinates>
     <panel_attributes>Cart thuộc HTTP session, không lưu database và không giữ chỗ tồn.
+STAFF kiểm trước khóa giỏ; pruneInactive trước parse/sửa/xóa/quote hoặc quote cache.
+Loại dòng ngừng bán, hủy quote cũ; không tự áp dụng thao tác mới, giữ pendingCheckout.
 Giỏ rỗng không có quote. Một quote bất biến: tái sử dụng khi cùng actor/session/cart/revision/snapshot.
 valign=top
 halign=left

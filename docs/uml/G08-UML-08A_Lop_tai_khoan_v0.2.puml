@@ -11,6 +11,18 @@ title UML-08A – Thiết kế tài khoản
 top to bottom direction
 class "FoundationSecurity" as S {
   securityFilterChain()
+  httpSessionEventPublisher()
+}
+class "AccountManagementController" as C {
+  list(), create(), update()
+  password(), status()
+}
+class "AccountManagementService" as M {
+  search(actor, q)
+  create(), update(), resetPassword()
+  setEnabled()
+  -requireStaff()
+  -revokeAfterCommit()
 }
 class "Accounts" as A {
   get(username)
@@ -18,17 +30,43 @@ class "Accounts" as A {
   isManager(username)
 }
 class "UserAccountManagement" as U <<Salespoint>> {
-  findByUsername()
-  create()
+  findByUsername(), findAll()
+  create(), save(), changePassword()
 }
 class "UserAccount" as UA <<Salespoint>> {
-  username, roles, enabled
+  id, username, roles, enabled
+  firstname, lastname, email
 }
 class "DemoAccounts" as D {
   sampleUsers()
 }
-S ..> U : UserDetailsService tích hợp
+class "StoreLock" as K {
+  acquire()
+}
+class "SessionRegistry" as R <<Spring Security>> {
+  getAllPrincipals()
+  getAllSessions()
+}
+class "SessionInformation" as I <<Spring Security>> {
+  expireNow()
+}
+class "AccountManagementService.AccountRow" as Row <<record>> {
+  username, firstname, lastname, email
+  role, enabled, editable
+}
+C ..> M
+M ..> A
+M ..> U
+M ..> K
+M ..> R
+M ..> Row
 A ..> U
 D ..> U
+S ..> R
+R ..> I
 U -- UA : quản lý
+legend bottom
+MANAGER chỉ sửa STAFF không có vai trò MANAGER; không xóa tài khoản.
+Khóa / đặt lại mật khẩu: expire phiên sau commit, áp dụng single-instance.
+endlegend
 @enduml

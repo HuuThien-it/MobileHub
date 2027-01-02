@@ -11,7 +11,8 @@ title UML-03 – Sơ đồ lớp phân tích
 top to bottom direction
 class "Người dùng" as User {
   tên đăng nhập
-  vai trò
+  vai trò, trạng thái tài khoản
+  họ tên, email
 }
 class "Sản phẩm" as Product {
   SKU, tên, thương hiệu
@@ -23,6 +24,7 @@ class "Tồn kho" as Stock {
 }
 class "Phiếu nhập" as Receipt {
   số lượng, thời điểm
+  SKU, tồn sau phiếu
 }
 class "Giỏ hàng" as Cart {
 }
@@ -34,9 +36,19 @@ class "Đơn hàng" as Order {
   tổng tiền
 }
 class "Dòng đơn hàng" as Line {
-  tên, số lượng
-  đơn giá tại lúc bán
+  SKU, tên, số lượng
+  đơn giá, thành tiền tại lúc bán
 }
+class "Báo giá" as Quote {
+  mã, phiên, phiên bản giỏ
+  tổng tiền
+}
+class "Yêu cầu bán" as Request {
+  mã yêu cầu, mã báo giá
+}
+Cart "1" -- "0..1" Quote : báo giá hiện tại
+User "1" -- "0..*" Request : gửi
+Request "0..1" -- "1" Order : ghi nhận
 User "1" -- "0..*" Cart : lập
 User "1" -- "0..*" Order : bán
 User "1" -- "0..*" Receipt : nhập

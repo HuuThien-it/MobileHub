@@ -1,0 +1,77 @@
+@startuml G08-UML-07C-P1
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 160
+hide footbox
+title UML-07C.1 – Quản lý tài khoản: xem và tìm kiếm (UC-09)
+actor "Quản lý" as M
+boundary "AccountManagementController" as V
+control "AccountManagementService" as S
+control "Accounts" as A
+entity "UserAccountManagement" as U
+M -> V : GET /manage/accounts?q=...
+V -> S : search(actor, q)
+S -> A : require(actor, MANAGER)
+alt Không có quyền
+S --> V : Từ chối
+else MANAGER
+S -> U : findAll()
+U --> S : UserAccount
+S -> S : Lọc, sắp xếp, tạo AccountRow
+S --> V : Danh sách và editable
+V --> M : Trang accounts, không trả mật khẩu
+end
+note over M,U : STAFF bị chặn tại Spring Security /manage/**; chỉ STAFF không có vai trò MANAGER được sửa.
+@enduml
+
+@startuml G08-UML-07C-P2
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 160
+hide footbox
+title UML-07C.2 – Quản lý tài khoản: thao tác ghi (UC-09)
+actor "Quản lý" as M
+boundary "AccountManagementController" as V
+control "AccountManagementService" as S
+control "Accounts" as A
+entity "UserAccountManagement" as U
+control "StoreLock" as K
+control "SessionRegistry" as R
+M -> V : POST tạo / update / password / status (CSRF)
+V -> S : create / update / resetPassword / setEnabled
+group Transaction
+S -> K : acquire()
+S -> A : require(actor, MANAGER)
+alt Tạo mới
+S -> S : Kiểm username, mật khẩu, hồ sơ
+S -> U : findAll(): kiểm username trùng
+S -> U : create(username, password, STAFF); save()
+else Sửa tài khoản hiện có
+S -> U : findByUsername(username)
+S -> S : requireStaff(): cấm tự sửa và MANAGER
+alt Cập nhật hồ sơ
+S -> U : save(user)
+else Đặt lại mật khẩu
+S -> U : changePassword(user, password)
+else Khóa / mở khóa
+S -> U : setEnabled trên user; save(user)
+end
+end
+alt Dữ liệu sai / không có quyền / lưu thất bại
+S --> V : Từ chối; không báo thành công
+else Ghi thành công
+S -> S : Commit transaction
+opt Khóa hoặc đặt lại mật khẩu
+S -> R : afterCommit: tìm principal / session
+S -> R : expireNow() trên từng SessionInformation
+end
+S --> V : Thành công
+end
+end
+V --> M : Redirect /manage/accounts, flash kết quả
+note over V,R : Phiên đã đánh dấu hết hạn chuyển /login?expired ở request kế tiếp; không xóa tài khoản hoặc lịch sử.
+@enduml

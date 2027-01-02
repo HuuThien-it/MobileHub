@@ -1,13 +1,13 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <diagram program="umlet" version="15.1">
   <zoom_level>10</zoom_level>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>20</x>
-      <y>12</y>
-      <w>860</w>
-      <h>45</h>
+      <x>15</x>
+      <y>10</y>
+      <w>1540</w>
+      <h>44</h>
     </coordinates>
     <panel_attributes>UML-08A – Thiết kế tài khoản
 bg=white</panel_attributes>
@@ -16,23 +16,97 @@ bg=white</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>25</x>
-      <y>102</y>
-      <w>253</w>
-      <h>80</h>
+      <x>570</x>
+      <y>80</y>
+      <w>350</w>
+      <h>100</h>
     </coordinates>
-    <panel_attributes>FoundationSecurity
+    <panel_attributes>AccountManagementController
 --
-securityFilterChain()</panel_attributes>
+list(), create(), update()
+password(), status()</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>338</x>
-      <y>80</y>
-      <w>287</w>
-      <h>124</h>
+      <x>570</x>
+      <y>240</y>
+      <w>350</w>
+      <h>185</h>
+    </coordinates>
+    <panel_attributes>AccountManagementService
+--
+search(actor, q)
+create(), update(), resetPassword()
+setEnabled()
+-requireStaff()
+-revokeAfterCommit()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>30</x>
+      <y>240</y>
+      <w>300</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>FoundationSecurity
+--
+securityFilterChain()
+httpSessionEventPublisher()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>30</x>
+      <y>495</y>
+      <w>300</w>
+      <h>125</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Spring Security&gt;&gt;
+SessionRegistry
+--
+getAllPrincipals()
+getAllSessions()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>30</x>
+      <y>715</y>
+      <w>300</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Spring Security&gt;&gt;
+SessionInformation
+--
+expireNow()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>365</x>
+      <y>495</y>
+      <w>190</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>StoreLock
+--
+acquire()</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>590</x>
+      <y>495</y>
+      <w>310</w>
+      <h>125</h>
     </coordinates>
     <panel_attributes>Accounts
 --
@@ -44,39 +118,40 @@ isManager(username)</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>326</x>
-      <y>295</y>
-      <w>311</w>
-      <h>124</h>
+      <x>950</x>
+      <y>495</y>
+      <w>580</w>
+      <h>125</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+AccountManagementService.AccountRow
+--
+username, firstname, lastname, email
+role, enabled, editable</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>590</x>
+      <y>715</y>
+      <w>385</w>
+      <h>125</h>
     </coordinates>
     <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
 UserAccountManagement
 --
-findByUsername()
-create()</panel_attributes>
+findByUsername(), findAll()
+create(), save(), changePassword()</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>328</x>
-      <y>510</y>
-      <w>306</w>
-      <h>102</h>
-    </coordinates>
-    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
-UserAccount
---
-username, roles, enabled</panel_attributes>
-    <additional_attributes />
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>685</x>
-      <y>102</y>
-      <w>200</w>
-      <h>80</h>
+      <x>1110</x>
+      <y>715</y>
+      <w>260</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>DemoAccounts
 --
@@ -84,49 +159,155 @@ sampleUsers()</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>Relation</id>
+    <id>UMLClass</id>
     <coordinates>
-      <x>169</x>
-      <y>168</y>
-      <w>257</w>
-      <h>149</h>
+      <x>590</x>
+      <y>920</y>
+      <w>385</w>
+      <h>125</h>
     </coordinates>
-    <panel_attributes>lt=..&gt;
-UserDetailsService tích hợp</panel_attributes>
-    <additional_attributes>13;14;39;47;72;90;72;90;72;90;107;104;149;121</additional_attributes>
+    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
+UserAccount
+--
+id, username, roles, enabled
+firstname, lastname, email</panel_attributes>
+    <additional_attributes />
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>468</x>
-      <y>190</y>
-      <w>33</w>
-      <h>117</h>
+      <x>730</x>
+      <y>155</y>
+      <w>40</w>
+      <h>110</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;13;38;13;65;13;89</additional_attributes>
+    <additional_attributes>15;25;15;85</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>468</x>
-      <y>405</y>
-      <w>41</w>
-      <h>132</h>
+      <x>445</x>
+      <y>345</y>
+      <w>150</w>
+      <h>175</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>125;25;15;25;15;150</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>165</x>
+      <y>285</y>
+      <w>430</w>
+      <h>235</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>405;25;235;25;235;180;15;180;15;210</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>730</x>
+      <y>400</y>
+      <w>40</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;25;15;95</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>905</x>
+      <y>320</y>
+      <w>360</w>
+      <h>200</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;25;335;25;335;175</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>885</x>
+      <y>365</y>
+      <w>70</w>
+      <h>375</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>35;25;45;25;45;315;15;350</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>730</x>
+      <y>595</y>
+      <w>40</w>
+      <h>145</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;25;15;120</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>960</x>
+      <y>735</y>
+      <w>175</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>150;25;15;25</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>165</x>
+      <y>315</y>
+      <w>40</w>
+      <h>205</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;25;15;180</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>165</x>
+      <y>595</y>
+      <w>40</w>
+      <h>145</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;25;15;120</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>765</x>
+      <y>815</y>
+      <w>40</w>
+      <h>130</h>
     </coordinates>
     <panel_attributes>lt=-
 quản lý</panel_attributes>
-    <additional_attributes>13;14;13;43;13;77;13;104</additional_attributes>
+    <additional_attributes>15;25;15;105</additional_attributes>
   </element>
   <element>
-    <id>Relation</id>
+    <id>UMLGeneric</id>
     <coordinates>
-      <x>567</x>
-      <y>168</y>
-      <w>182</w>
-      <h>146</h>
+      <x>15</x>
+      <y>1090</y>
+      <w>1540</w>
+      <h>75</h>
     </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>162;14;121;43;63;84;13;118</additional_attributes>
+    <panel_attributes>MANAGER chỉ sửa STAFF không có vai trò MANAGER; không xóa tài khoản.
+Khóa / đặt lại mật khẩu: expire phiên sau commit, áp dụng single-instance.
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
   </element>
 </diagram>

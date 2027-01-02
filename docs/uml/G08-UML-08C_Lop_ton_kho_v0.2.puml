@@ -51,6 +51,16 @@ class "EntityManager" as E {
   persist()
   flush()
 }
+class "StockAlerts" as SA {
+  THRESHOLD = 5
+  evaluate(products, rawFilter): Overview
+}
+class "StockAlerts.Overview" as OV <<record>> {
+  filter, threshold, lowIds, outIds, rows
+  attentionCount()
+}
+V ..> SA
+SA ..> OV
 V ..> S
 V ..> P
 V ..> A
@@ -64,6 +74,7 @@ S ..> RR
 RR "1" -- "1" R
 I -- T
 legend bottom
+EX-03: chỉ MANAGER; active và tồn hợp lệ: 0 hết hàng, 1–5 sắp hết.
 ReceiptResult.replayed phân biệt nhập mới và xác minh cũ.
 StockReceipt.resultingQuantity là tồn lúc ghi phiếu, null chỉ dành cho legacy cần đối soát.
 endlegend
