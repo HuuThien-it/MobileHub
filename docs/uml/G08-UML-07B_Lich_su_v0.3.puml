@@ -1,0 +1,84 @@
+@startuml
+title UML-07B v0.3 — Tra cứu lịch sử đơn hàng (thiết kế)
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+actor "MANAGER / STAFF" as U
+boundary HistoryController as C
+control HistoryService as H
+participant Accounts as A
+participant "OrderManagement<Order>" as O
+control OrderLineSnapshotReader as R
+database OrderLineSnapshotRepository as P
+
+== Danh sách đơn hoàn tất ==
+U -> C : GET /orders
+C -> A : isManager(actor)
+C -> H : list(actor)
+H -> A : get(actor)
+A --> H : user
+alt không có quyền MANAGER/STAFF
+  H --> C : AccessDeniedException
+  C --> U : 403 (Spring Security)
+else MANAGER hoặc STAFF
+  alt MANAGER
+    H -> O : findBy(COMPLETED)
+  else STAFF
+    H -> O : findBy(user)
+  end
+  O --> H : các đơn
+  note over H,O
+    Lọc COMPLETED, row(order,false),
+    sắp xếp ngày giảm dần; lines rỗng.
+    Không gọi snapshot reader.
+  end note
+  H --> C : List<Row>
+  C --> U : view orders
+end
+
+== Chi tiết đơn hoàn tất ==
+U -> C : GET /orders/{id}
+C -> A : isManager(actor)
+C -> H : detail(actor,id)
+H -> A : get(actor)
+A --> H : user
+H -> O : get(OrderIdentifier.of(id))
+O --> H : Optional<Order>
+alt không tìm thấy hoặc chưa COMPLETED
+  H --> C : BusinessException
+  C --> U : flash error; redirect:/orders
+else đơn COMPLETED nhưng không có quyền
+  note over H,O
+    MANAGER được xem mọi đơn.
+    STAFF chỉ xem đơn chính mình lập.
+  end note
+  H --> C : AccessDeniedException
+  C --> U : 403 (Spring Security)
+else đơn COMPLETED và được phép
+  H -> R : readCompleted(order)
+  R -> P : findByOrderId(orderId)
+  P --> R : List<OrderLineSnapshot>
+  note over R,P
+    Lập map theo line_id = OrderLine.getId().
+    Đối chiếu từng dòng đơn đã lưu: productId,
+    tên, số lượng, thành tiền; SKU không rỗng,
+    đơn giá và SL > 0; thành tiền = đơn giá × SL.
+    Không thiếu, trùng, dư snapshot; không rỗng.
+    Tuyệt đối không đọc catalog hiện tại.
+  end note
+  alt snapshot thiếu hoặc không nhất quán
+    R --> H : BusinessException (lỗi dữ liệu)
+    H --> C : BusinessException
+    C --> U : flash error; redirect:/orders
+  else đủ snapshot hợp lệ
+    R --> H : List<Reader.Line> bất biến
+    H --> C : Row (lines từ snapshot)
+    C --> U : view order — SKU, tên, SL, giá, thành tiền lúc bán
+  end
+end
+note over H,R
+  FR-12 / DEC-02 / F06 (DR05), integration 5d29697.
+  Lịch sử chỉ đọc. Salespoint 10.1.0; SP11 runtime NOT RUN.
+end note
+@enduml

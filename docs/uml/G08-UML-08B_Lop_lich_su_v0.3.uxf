@@ -1,0 +1,451 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>20</x>
+      <y>20</y>
+      <w>1890</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>UML-08B v0.3 — Lớp thiết kế lịch sử đơn hàng | DR05/F06
+bg=white
+fg=black</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>30</x>
+      <y>100</y>
+      <w>370</w>
+      <h>125</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;controller&gt;&gt;
+HistoryController
+--
++history(user, model): String
++detail(id,user,model,redirect): String
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>535</x>
+      <y>100</y>
+      <w>390</w>
+      <h>145</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;service&gt;&gt;
+HistoryService
+--
++list(actor): List&lt;Row&gt;
++detail(actor,id): Row
+-row(order,detail): Row
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1060</x>
+      <y>100</y>
+      <w>410</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;service&gt;&gt;
+OrderLineSnapshotReader
+--
++readCompleted(order): List&lt;Line&gt;
+-invalid(orderId): BusinessException
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1570</x>
+      <y>100</y>
+      <w>340</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface / read-only&gt;&gt;
+OrderLineSnapshotRepository
+--
++findByOrderId(orderId): List
+  &lt;OrderLineSnapshot&gt;
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>30</x>
+      <y>365</y>
+      <w>370</w>
+      <h>115</h>
+    </coordinates>
+    <panel_attributes>Accounts
+--
++get(actor)
++isManager(actor): boolean
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>535</x>
+      <y>365</y>
+      <w>390</w>
+      <h>135</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
+OrderManagement&lt;Order&gt;
+--
++findBy(status)
++findBy(user)
++get(id)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>535</x>
+      <y>650</y>
+      <w>390</w>
+      <h>185</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
+Order
+--
++getId()
++isCompleted()
++getUserAccountIdentifier()
++getDateCreated()
++getTotal()
++getOrderLines()
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1060</x>
+      <y>650</y>
+      <w>410</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
+OrderLine
+--
++getId()
++getProductIdentifier()
++getProductName()
++getQuantity()
++getPrice()
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1570</x>
+      <y>560</y>
+      <w>340</w>
+      <h>245</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;entity / immutable&gt;&gt;
+OrderLineSnapshot
+--
+-lineId: String {PK}
+-orderId: String {indexed}
+-productId: String
+-sku: String
+-name: String
+-unitPrice: long
+-quantity: long
+-subtotal: long
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>30</x>
+      <y>650</y>
+      <w>370</w>
+      <h>115</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+HistoryService.Row
+--
+id, seller, date: String
+total: long
+lines: List&lt;HistoryService.Line&gt;
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>30</x>
+      <y>870</y>
+      <w>370</w>
+      <h>105</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+HistoryService.Line
+--
+productId, sku, name: String
+quantity, unitPrice, subtotal: long
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1060</x>
+      <y>365</y>
+      <w>410</w>
+      <h>105</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+OrderLineSnapshotReader.Line
+--
+lineId, productId, sku, name: String
+unitPrice, quantity, subtotal: long
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>385</x>
+      <y>138</y>
+      <w>165</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>15;22;150;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>200</x>
+      <y>203</y>
+      <w>30</w>
+      <h>184</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>15;22;15;162</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>385</x>
+      <y>183</y>
+      <w>165</w>
+      <h>229</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>150;22;80;22;80;207;15;207</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>715</x>
+      <y>223</y>
+      <w>30</w>
+      <h>164</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>15;22;15;142</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>910</x>
+      <y>138</y>
+      <w>165</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>15;22;150;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1455</x>
+      <y>138</y>
+      <w>130</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>15;22;115;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1725</x>
+      <y>198</y>
+      <w>30</w>
+      <h>384</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;22;15;362</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>715</x>
+      <y>478</y>
+      <w>30</w>
+      <h>194</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;22;15;172</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1250</x>
+      <y>198</y>
+      <w>30</w>
+      <h>189</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>15;22;15;167</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>910</x>
+      <y>198</y>
+      <w>185</w>
+      <h>514</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>170;22;75;22;75;492;15;492</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>910</x>
+      <y>723</y>
+      <w>165</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1 / 0..*</panel_attributes>
+    <additional_attributes>15;22;150;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1455</x>
+      <y>723</y>
+      <w>130</w>
+      <h>44</h>
+    </coordinates>
+    <panel_attributes>lt=..
+line_id</panel_attributes>
+    <additional_attributes>15;22;115;22</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>385</x>
+      <y>213</y>
+      <w>165</w>
+      <h>499</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>150;22;125;22;125;477;15;477</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>200</x>
+      <y>743</y>
+      <w>30</w>
+      <h>149</h>
+    </coordinates>
+    <panel_attributes>lt=-
+1 / 0..*</panel_attributes>
+    <additional_attributes>15;22;15;127</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>30</x>
+      <y>260</y>
+      <w>370</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>Controller: AccessDenied → 403.
+BusinessException khi detail → flash error,
+redirect:/orders.
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>535</x>
+      <y>535</y>
+      <w>390</w>
+      <h>85</h>
+    </coordinates>
+    <panel_attributes>list: COMPLETED, lines rỗng.
+detail: MANAGER hoặc STAFF đúng chủ đơn
+trước khi gọi readCompleted(order).
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>1060</x>
+      <y>260</y>
+      <w>410</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>Reader trả DTO bất biến; read-only.
+Không đọc catalog; sai snapshot → lỗi dữ liệu.
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>1050</x>
+      <y>860</y>
+      <w>860</w>
+      <h>115</h>
+    </coordinates>
+    <panel_attributes>OrderLine.getPrice() = thành tiền dòng (VND).
+Liên hệ logic theo line_id; không phải mapping JPA.
+Mỗi dòng COMPLETED hợp lệ phải có đúng 1 snapshot (0 = thiếu/legacy).
+Kiểm tra đầy đủ line_id, productId, tên, SL, thành tiền, SKU và đơn giá.
+Bảng order_line_snapshot, không cập nhật từ lịch sử.
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>20</x>
+      <y>1010</y>
+      <w>1890</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>Baseline 5d29697 | Salespoint 10.1.0 | SP11 runtime NOT RUN | Không thay đổi code hoặc database
+bg=white
+fg=black</panel_attributes>
+    <additional_attributes />
+  </element>
+</diagram>
