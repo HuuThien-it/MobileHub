@@ -1,0 +1,64 @@
+name: Isolated MySQL 8 DR05 QA
+on:
+  push:
+    branches: ['qa/thien-mysql-dr05-20270102']
+permissions:
+  contents: read
+jobs:
+  isolated:
+    name: MySQL 8 / ${{ matrix.test }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [regression, manual, hibernate]
+    services:
+      mysql:
+        image: mysql:8.0.46
+        env:
+          MYSQL_ROOT_PASSWORD: isolated-root-fixture-only
+          MYSQL_DATABASE: mobilehub_mysql_qa
+          MYSQL_USER: mobilehub_qa
+          MYSQL_PASSWORD: mobilehub-qa-fixture-only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      MOBILEHUB_MYSQL_QA: 'true'
+      QA_MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Assert immutable production source
+        run: |
+          git merge-base --is-ancestor ad39e7ebd6d8ab49ee10a5eae26034c59f531fea HEAD
+          git diff --exit-code ad39e7ebd6d8ab49ee10a5eae26034c59f531fea HEAD -- src/main pom.xml database
+          git rev-parse HEAD
+          mysql --version
+      - name: Run unchanged regression plus concurrency stress
+        if: matrix.test == 'regression'
+        run: bash qa/mysql/run-regression.sh
+      - name: Upgrade synthetic legacy database
+        if: matrix.test != 'regression'
+        run: bash qa/mysql/run-migration.sh "${{ matrix.test }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mysql-qa-${{ matrix.test }}
+          path: |
+            qa-evidence/
+            target/surefire-reports/
+          retention-days: 7
+          if-no-files-found: warn
