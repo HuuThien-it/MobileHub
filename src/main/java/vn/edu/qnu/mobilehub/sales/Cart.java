@@ -10,6 +10,8 @@ public class Cart {
     public static final int MAX_QUANTITY_PER_PRODUCT = 1_000_000;
     private final String id = UUID.randomUUID().toString();
     private long revision;
+    // The last server-issued quote belongs to this session cart, not to a browser tab.
+    private CartService.Quote issuedQuote;
     private final Map<String,Integer> items = new LinkedHashMap<>();
 
     public record State(String id, long revision, Map<String,Integer> items) {
@@ -23,15 +25,20 @@ public class Cart {
             throw new BusinessException("Số lượng phải từ 1 đến 1.000.000.");
         if (!java.util.Objects.equals(items.get(id), quantity)) {
             items.put(id, quantity);
-            revision++;
+            changed();
         }
     }
     public synchronized void remove(String id) {
-        if (items.remove(id) != null) revision++;
+        if (items.remove(id) != null) changed();
     }
     public synchronized void clear() {
-        if (!items.isEmpty()) { items.clear(); revision++; }
+        if (!items.isEmpty()) { items.clear(); changed(); }
     }
+    private void changed() { revision++; issuedQuote=null; }
+    synchronized CartService.Quote issuedQuote() { return issuedQuote; }
+    synchronized void rememberQuote(CartService.Quote quote) { issuedQuote=quote; }
+    /** An observed catalog/context change invalidates the previous revision even if quantities did not change. */
+    synchronized void invalidateIssuedQuote() { if (issuedQuote!=null) changed(); }
     /** Chỉ gọi sau khi transaction sale đã commit. */
     public synchronized boolean clearIfRevision(String expectedId, long expectedRevision) {
         if (!id.equals(expectedId) || revision != expectedRevision) return false;

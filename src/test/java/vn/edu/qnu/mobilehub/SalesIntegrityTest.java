@@ -329,6 +329,110 @@ class SalesIntegrityTest {
         assertEquals(4,stock(p));assertEquals(1,saleCount());
     }
 
+    @Test void unchangedCartTwoTabsUseSameQuoteAndOnlyOneSale() throws Exception {
+        String p=product(5);var http=new MockHttpSession();Cart c=cart(staff,p,2);http.setAttribute("cart",c);
+        mvc.perform(get("/cart").session(http).with(user(staff).roles("STAFF"))).andExpect(status().isOk());
+        var first=(CartService.Quote)http.getAttribute("quote");
+        assertNotNull(first);
+        mvc.perform(get("/cart").session(http).with(user(staff).roles("STAFF"))).andExpect(status().isOk());
+        assertEquals(first,http.getAttribute("quote"));
+        // Updating the exact same quantity is not a meaningful change.
+        mvc.perform(post("/cart/change").session(http).with(user(staff).roles("STAFF")).with(csrf())
+                .param("id",p).param("quantity","2")).andExpect(redirectedUrl("/cart"));
+        mvc.perform(get("/cart").session(http).with(user(staff).roles("STAFF"))).andExpect(status().isOk());
+        assertEquals(first,http.getAttribute("quote"));
+        var sold=mvc.perform(post("/cart/checkout").session(http).with(user(staff).roles("STAFF")).with(csrf())
+                .param("requestId",first.id()).param("quoteId",first.id())).andExpect(status().is3xxRedirection()).andReturn();
+        String order=sold.getResponse().getRedirectedUrl();assertTrue(order.startsWith("/orders/"));
+        mvc.perform(post("/cart/checkout").session(http).with(user(staff).roles("STAFF")).with(csrf())
+                .param("requestId",first.id()).param("quoteId",first.id())).andExpect(redirectedUrl(order));
+        mvc.perform(post("/cart/checkout").session(http).with(user(staff).roles("STAFF")).with(csrf())
+                .param("requestId",id()).param("quoteId",first.id())).andExpect(redirectedUrl("/cart"))
+                .andExpect(flash().attributeExists("error"));
+        assertEquals(3,stock(p));assertEquals(1,saleCount());assertEquals(1,completed(staff));
+        assertTrue(c.items().isEmpty());
+        mvc.perform(get("/cart").session(http).with(user(staff).roles("STAFF"))).andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("name=\"quoteId\""))));
+        assertNull(http.getAttribute("quote"));
+    }
+
+    @Test void observedCatalogChangesAdvanceRevisionAndOldQuoteCannotBecomeValidAgain(){
+        String p=product(5);Cart c=cart(staff,p,1);var first=quote(staff,c);
+        assertEquals(first,quote(staff,c));
+        products.update(manager,p,"Renamed",130000,"Test",12);
+        var second=quote(staff,c);
+        assertNotEquals(first.id(),second.id());assertTrue(second.revision()>first.revision());
+        assertEquals(130000,second.total());assertEquals(second,quote(staff,c));
+        // Restoring price and name must not resurrect a previously invalidated quote.
+        products.update(manager,p,"Original phone",125000,"Test",12);
+        var third=quote(staff,c);assertNotEquals(first.id(),third.id());assertTrue(third.revision()>second.revision());
+        assertThrows(BusinessException.class,()->confirm(staff,id(),c,first));
+        assertThrows(BusinessException.class,()->confirm(staff,id(),c,second));
+        carts.change(staff,c,p,2,false);var fourth=quote(staff,c);
+        assertNotEquals(third.id(),fourth.id());assertTrue(fourth.revision()>third.revision());
+        assertEquals(250000,fourth.total());assertThrows(BusinessException.class,()->confirm(staff,id(),c,third));
+        assertEquals(5,stock(p));assertEquals(0,saleCount());
+    }
+
+    @Test void emptyCartIssuesNoQuoteAndSameContentsAfterRemovalGetNewIdentity() throws Exception {
+        Cart c=new Cart();assertNull(quote(staff,c));
+        var http=new MockHttpSession();http.setAttribute("cart",c);
+        mvc.perform(get("/cart").session(http).with(user(staff).roles("STAFF"))).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Giỏ hàng đang trống")))
+                .andExpect(content().string(not(containsString("name=\"quoteId\""))));
+        assertNull(http.getAttribute("quote"));
+        String p=product(4);carts.change(staff,c,p,1,true);var first=quote(staff,c);
+        c.remove(p);assertNull(quote(staff,c));carts.change(staff,c,p,1,true);var second=quote(staff,c);
+        assertNotEquals(first.id(),second.id());assertTrue(second.revision()>first.revision());
+        assertThrows(BusinessException.class,()->confirm(staff,id(),c,first));assertEquals(4,stock(p));
+    }
+
+    @Test void quoteCacheCannotCrossActorOrSession(){
+        String p=product(3);Cart c=cart(staff,p,1);var first=quote(staff,c);
+        var newSession=carts.quote(staff,"another-session",c);
+        assertNotEquals(first.id(),newSession.id());assertTrue(newSession.revision()>first.revision());
+        var newActor=carts.quote(other,"another-session",c);
+        assertNotEquals(newSession.id(),newActor.id());assertNotEquals(newSession.actorId(),newActor.actorId());
+        assertTrue(newActor.revision()>newSession.revision());
+        assertThrows(BusinessException.class,()->confirm(staff,id(),c,first));
+        assertEquals(3,stock(p));assertEquals(0,saleCount());
+    }
+
+    @Test void receiptHistoryShowsOriginalResultAndReplayClearlyAfterReload() throws Exception {
+        String p=product(5),key=id();
+        var http=new MockHttpSession();
+        mvc.perform(post("/manage/inventory/replenish").session(http).with(user(manager).roles("MANAGER")).with(csrf())
+                .param("id",p).param("requestId",key).param("quantity","3"))
+                .andExpect(redirectedUrl("/inventory")).andExpect(flash().attribute("success",containsString("Nhập hàng thành công")));
+        String receiptId=jdbc.queryForObject("select id from stock_receipt where request_id=?",String.class,key);
+        receipts.replenish(manager,id(),p,2);assertEquals(10,stock(p));
+        mvc.perform(post("/manage/inventory/replenish").session(http).with(user(manager).roles("MANAGER")).with(csrf())
+                .param("id",p).param("requestId",key).param("quantity","3"))
+                .andExpect(redirectedUrl("/inventory"))
+                .andExpect(flash().attribute("success",containsString("Đã xác minh phiếu nhập cũ; không nhập thêm")))
+                .andExpect(flash().attribute("success",containsString("Tồn sau phiếu: 8")))
+                .andExpect(flash().attribute("success",containsString(receiptId)));
+        assertEquals(10,stock(p));assertEquals(1,jdbc.queryForObject("select count(*) from stock_receipt where request_id=?",Long.class,key));
+        String legacy=id();jdbc.update("insert into stock_receipt (id,actor,product_id,sku,quantity,received_at) values (?,?,?,?,?,CURRENT_TIMESTAMP)",
+                legacy,manager,p,"LEGACY",1);
+        String page=mvc.perform(get("/inventory").session(http).with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk()).andExpect(content().string(containsString("Tồn ngay sau phiếu")))
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        String row=receiptRow(page,receiptId), legacyRow=receiptRow(page,legacy);
+        assertTrue(row.contains("inv-receipt-result") && row.contains(">8</span>"),row);
+        assertTrue(legacyRow.contains("Chưa có dữ liệu"),legacyRow);
+        assertFalse(legacyRow.contains(">10</span>"));
+        mvc.perform(get("/inventory").with(user(staff).roles("STAFF"))).andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("Tồn ngay sau phiếu"))));
+    }
+
+    private String receiptRow(String page,String receiptId){
+        // A replay flash can mention the same receipt ID before the history table.
+        var rows=java.util.regex.Pattern.compile("<tr\\b[^>]*>.*?</tr>",java.util.regex.Pattern.DOTALL).matcher(page);
+        while(rows.find()) if(rows.group().contains(receiptId) && rows.group().contains("inv-receipt-result")) return rows.group();
+        fail("Receipt history row not rendered: "+receiptId);return "";
+    }
+
     @Test void permissionsAreEnforcedAtServiceAndHttpBoundary() throws Exception{
         String p=product(3);Cart c=cart(staff,p,1);var q=quote(staff,c);
         assertThrows(AccessDeniedException.class,()->carts.change(manager,c,p,1,true));

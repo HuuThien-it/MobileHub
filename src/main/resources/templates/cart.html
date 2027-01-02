@@ -27,7 +27,7 @@
                     </thead>
                     <tbody role="rowgroup">
                         <tr role="row" th:each="p:${quote.lines}">
-                            <td role="cell" class="mh-cart-name" th:text="${p.name}"></td>
+                            <td role="cell" class="mh-cart-name"><strong th:text="${p.name}"></strong><small class="mh-cart-sku" th:text="|SKU: ${p.sku}|"></small></td>
                             <td role="cell" class="mh-cart-price">
                                 <span class="mh-mobile-label" aria-hidden="true">Đơn giá</span>
                                 <span th:text="${#numbers.formatInteger(p.unitPrice,1,'POINT')+' đ'}"></span>
