@@ -1,25 +1,139 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <diagram program="umlet" version="15.1">
   <zoom_level>10</zoom_level>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>20</x>
-      <y>12</y>
-      <w>1162</w>
-      <h>45</h>
+      <x>12</x>
+      <y>10</y>
+      <w>969</w>
+      <h>42</h>
     </coordinates>
-    <panel_attributes>UML-08D – Thiết kế giỏ hàng
+    <panel_attributes>UML-08D – Thiết kế giỏ và báo giá phía máy chủ
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>565</x>
+      <y>152</y>
+      <w>28</w>
+      <h>92</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;14;33;14;50;14;74</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>265</x>
+      <y>152</y>
+      <w>257</w>
+      <h>240</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>243;18;200;45;154;74;154;74;154;74;82;150;14;222</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>637</x>
+      <y>152</y>
+      <w>217</w>
+      <h>468</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;57;45;102;74;102;74;102;74;203;222;203;222;203;222;203;355;203;450</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>347</x>
+      <y>300</y>
+      <w>154</w>
+      <h>97</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>140;18;104;35;62;56;14;79</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>485</x>
+      <y>300</y>
+      <w>83</w>
+      <h>132</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>69;18;53;45;34;79;14;114</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>591</x>
+      <y>300</y>
+      <w>89</w>
+      <h>142</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;31;48;54;87;75;124</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>666</x>
+      <y>300</y>
+      <w>180</w>
+      <h>320</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;74;45;139;74;139;74;139;74;155;207;166;302</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>347</x>
+      <y>520</y>
+      <w>388</w>
+      <h>134</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=0..1</panel_attributes>
+    <additional_attributes>14;18;24;23;31;26;31;26;31;26;229;78;374;116</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>184</x>
+      <y>528</y>
+      <w>28</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;14;41;14;65;14;94</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>826</x>
+      <y>716</y>
+      <w>28</w>
+      <h>92</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m1=1
+m2=1..*</panel_attributes>
+    <additional_attributes>14;18;14;33;14;50;14;74</additional_attributes>
+  </element>
+  <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>554</x>
-      <y>80</y>
-      <w>364</w>
-      <h>102</h>
+      <x>452</x>
+      <y>78</y>
+      <w>255</w>
+      <h>92</h>
     </coordinates>
     <panel_attributes>SalesController
 --
@@ -30,152 +144,120 @@ change(), remove(), checkout()</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>581</x>
-      <y>257</y>
-      <w>309</w>
-      <h>102</h>
+      <x>436</x>
+      <y>226</y>
+      <w>286</w>
+      <h>92</h>
     </coordinates>
     <panel_attributes>CartService
 --
-change(cart, id, qty, add)
-quote(cart): Quote</panel_attributes>
+change(actor, cart, id, qty, add)
+quote(actor, sessionId, cart): Quote</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>25</x>
-      <y>450</y>
-      <w>493</w>
-      <h>124</h>
+      <x>35</x>
+      <y>374</y>
+      <w>326</w>
+      <h>172</h>
     </coordinates>
     <panel_attributes>Cart
 --
-MAX_QUANTITY_PER_PRODUCT = 1000000
-items: Map&lt;String, Integer&gt;
-items(), put(), remove(), clear()</panel_attributes>
+id: String
+revision: long
+items: Map&lt;String,Integer&gt;
+issuedQuote: Quote
+state(), put(), remove(), clear()
+invalidateIssuedQuote(), clearIfRevision()</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>578</x>
-      <y>472</y>
-      <w>315</w>
-      <h>80</h>
+      <x>395</x>
+      <y>414</y>
+      <w>155</w>
+      <h>92</h>
     </coordinates>
     <panel_attributes>ProductService
 --
-require(id), stock(product)</panel_attributes>
+require(id)
+stock(product)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>953</x>
-      <y>472</y>
-      <w>234</w>
-      <h>80</h>
+      <x>585</x>
+      <y>424</y>
+      <w>203</w>
+      <h>72</h>
     </coordinates>
-    <panel_attributes>CartService.Quote
+    <panel_attributes>Accounts
 --
-id, lines, total</panel_attributes>
+require(username, role)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>952</x>
-      <y>648</y>
-      <w>236</w>
-      <h>102</h>
+      <x>721</x>
+      <y>602</y>
+      <w>238</w>
+      <h>132</h>
     </coordinates>
-    <panel_attributes>CartService.Line
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+CartService.Quote
 --
-id, name, quantity
-unitPrice, subtotal</panel_attributes>
+id, actorId, sessionId, cartId
+revision, lines, total
+matchesCart(state): boolean</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>Relation</id>
+    <id>UMLClass</id>
     <coordinates>
-      <x>722</x>
-      <y>168</y>
-      <w>33</w>
-      <h>101</h>
+      <x>725</x>
+      <y>790</y>
+      <w>231</w>
+      <h>112</h>
     </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;13;32;13;53;13;73</additional_attributes>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+CartService.Line
+--
+id, sku, name
+quantity, unitPrice, subtotal</panel_attributes>
+    <additional_attributes />
   </element>
   <element>
-    <id>Relation</id>
+    <id>UMLClass</id>
     <coordinates>
-      <x>308</x>
-      <y>168</y>
-      <w>359</w>
-      <h>297</h>
+      <x>118</x>
+      <y>622</y>
+      <w>161</w>
+      <h>92</h>
     </coordinates>
-    <panel_attributes>lt=..&gt;
-HTTP session</panel_attributes>
-    <additional_attributes>311;14;229;49;134;89;134;89;134;89;63;194;13;269</additional_attributes>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+Cart.State
+--
+id, revision, items</panel_attributes>
+    <additional_attributes />
   </element>
   <element>
-    <id>Relation</id>
+    <id>UMLGeneric</id>
     <coordinates>
-      <x>796</x>
-      <y>168</y>
-      <w>292</w>
-      <h>319</h>
+      <x>12</x>
+      <y>929</y>
+      <w>969</w>
+      <h>64</h>
     </coordinates>
-    <panel_attributes>lt=..&gt;
-HTTP session</panel_attributes>
-    <additional_attributes>13;14;64;49;124;89;124;89;124;89;200;217;244;291</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>412</x>
-      <y>344</y>
-      <w>229</w>
-      <h>127</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>209;14;150;40;77;71;13;99</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>722</x>
-      <y>345</y>
-      <w>33</w>
-      <h>140</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;13;44;13;81;13;112</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>805</x>
-      <y>344</y>
-      <w>208</w>
-      <h>147</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;
-tạo</panel_attributes>
-    <additional_attributes>13;14;66;46;136;88;188;119</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1057</x>
-      <y>555</y>
-      <w>61</w>
-      <h>121</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
-m1=1
-m2=0..*</panel_attributes>
-    <additional_attributes>13;14;13;39;13;69;13;93</additional_attributes>
+    <panel_attributes>Cart thuộc HTTP session, không lưu database và không giữ chỗ tồn.
+Giỏ rỗng không có quote. Một quote bất biến: tái sử dụng khi cùng actor/session/cart/revision/snapshot.
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
   </element>
 </diagram>

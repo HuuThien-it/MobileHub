@@ -1,14 +1,14 @@
-@startuml
+@startuml G08-UML-11-P1
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
-skinparam classAttributeIconSize 0
 skinparam dpi 160
-hide empty members
 
-title UML-11 – Mô hình dữ liệu logic
+hide empty members
+skinparam classAttributeIconSize 0
 top to bottom direction
+title UML-11 – Mô hình dữ liệu logic (Salespoint 10.1 + DR05/F06)
 class "UserAccount" as U <<Salespoint>> {
   id, username, roles
 }
@@ -26,22 +26,27 @@ class "Order" as O <<Salespoint>> {
   dateCreated, status
 }
 class "OrderLine" as L <<Salespoint>> {
-  productId, productName
-  quantity
-  price (thành tiền dòng lúc bán)
-  /đơn giá = price / quantity
+  lineId, productId, productName
+  quantity, price (subtotal)
 }
-class "ChargeLine" as C <<Salespoint>> {
-  amount = 0 VND
+class "OrderLineSnapshot" as Snap <<immutable>> {
+  lineId (PK), orderId, productId
+  sku, name, unitPrice
+  quantity, subtotal
+}
+class "ChargeLine" as Ch <<Salespoint>> {
+  amount = 0 VND (bán mới)
 }
 class "StockReceipt" as R {
-  id, productId, sku, actor
+  id (PK), requestId, actorId
+  productId, sku, actor
   quantity, receivedAt
+  resultingQuantity (legacy nullable)
 }
 class "SaleRequest" as S {
-  id, actor, requestId, orderId
-  quoteFingerprint
-  unique(actor, requestId)
+  id (PK), actor, actorId, requestId
+  orderId, quoteId, quoteFingerprint
+  sessionFingerprint, cartId, cartRevision
 }
 class "StoreMutex" as K {
   id = 1
@@ -50,10 +55,16 @@ M --|> P
 P "1" -- "1" I
 U "1" -- "0..*" O
 O "1" *-- "1..*" L
-L "0..*" -- "1" P : tham chiếu ID
-O "1" *-- "1" C
+O "1" *-- "0..*" Ch
+L "1" -- "0..1" Snap
+O "1" -- "0..*" Snap
 R "0..*" -- "1" M
-U "1" -- "0..*" R : actor
-U "1" -- "0..*" S : actor
-S "1" -- "1" O : mã đơn
+U "1" -- "0..*" R
+U "1" -- "0..*" S
+S "0..1" -- "1" O
+legend bottom
+Đơn mới COMPLETED: đúng 1 snapshot mỗi OrderLine (legacy có thể thiếu); snapshot không tra Catalog.
+Unique SaleRequest: (actorId, requestId), quoteId; StockReceipt: (actorId, requestId).
+actorId/binding và tồn sau phiếu null ở legacy: không suy diễn. Quan hệ logic, không khẳng định mọi FK vật lý.
+endlegend
 @enduml

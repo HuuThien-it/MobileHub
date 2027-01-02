@@ -1,64 +1,124 @@
-@startuml
+@startuml G08-UML-08E-P1
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
-skinparam classAttributeIconSize 0
 skinparam dpi 160
-hide empty members
 
-title UML-08E – Thiết kế xác nhận bán
+hide empty members
+skinparam classAttributeIconSize 0
 top to bottom direction
+title UML-08E.1 – Thiết kế điều phối xác nhận bán
 class "SalesController" as V {
   checkout()
+  afterCommit()
+}
+class "SalesController.Pending" as Pend <<record>> {
+  requestId, quoteId
+  quote, simulateFailure
 }
 class "CheckoutService" as S {
-  confirm(actor, requestId, quote, failure)
+  confirm(actor, sessionId, requestId, quoteId, cart, quote, failure)
+  recover(actor, sessionId, requestId, quoteId, quote, failure)
 }
 class "Accounts" as A {
+  require(actor, STAFF)
 }
 class "StoreLock" as K {
+  acquire()
 }
 class "ProductService" as P {
+  require(), stock()
 }
 class "PaymentSimulation" as Pay {
   accept(failure)
 }
-class "SaleRequest" as R {
-  id, actor, requestId, orderId
-  quoteFingerprint
-  getOrderId(), matches(fingerprint)
+class "CartService.Quote" as Q {
+  id, actorId, sessionId, cartId
+  revision, lines, total
 }
 class "QuoteFingerprint" as F {
   of(quote): String
 }
-class "CartService.Quote" as Q {
-  id, lines, total
+class "SaleRequest" as R {
+  id, actor, actorId, requestId, orderId
+  quoteId, quoteFingerprint
+  sessionFingerprint, cartId, cartRevision
+  hasBinding(), matches(...)
 }
 class "EntityManager" as E {
   createQuery(), persist(), flush()
 }
-class "OrderManagement" as O <<Salespoint>> {
-  save(order), payOrder(order)
-  completeOrder(order)
-}
-class "Order" as Order <<Salespoint>> {
-  getTotal(), addOrderLine()
-  addChargeLine()
-}
-class "InventoryOrderEventListener" as I <<Salespoint>> {
-}
 V ..> S
+V ..> Pend
 S ..> A
 S ..> K
 S ..> P
 S ..> Pay
-S ..> R
-S ..> F
 S ..> Q
-F ..> Q
+S ..> R
 S ..> E
+R ..> F
+F ..> Q
+legend bottom
+Pending giữ lệnh gốc trong session. Replay xác minh binding đầy đủ; quoteId chỉ tiêu thụ một lần.
+Dọn giỏ chỉ sau commit cho newSale và đúng cartId/revision.
+endlegend
+@enduml
+@startuml G08-UML-08E-P2
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 160
+
+hide empty members
+skinparam classAttributeIconSize 0
+top to bottom direction
+title UML-08E.2 – Thiết kế đơn, tồn và snapshot F06
+class "CheckoutService" as S {
+  confirm(...): Result
+  recover(...): Optional<Result>
+}
+class "OrderManagement" as O <<Salespoint>> {
+  save(), payOrder(), completeOrder()
+}
+class "Order" as Ord <<Salespoint>> {
+  getTotal(), addOrderLine()
+  addChargeLine()
+}
+class "InventoryOrderEventListener" as I <<Salespoint>> {
+  OrderCompleted
+}
+class "OrderLineSnapshotWriter" as W <<MANDATORY TX>> {
+  insertAll(snapshots)
+}
+class "OrderLineSnapshotReader" as R {
+  readCompleted(order): List<Line>
+}
+class "EntityManager" as E {
+  persist(), flush()
+}
+class "OrderLineSnapshotRepository" as Repo <<read only>> {
+  findByOrderId(orderId)
+}
+class "OrderLineSnapshot" as Snap <<immutable>> {
+  lineId, orderId, productId
+  sku, name, unitPrice
+  quantity, subtotal
+}
 S ..> O
-O -- Order : quản lý
-O ..> I : OrderCompleted
+S ..> W
+S ..> R
+O -- Ord
+O ..> I
+W ..> E
+W ..> Snap
+R ..> Repo
+Repo ..> Snap
+R ..> Ord
+legend bottom
+Writer insert-only và cùng TX bán. OrderCompleted là đường xuất kho duy nhất.
+Reader kiểm coverage, so dữ liệu dòng đơn, không đọc catalog; thiếu snapshot thì fail closed.
+endlegend
 @enduml

@@ -1,55 +1,79 @@
-@startuml
+@startuml G08-UML-06-P1
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
-skinparam classAttributeIconSize 0
 skinparam dpi 160
-hide empty members
 
 hide footbox
-skinparam responseMessageBelowArrow true
-title UML-06 – Nhập hàng (UC-05)
+title UML-06.1 – Thiết kế xem tồn kho (UC-04)
+actor "QL / Nhân viên" as U
+boundary "InventoryController" as V
+control "Accounts" as A
+control "ProductService" as P
+entity "UniqueInventory" as I
+control "InventoryService" as S
+U -> V : GET /inventory
+V -> A : isManager(actor)
+V -> P : search("", manager)
+P -> I : Đọc tồn hiện tại của sản phẩm
+P --> V : Hàng đúng quyền; tồn 0 hoặc thiếu dữ liệu
+alt MANAGER
+V -> S : receipts(actor)
+S --> V : Phiếu, resultingQuantity hoặc chưa có dữ liệu
+V --> U : Tất cả hàng và lịch sử nhập
+else STAFF
+V --> U : Chỉ hàng active; không có form nhập
+end
+@enduml
+@startuml G08-UML-06-P2
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 160
+
+hide footbox
+title UML-06.2 – Thiết kế nhập hàng và replay (UC-05)
 actor "Quản lý" as M
 boundary "InventoryController" as V
 control "InventoryService" as S
+entity "EntityManager" as R
 control "ProductService" as P
 entity "UniqueInventoryItem" as T
 entity "UniqueInventory" as I
-entity "EntityManager" as R
-M -> V : Chọn sản phẩm, số lượng
-V -> V : Đọc số nguyên
-alt Không phải số nguyên
-V --> M : Báo lỗi, không gọi service
-else Đọc thành công
-V -> S : replenish(actor, requestId, id, qty)
-S -> S : Kiểm quyền MANAGER; khóa DB
-alt UUID hoặc số lượng không hợp lệ
-S --> V : Báo lỗi; tồn không đổi
-else UUID và số lượng hợp lệ
-S -> R : find(StockReceipt, requestId)
-S -> P : require(id); stock(product)
-alt Mã đã sử dụng
-alt Trùng người, sản phẩm và lượng
-S --> V : Tồn hiện tại; không nhập lại
-else Nội dung khác
-S --> V : Từ chối yêu cầu
+M -> V : POST replenish(id, requestId, quantity)
+alt Pending khác nội dung hoặc sai kiểu lượng
+V --> M : Từ chối / yêu cầu xác minh lệnh cũ
+else Lệnh được xử lý
+V -> S : replenishReceiptResult(actor, requestId, id, qty)
+S -> S : Kiểm MANAGER, UUID, lượng; StoreLock.acquire()
+S -> R : Tra StockReceipt theo actorId + requestId (legacy tương thích)
+alt Tồn tại phiếu
+alt Cùng hàng/lượng và resultingQuantity khác null
+S --> V : ReceiptResult(phiếu cũ, true)
+else Xung đột hoặc thiếu tồn sau phiếu
+S --> V : BusinessException; fail closed
 end
 else Mã mới
-alt Sản phẩm ngừng bán / dữ liệu sai
-S --> V : Thông báo lỗi
+S -> P : require(id), stock(product)
+alt Ngừng bán, thiếu tồn hoặc tồn âm
+S --> V : BusinessException
 else Hợp lệ
+group Trong cùng transaction
 S -> T : increaseQuantity(qty)
 S -> I : save(item)
-S -> R : persist(StockReceipt)
-alt Commit thành công
-S --> V : Tồn mới
-V --> M : Mã phiếu + tồn mới
-else Lỗi giao dịch
-S --> V : Rollback phiếu và tồn
+S -> R : persist(StockReceipt với resultingQuantity); flush()
+end
+S --> V : ReceiptResult(phiếu mới, false) sau commit
 end
 end
-end
+alt Kết quả đã commit
+V --> M : Phân biệt nhập mới / xác minh cũ; tồn sau phiếu
+else BusinessException
+V --> M : Báo lỗi; không nhập tiếp
+else Persistence/transaction exception
+V --> M : Giữ PendingReceipt; gửi lại cùng mã và nội dung
 end
 end
 @enduml

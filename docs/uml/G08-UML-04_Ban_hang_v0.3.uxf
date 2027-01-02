@@ -1,125 +1,138 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <diagram program="umlet" version="15.1">
   <zoom_level>10</zoom_level>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>20</x>
+      <x>15</x>
       <y>10</y>
-      <w>1880</w>
-      <h>45</h>
+      <w>1080</w>
+      <h>42</h>
     </coordinates>
-    <panel_attributes>UML-04 – Bán hàng (UC-06, UC-07)
+    <panel_attributes>UML-04.1 – Thiết kế giỏ và báo giá (UC-06)
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>224</y>
+      <w>1100</w>
+      <h>739</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1086;18;1086;721;14;721;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>22</x>
-      <y>1883</y>
-      <w>1885</w>
-      <h>2133</h>
+      <x>19</x>
+      <y>242</y>
+      <w>296</w>
+      <h>28</h>
     </coordinates>
-    <panel_attributes>alt [UUID không hợp lệ]
+    <panel_attributes>alt [Thêm hoặc sửa, số lượng nguyên]
 valign=top
 halign=left
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>998</y>
+      <w>1100</w>
+      <h>976</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1086;18;1086;958;14;958;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>37</x>
-      <y>2171</y>
-      <w>1855</w>
-      <h>1773</h>
+      <x>19</x>
+      <y>1016</y>
+      <w>379</w>
+      <h>28</h>
     </coordinates>
-    <panel_attributes>alt [Mã đã hoàn tất]
+    <panel_attributes>alt [Có lệnh pending hoặc quote đã bán khớp giỏ]
 valign=top
 halign=left
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>404</y>
+      <w>1070</w>
+      <h>330</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1056;18;1056;312;14;312;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>52</x>
-      <y>2891</y>
-      <w>1825</w>
-      <h>981</h>
+      <x>34</x>
+      <y>422</y>
+      <w>364</w>
+      <h>28</h>
     </coordinates>
-    <panel_attributes>alt [Không hợp lệ hoặc thất bại]
+    <panel_attributes>alt [STAFF, hàng active, đủ tồn, giới hạn hợp lệ]
 valign=top
 halign=left
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>1294</y>
+      <w>1070</w>
+      <h>653</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1056;18;1056;635;14;635;14;18</additional_attributes>
+  </element>
+  <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>67</x>
-      <y>3395</y>
-      <w>1795</w>
-      <h>405</h>
+      <x>34</x>
+      <y>1312</y>
+      <w>130</w>
+      <h>28</h>
     </coordinates>
-    <panel_attributes>alt [Commit thành công]
+    <panel_attributes>alt [Giỏ rỗng]
 valign=top
 halign=left
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLGeneric</id>
+    <id>Relation</id>
     <coordinates>
-      <x>52</x>
-      <y>2315</y>
-      <w>1825</w>
-      <h>333</h>
+      <x>35</x>
+      <y>1503</y>
+      <w>1040</w>
+      <h>417</h>
     </coordinates>
-    <panel_attributes>alt [Cùng nội dung hoặc gửi lại mã cũ]
-valign=top
-halign=left
-bg=white</panel_attributes>
-    <additional_attributes />
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1026;18;1026;399;14;399;14;18</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>22</x>
-      <y>155</y>
-      <w>1885</w>
-      <h>1269</h>
+      <x>49</x>
+      <y>1521</y>
+      <w>209</w>
+      <h>28</h>
     </coordinates>
-    <panel_attributes>alt [Thêm / cập nhật]
-valign=top
-halign=left
-bg=white</panel_attributes>
-    <additional_attributes />
-  </element>
-  <element>
-    <id>UMLGeneric</id>
-    <coordinates>
-      <x>37</x>
-      <y>299</y>
-      <w>1855</w>
-      <h>837</h>
-    </coordinates>
-    <panel_attributes>alt [Số lượng là số nguyên]
-valign=top
-halign=left
-bg=white</panel_attributes>
-    <additional_attributes />
-  </element>
-  <element>
-    <id>UMLGeneric</id>
-    <coordinates>
-      <x>52</x>
-      <y>515</y>
-      <w>1825</w>
-      <h>405</h>
-    </coordinates>
-    <panel_attributes>alt [Hợp lệ: ≤ 1.000.000 mỗi SKU, ≤ 100 dòng]
+    <panel_attributes>alt [Dữ liệu không hợp lệ]
 valign=top
 halign=left
 bg=white</panel_attributes>
@@ -128,10 +141,10 @@ bg=white</panel_attributes>
   <element>
     <id>UMLActor</id>
     <coordinates>
-      <x>75</x>
-      <y>60</y>
-      <w>190</w>
-      <h>87</h>
+      <x>18</x>
+      <y>70</y>
+      <w>155</w>
+      <h>65</h>
     </coordinates>
     <panel_attributes>Nhân viên</panel_attributes>
     <additional_attributes />
@@ -139,21 +152,21 @@ bg=white</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>157</x>
-      <y>133</y>
-      <w>33</w>
-      <h>4028</h>
+      <x>81</x>
+      <y>117</y>
+      <w>28</w>
+      <h>1887</h>
     </coordinates>
     <panel_attributes>lt=..</panel_attributes>
-    <additional_attributes>13;14;13;4000</additional_attributes>
+    <additional_attributes>14;18;14;1869</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>300</x>
-      <y>85</y>
-      <w>200</w>
-      <h>57</h>
+      <x>248</x>
+      <y>70</y>
+      <w>155</w>
+      <h>65</h>
     </coordinates>
     <panel_attributes>&lt;&lt;boundary&gt;&gt;
 SalesController</panel_attributes>
@@ -162,21 +175,21 @@ SalesController</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>387</x>
-      <y>133</y>
-      <w>33</w>
-      <h>4028</h>
+      <x>311</x>
+      <y>117</y>
+      <w>28</w>
+      <h>1887</h>
     </coordinates>
     <panel_attributes>lt=..</panel_attributes>
-    <additional_attributes>13;14;13;4000</additional_attributes>
+    <additional_attributes>14;18;14;1869</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>530</x>
-      <y>85</y>
-      <w>200</w>
-      <h>57</h>
+      <x>478</x>
+      <y>70</y>
+      <w>155</w>
+      <h>65</h>
     </coordinates>
     <panel_attributes>&lt;&lt;control&gt;&gt;
 CartService</panel_attributes>
@@ -185,44 +198,44 @@ CartService</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>617</x>
-      <y>133</y>
-      <w>33</w>
-      <h>4028</h>
+      <x>541</x>
+      <y>117</y>
+      <w>28</w>
+      <h>1887</h>
     </coordinates>
     <panel_attributes>lt=..</panel_attributes>
-    <additional_attributes>13;14;13;4000</additional_attributes>
+    <additional_attributes>14;18;14;1869</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>760</x>
-      <y>85</y>
-      <w>200</w>
-      <h>57</h>
+      <x>708</x>
+      <y>70</y>
+      <w>155</w>
+      <h>65</h>
     </coordinates>
-    <panel_attributes>&lt;&lt;control&gt;&gt;
-CheckoutService</panel_attributes>
+    <panel_attributes>&lt;&lt;entity&gt;&gt;
+Cart</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>847</x>
-      <y>133</y>
-      <w>33</w>
-      <h>4028</h>
+      <x>771</x>
+      <y>117</y>
+      <w>28</w>
+      <h>1887</h>
     </coordinates>
     <panel_attributes>lt=..</panel_attributes>
-    <additional_attributes>13;14;13;4000</additional_attributes>
+    <additional_attributes>14;18;14;1869</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>990</x>
-      <y>85</y>
-      <w>200</w>
-      <h>57</h>
+      <x>938</x>
+      <y>70</y>
+      <w>155</w>
+      <h>65</h>
     </coordinates>
     <panel_attributes>&lt;&lt;control&gt;&gt;
 ProductService</panel_attributes>
@@ -231,21 +244,1078 @@ ProductService</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1077</x>
-      <y>133</y>
-      <w>33</w>
-      <h>4028</h>
+      <x>1001</x>
+      <y>117</y>
+      <w>28</w>
+      <h>1887</h>
     </coordinates>
     <panel_attributes>lt=..</panel_attributes>
-    <additional_attributes>13;14;13;4000</additional_attributes>
+    <additional_attributes>14;18;14;1869</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>595</y>
+      <w>1070</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Không hợp lệ]</panel_attributes>
+    <additional_attributes>14;28;1056;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>723</y>
+      <w>1100</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Xóa dòng]</panel_attributes>
+    <additional_attributes>14;28;1086;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>824</y>
+      <w>1100</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Số lượng không nguyên]</panel_attributes>
+    <additional_attributes>14;28;1086;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>1132</y>
+      <w>1100</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Giỏ bình thường]</panel_attributes>
+    <additional_attributes>14;28;1086;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>1413</y>
+      <w>1070</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Giỏ có dòng]</panel_attributes>
+    <additional_attributes>14;28;1056;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>1694</y>
+      <w>1040</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Dữ liệu hợp lệ]</panel_attributes>
+    <additional_attributes>14;28;1026;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>179</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+POST /cart/change hoặc
+/remove</panel_attributes>
+    <additional_attributes>14;50;244;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>302</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+change(actor, cart, id, qty,
+add)</panel_attributes>
+    <additional_attributes>14;50;244;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>381</y>
+      <w>488</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+require(id), stock(product)</panel_attributes>
+    <additional_attributes>14;28;474;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>482</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+put(id, qty); đổi revision
+nếu khác</panel_attributes>
+    <additional_attributes>14;50;244;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>561</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Cập nhật giỏ</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>662</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+BusinessException; giữ giỏ</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>790</y>
+      <w>488</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+remove(id); đổi revision nếu có dòng</panel_attributes>
+    <additional_attributes>14;28;474;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>891</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Báo lỗi; giữ giỏ</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>975</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+GET /cart</panel_attributes>
+    <additional_attributes>14;28;244;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>1076</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Hiển thị trạng thái xác minh
+/ đã bán</panel_attributes>
+    <additional_attributes>244;50;14;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>1192</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+quote(actor, sessionId,
+cart)</panel_attributes>
+    <additional_attributes>14;50;244;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>1271</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+state(), issuedQuote()</panel_attributes>
+    <additional_attributes>14;28;244;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>1379</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+null; không phát quoteId</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>1480</y>
+      <w>488</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Lấy SKU, tên, giá, active</panel_attributes>
+    <additional_attributes>14;28;474;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>1588</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+invalidateIssuedQuote()</panel_attributes>
+    <additional_attributes>14;28;244;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>1638</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Báo lỗi / loại hàng ngừng
+bán</panel_attributes>
+    <additional_attributes>244;50;14;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>1754</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+So binding, revision, lines,
+total</panel_attributes>
+    <additional_attributes>14;50;244;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>1826</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Quote cũ nếu khớp; khác thì
+lưu quote mới</panel_attributes>
+    <additional_attributes>244;50;14;50</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>15</x>
+      <y>2071</y>
+      <w>1770</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>UML-04.2 – Thiết kế checkout, binding và replay (UC-07)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>2305</y>
+      <w>1790</w>
+      <h>1516</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1776;18;1776;1498;14;1498;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>19</x>
+      <y>2323</y>
+      <w>299</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>alt [Có pending với mã/nội dung khác]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>2693</y>
+      <w>1760</w>
+      <h>1101</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1746;18;1746;1083;14;1083;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>34</x>
+      <y>2711</y>
+      <w>164</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>alt [Mã đã commit]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>2950</y>
+      <w>1730</w>
+      <h>273</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1716;18;1716;255;14;255;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>49</x>
+      <y>2968</y>
+      <w>402</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>alt [Binding và snapshot hợp lệ, không mô phỏng lỗi]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>3359</y>
+      <w>1730</w>
+      <h>157</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1716;18;1716;139;14;139;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>49</x>
+      <y>3377</y>
+      <w>258</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>loop [Mỗi dòng khi quote hợp lệ]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>3494</y>
+      <w>1730</w>
+      <h>273</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1716;18;1716;255;14;255;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>49</x>
+      <y>3512</y>
+      <w>399</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>alt [Sai binding, quote đã dùng, dữ liệu hoặc tồn sai]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLActor</id>
+    <coordinates>
+      <x>18</x>
+      <y>2131</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>Nhân viên</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>2178</y>
+      <w>28</w>
+      <h>1673</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1655</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>1220</x>
-      <y>85</y>
-      <w>200</w>
-      <h>57</h>
+      <x>248</x>
+      <y>2131</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;boundary&gt;&gt;
+SalesController</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>2178</y>
+      <w>28</w>
+      <h>1673</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1655</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>478</x>
+      <y>2131</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+CheckoutService</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>2178</y>
+      <w>28</w>
+      <h>1673</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1655</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>708</x>
+      <y>2131</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;entity&gt;&gt;
+SaleRequest/DB</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>771</x>
+      <y>2178</y>
+      <w>28</w>
+      <h>1673</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1655</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>938</x>
+      <y>2131</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;entity&gt;&gt;
+Cart</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1001</x>
+      <y>2178</y>
+      <w>28</w>
+      <h>1673</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1655</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1168</x>
+      <y>2131</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+ProductService</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1231</x>
+      <y>2178</y>
+      <w>28</w>
+      <h>1673</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1655</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1398</x>
+      <y>2131</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+OrderManagement</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1461</x>
+      <y>2178</y>
+      <w>28</w>
+      <h>1673</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1655</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1628</x>
+      <y>2131</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+SnapshotReader</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1691</x>
+      <y>2178</y>
+      <w>28</w>
+      <h>1673</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1655</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>2424</y>
+      <w>1790</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Lệnh mới hoặc đúng pending]</panel_attributes>
+    <additional_attributes>14;28;1776;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>3069</y>
+      <w>1730</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Xung đột hoặc legacy thiếu binding/snapshot]</panel_attributes>
+    <additional_attributes>14;28;1716;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>3212</y>
+      <w>1760</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Mã mới]</panel_attributes>
+    <additional_attributes>14;28;1746;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>3613</y>
+      <w>1730</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..
+[Hợp lệ]</panel_attributes>
+    <additional_attributes>14;28;1716;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>2238</y>
+      <w>258</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+POST
+/cart/checkout(requestId,
+quoteId, failure)</panel_attributes>
+    <additional_attributes>14;72;244;72</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>2390</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Yêu cầu xác minh lệnh cũ</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>2482</y>
+      <w>258</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+confirm(actor, sessionId,
+requestId, quoteId, cart,
+quote, failure)</panel_attributes>
+    <additional_attributes>14;72;244;72</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>521</x>
+      <y>2556</y>
+      <w>168</w>
+      <h>96</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Kiểm STAFF, UUID;
+StoreLock.acquire()</panel_attributes>
+    <additional_attributes>34;50;134;50;134;78;34;78</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>2648</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+findRequest theo actorId +
+requestId</panel_attributes>
+    <additional_attributes>14;50;244;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>2769</y>
+      <w>258</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Kiểm binding,
+sessionFingerprint, quoteId,
+fingerprint</panel_attributes>
+    <additional_attributes>14;72;244;72</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>2870</y>
+      <w>948</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Kiểm COMPLETED và đúng seller</panel_attributes>
+    <additional_attributes>14;28;934;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>2927</y>
+      <w>1178</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+readCompleted(order)</panel_attributes>
+    <additional_attributes>14;28;1164;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>3035</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Result(orderId, false)</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>3129</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+BusinessException; không bán
+lại</panel_attributes>
+    <additional_attributes>244;50;14;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>3279</y>
+      <w>488</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+matchesCart(state), actor/session và quoteId</panel_attributes>
+    <additional_attributes>14;28;474;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>3336</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Kiểm quoteId chưa tiêu thụ</panel_attributes>
+    <additional_attributes>14;28;244;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>3444</y>
+      <w>718</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Kiểm active, SKU/tên/giá, tồn và lượng</panel_attributes>
+    <additional_attributes>14;28;704;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>3579</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+BusinessException; giữ giỏ</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>492</x>
+      <y>3653</y>
+      <w>226</w>
+      <h>96</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Tiếp tục confirm trong phần
+3</panel_attributes>
+    <additional_attributes>63;50;163;50;163;78;63;78</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>15</x>
+      <y>3918</y>
+      <w>1770</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>UML-04.3 – Giao dịch bán mới và xử lý kết quả (UC-07)
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5</x>
+      <y>4189</y>
+      <w>1790</w>
+      <h>1633</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1776;18;1776;1615;14;1615;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>19</x>
+      <y>4207</y>
+      <w>192</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>alt [Mô phỏng thất bại]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>4356</y>
+      <w>1760</w>
+      <h>400</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1746;18;1746;382;14;382;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>34</x>
+      <y>4374</y>
+      <w>222</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>group [Cùng giao dịch bán]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>20</x>
+      <y>4734</y>
+      <w>1760</w>
+      <h>1061</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1746;18;1746;1043;14;1043;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>34</x>
+      <y>4752</y>
+      <w>298</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>alt [Transaction proxy trả sau commit]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>35</x>
+      <y>5265</y>
+      <w>1730</w>
+      <h>503</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;1716;18;1716;485;14;485;14;18</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>49</x>
+      <y>5283</y>
+      <w>267</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>alt [Xác minh được đơn cũ hợp lệ]
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLActor</id>
+    <coordinates>
+      <x>18</x>
+      <y>3978</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>Nhân viên</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>4025</y>
+      <w>28</w>
+      <h>1827</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1809</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>248</x>
+      <y>3978</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;boundary&gt;&gt;
+SalesController</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>4025</y>
+      <w>28</w>
+      <h>1827</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1809</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>478</x>
+      <y>3978</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+CheckoutService</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>4025</y>
+      <w>28</w>
+      <h>1827</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1809</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>707</x>
+      <y>3978</y>
+      <w>156</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+PaymentSimulation</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>771</x>
+      <y>4025</y>
+      <w>28</w>
+      <h>1827</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1809</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>938</x>
+      <y>3978</y>
+      <w>155</w>
+      <h>65</h>
     </coordinates>
     <panel_attributes>&lt;&lt;entity&gt;&gt;
 OrderManagement</panel_attributes>
@@ -254,21 +1324,21 @@ OrderManagement</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1307</x>
-      <y>133</y>
-      <w>33</w>
-      <h>4028</h>
+      <x>1001</x>
+      <y>4025</y>
+      <w>28</w>
+      <h>1827</h>
     </coordinates>
     <panel_attributes>lt=..</panel_attributes>
-    <additional_attributes>13;14;13;4000</additional_attributes>
+    <additional_attributes>14;18;14;1809</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>1450</x>
-      <y>85</y>
-      <w>200</w>
-      <h>57</h>
+      <x>1133</x>
+      <y>3978</y>
+      <w>224</w>
+      <h>65</h>
     </coordinates>
     <panel_attributes>&lt;&lt;control&gt;&gt;
 InventoryOrderEventListener</panel_attributes>
@@ -277,21 +1347,44 @@ InventoryOrderEventListener</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1537</x>
-      <y>133</y>
-      <w>33</w>
-      <h>4028</h>
+      <x>1231</x>
+      <y>4025</y>
+      <w>28</w>
+      <h>1827</h>
     </coordinates>
     <panel_attributes>lt=..</panel_attributes>
-    <additional_attributes>13;14;13;4000</additional_attributes>
+    <additional_attributes>14;18;14;1809</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>1680</x>
-      <y>85</y>
-      <w>200</w>
-      <h>57</h>
+      <x>1398</x>
+      <y>3978</y>
+      <w>155</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;control&gt;&gt;
+SnapshotWriter</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1461</x>
+      <y>4025</y>
+      <w>28</w>
+      <h>1827</h>
+    </coordinates>
+    <panel_attributes>lt=..</panel_attributes>
+    <additional_attributes>14;18;14;1809</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1628</x>
+      <y>3978</y>
+      <w>155</w>
+      <h>65</h>
     </coordinates>
     <panel_attributes>&lt;&lt;entity&gt;&gt;
 EntityManager</panel_attributes>
@@ -300,468 +1393,308 @@ EntityManager</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1767</x>
-      <y>133</y>
-      <w>33</w>
-      <h>4028</h>
+      <x>1691</x>
+      <y>4025</y>
+      <w>28</w>
+      <h>1827</h>
     </coordinates>
     <panel_attributes>lt=..</panel_attributes>
-    <additional_attributes>13;14;13;4000</additional_attributes>
+    <additional_attributes>14;18;14;1809</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>157</x>
-      <y>228</y>
-      <w>335</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Chọn sản phẩm, số lượng</panel_attributes>
-    <additional_attributes>13;14;243;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>372</y>
-      <w>347</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-change(cart, id, qty, add)</panel_attributes>
-    <additional_attributes>13;14;243;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>617</x>
-      <y>444</y>
-      <w>581</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-require(id), stock(product)</panel_attributes>
-    <additional_attributes>13;14;473;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>588</y>
-      <w>303</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;
-Giỏ đã cập nhật</panel_attributes>
-    <additional_attributes>243;14;13;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>660</y>
-      <w>139</w>
-      <h>66</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Hủy báo giá cũ</panel_attributes>
-    <additional_attributes>13;14;83;14;83;38;13;38</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>22</x>
-      <y>732</y>
-      <w>1998</w>
-      <h>42</h>
+      <x>5</x>
+      <y>4323</y>
+      <w>1790</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=..
-[Sai lượng / ngừng bán / thiếu tồn]</panel_attributes>
-    <additional_attributes>13;14;1858;14</additional_attributes>
+[Chấp nhận]</panel_attributes>
+    <additional_attributes>14;28;1776;28</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>387</x>
-      <y>804</y>
-      <w>307</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;
-Báo lỗi, giữ giỏ</panel_attributes>
-    <additional_attributes>243;14;13;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>22</x>
-      <y>948</y>
-      <w>1946</w>
-      <h>42</h>
+      <x>20</x>
+      <y>4925</y>
+      <w>1760</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=..
-[Không phải số nguyên]</panel_attributes>
-    <additional_attributes>13;14;1858;14</additional_attributes>
+[Lỗi nghiệp vụ đã xác định]</panel_attributes>
+    <additional_attributes>14;28;1746;28</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>157</x>
-      <y>1020</y>
-      <w>307</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;
-Báo lỗi, giữ giỏ</panel_attributes>
-    <additional_attributes>243;14;13;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>22</x>
-      <y>1164</y>
-      <w>1914</w>
-      <h>42</h>
+      <x>20</x>
+      <y>5026</y>
+      <w>1760</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=..
-[Xóa sản phẩm]</panel_attributes>
-    <additional_attributes>13;14;1858;14</additional_attributes>
+[Lỗi persistence hoặc commit chưa rõ]</panel_attributes>
+    <additional_attributes>14;28;1746;28</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>157</x>
-      <y>1236</y>
-      <w>283</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-remove(id)</panel_attributes>
-    <additional_attributes>13;14;243;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>1308</y>
-      <w>207</w>
-      <h>66</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-cart.remove(id); hủy báo giá cũ</panel_attributes>
-    <additional_attributes>13;14;83;14;83;38;13;38</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>157</x>
-      <y>1452</y>
-      <w>271</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Xem giỏ</panel_attributes>
-    <additional_attributes>13;14;243;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>1524</y>
-      <w>287</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-quote(cart)</panel_attributes>
-    <additional_attributes>13;14;243;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>1596</y>
-      <w>367</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;
-Báo giá VND + mã xác nhận / lỗi</panel_attributes>
-    <additional_attributes>243;14;13;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>157</x>
-      <y>1668</y>
-      <w>311</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Xác nhận bán hàng</panel_attributes>
-    <additional_attributes>13;14;243;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>1740</y>
-      <w>637</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-confirm(actor, requestId, quote, failure)</panel_attributes>
-    <additional_attributes>13;14;473;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>847</x>
-      <y>1812</y>
-      <w>183</w>
-      <h>66</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Kiểm quyền STAFF; khóa DB</panel_attributes>
-    <additional_attributes>13;14;83;14;83;38;13;38</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>1956</y>
-      <w>537</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;
-Từ chối, giữ giỏ</panel_attributes>
-    <additional_attributes>473;14;13;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>22</x>
-      <y>2028</y>
-      <w>1910</w>
-      <h>42</h>
+      <x>35</x>
+      <y>5456</y>
+      <w>1730</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=..
-[UUID hợp lệ]</panel_attributes>
-    <additional_attributes>13;14;1858;14</additional_attributes>
+[Xung đột / legacy không xác minh được]</panel_attributes>
+    <additional_attributes>14;28;1716;28</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>847</x>
-      <y>2100</y>
-      <w>1057</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Tra SaleRequest theo actor + mã</panel_attributes>
-    <additional_attributes>13;14;933;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>847</x>
-      <y>2244</y>
-      <w>207</w>
-      <h>66</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Đối chiếu fingerprint / kết quả</panel_attributes>
-    <additional_attributes>13;14;83;14;83;38;13;38</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>2388</y>
-      <w>597</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;
-Mã đơn cũ; giữ giỏ mới (nếu có)</panel_attributes>
-    <additional_attributes>473;14;13;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>22</x>
-      <y>2460</y>
-      <w>1918</w>
-      <h>42</h>
+      <x>35</x>
+      <y>5557</y>
+      <w>1730</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=..
-[Nội dung khác]</panel_attributes>
-    <additional_attributes>13;14;1858;14</additional_attributes>
+[Chưa xác định]</panel_attributes>
+    <additional_attributes>14;28;1716;28</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>387</x>
-      <y>2532</y>
-      <w>565</w>
-      <h>42</h>
+      <x>499</x>
+      <y>4067</y>
+      <w>212</w>
+      <h>96</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Tiếp tục confirm sau kiểm
+tra phần 2</panel_attributes>
+    <additional_attributes>56;50;156;50;156;78;56;78</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>4166</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+accept(simulateFailure)</panel_attributes>
+    <additional_attributes>14;28;244;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>4267</y>
+      <w>258</w>
+      <h>68</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Từ chối, giữ nguyên giỏ</panel_attributes>
-    <additional_attributes>473;14;13;14</additional_attributes>
+BusinessException; không ghi
+đơn</panel_attributes>
+    <additional_attributes>244;50;14;50</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>22</x>
-      <y>2676</y>
-      <w>1890</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..
-[Mã mới]</panel_attributes>
-    <additional_attributes>13;14;1858;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>847</x>
-      <y>2748</y>
-      <w>399</w>
-      <h>42</h>
+      <x>541</x>
+      <y>4441</y>
+      <w>488</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Kiểm giá, tên, lượng, trạng thái và tồn</panel_attributes>
-    <additional_attributes>13;14;243;14</additional_attributes>
+save(order), payOrder(order)</panel_attributes>
+    <additional_attributes>14;28;474;28</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>847</x>
-      <y>2820</y>
-      <w>251</w>
-      <h>66</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Đối chiếu tổng; PaymentSimulation.accept()</panel_attributes>
-    <additional_attributes>13;14;83;14;83;38;13;38</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>2964</y>
-      <w>561</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;
-Thông báo lỗi, giữ giỏ</panel_attributes>
-    <additional_attributes>473;14;13;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>22</x>
-      <y>3036</y>
-      <w>1890</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..
-[Hợp lệ]</panel_attributes>
-    <additional_attributes>13;14;1858;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>847</x>
-      <y>3108</y>
-      <w>585</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-save(order); payOrder(order)</panel_attributes>
-    <additional_attributes>13;14;473;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>847</x>
-      <y>3180</y>
-      <w>553</w>
-      <h>42</h>
+      <x>541</x>
+      <y>4498</y>
+      <w>488</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 completeOrder(order)</panel_attributes>
-    <additional_attributes>13;14;473;14</additional_attributes>
+    <additional_attributes>14;28;474;28</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1307</x>
-      <y>3252</y>
-      <w>371</w>
-      <h>42</h>
+      <x>1001</x>
+      <y>4548</y>
+      <w>258</w>
+      <h>68</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-OrderCompleted: giảm tồn một lần</panel_attributes>
-    <additional_attributes>13;14;243;14</additional_attributes>
+OrderCompleted; giảm tồn một
+lần</panel_attributes>
+    <additional_attributes>14;50;244;50</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>847</x>
-      <y>3324</y>
-      <w>1049</w>
-      <h>42</h>
+      <x>541</x>
+      <y>4627</y>
+      <w>948</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+insertAll(saleSnapshots) - insert only</panel_attributes>
+    <additional_attributes>14;28;934;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>4684</y>
+      <w>1178</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 persist(SaleRequest); flush()</panel_attributes>
-    <additional_attributes>13;14;933;14</additional_attributes>
+    <additional_attributes>14;28;1164;28</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>387</x>
-      <y>3468</y>
-      <w>545</w>
-      <h>42</h>
+      <x>311</x>
+      <y>4819</y>
+      <w>258</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Mã đơn đã hoàn tất</panel_attributes>
-    <additional_attributes>473;14;13;14</additional_attributes>
+Result(orderId, true)</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>157</x>
-      <y>3540</y>
-      <w>351</w>
-      <h>42</h>
+      <x>81</x>
+      <y>4869</y>
+      <w>258</w>
+      <h>68</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Xóa đúng giỏ đã bán; mở đơn</panel_attributes>
-    <additional_attributes>243;14;13;14</additional_attributes>
+clearIfRevision đúng giỏ; mở
+đơn</panel_attributes>
+    <additional_attributes>244;50;14;50</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>22</x>
-      <y>3612</y>
-      <w>1918</w>
-      <h>42</h>
-    </coordinates>
-    <panel_attributes>lt=..
-[Lỗi giao dịch]</panel_attributes>
-    <additional_attributes>13;14;1858;14</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>387</x>
-      <y>3684</y>
-      <w>601</w>
-      <h>42</h>
+      <x>311</x>
+      <y>4992</y>
+      <w>258</w>
+      <h>46</h>
     </coordinates>
     <panel_attributes>lt=..&gt;
-Rollback đơn, tồn và mã; giữ giỏ</panel_attributes>
-    <additional_attributes>473;14;13;14</additional_attributes>
+Rollback; giữ giỏ</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>5093</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Exception; giữ Pending gốc</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>5141</y>
+      <w>258</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+recover(actor, session,
+requestId, quoteId, quote,
+failure)</panel_attributes>
+    <additional_attributes>14;72;244;72</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>541</x>
+      <y>5242</y>
+      <w>1178</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Tra kết quả đã commit, read-only TX</panel_attributes>
+    <additional_attributes>14;28;1164;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>5343</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Result(orderId, false);
+không dọn giỏ mới</panel_attributes>
+    <additional_attributes>244;50;14;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>5422</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Mở đơn đã lưu</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>5523</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Từ chối, cần đối soát</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>311</x>
+      <y>5624</y>
+      <w>258</w>
+      <h>46</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Không có kết quả xác minh</panel_attributes>
+    <additional_attributes>244;28;14;28</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>81</x>
+      <y>5674</y>
+      <w>258</w>
+      <h>68</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;
+Giữ cùng mã và nội dung để
+thử lại</panel_attributes>
+    <additional_attributes>244;50;14;50</additional_attributes>
   </element>
 </diagram>
