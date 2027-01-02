@@ -12,39 +12,43 @@ boundary "SalesController" as V
 control "CartService" as C
 entity "Cart" as G
 control "ProductService" as P
-S -> V : POST /cart/change hoặc /remove
-alt Thêm hoặc sửa, số lượng nguyên
-V -> C : change(actor, cart, id, qty, add)
+S -> V : POST /cart/change (quantity chuỗi) hoặc /remove
+V -> C : change(actor,cart,id,rawQuantity,add) / remove(...)
+C -> C : require STAFF; khóa cart; pruneInactive
+C -> P : require(id) với mọi dòng giỏ
+alt Có hàng ngừng bán
+C -> G : remove từng dòng; tăng revision; hủy issuedQuote
+C --> V : BusinessException cảnh báo, không áp dụng edit mới
+V -> V : discardStaleSessionQuotes; giữ pendingCheckout
+V --> S : Redirect /products hoặc /cart, flash cảnh báo
+else Không có inactive
+alt Thêm/sửa
+C -> C : Parse quantity và kiểm giới hạn
 C -> P : require(id), stock(product)
-alt STAFF, hàng active, đủ tồn, giới hạn hợp lệ
-C -> G : put(id, qty); đổi revision nếu khác
-C --> V : Cập nhật giỏ
+alt Hợp lệ
+C -> G : put(id, quantity)
+C --> V : Thành công
 else Không hợp lệ
-C --> V : BusinessException; giữ giỏ
+C --> V : BusinessException, giữ giỏ hợp lệ
 end
-else Xóa dòng
-V -> G : remove(id); đổi revision nếu có dòng
-else Số lượng không nguyên
-V --> S : Báo lỗi; giữ giỏ
+else Xóa
+C -> G : remove(id)
+C --> V : Thành công
+end
+V -> V : Bỏ quote stale và redirect
 end
 S -> V : GET /cart
-alt Có lệnh pending hoặc quote đã bán khớp giỏ
-V --> S : Hiển thị trạng thái xác minh / đã bán
+alt Cached pending/completed khớp cart
+V -> C : checkActive(actor, cart)
 else Giỏ bình thường
 V -> C : quote(actor, sessionId, cart)
-C -> G : state(), issuedQuote()
-alt Giỏ rỗng
-C --> V : null; không phát quoteId
-else Giỏ có dòng
-C -> P : Lấy SKU, tên, giá, active
-alt Dữ liệu không hợp lệ
-C -> G : invalidateIssuedQuote()
-C --> V : Báo lỗi / loại hàng ngừng bán
+end
+C -> P : pruneInactive: kiểm toàn bộ dòng
+alt Có inactive
+C -> G : remove; tăng revision; hủy quote
+C --> V : Cảnh báo, giữ pendingCheckout
 else Dữ liệu hợp lệ
-C -> G : So binding, revision, lines, total
-C --> V : Quote cũ nếu khớp; khác thì lưu quote mới
-end
-end
+C --> V : Cache hợp lệ / quote mới hoặc null nếu giỏ rỗng
 end
 @enduml
 @startuml G08-UML-04-P2

@@ -9,21 +9,44 @@ hide empty members
 
 hide footbox
 skinparam responseMessageBelowArrow true
-title UML-07B – Tra cứu đơn hàng (UC-08)
-actor "Người dùng" as U
+title UML-07B – Tra cứu đơn hàng (UC-08, F06)
+actor "Quản lý / Nhân viên" as U
 boundary "HistoryController" as V
 control "HistoryService" as S
 control "Accounts" as A
 entity "OrderManagement" as O
-U -> V : Mở lịch sử / chi tiết đơn
-V -> S : list(actor) / detail(actor, id)
-S -> A : Lấy tài khoản và vai trò
-A --> S : Tài khoản hiện tại
-S -> O : Tra cứu đơn hoàn tất
-O --> S : Đơn hàng / dòng hàng đã lưu
-alt Quản lý hoặc người bán sở hữu đơn
-S --> V : Dữ liệu lịch sử
-else Không đủ quyền
+control "OrderLineSnapshotReader" as F
+entity "OrderLineSnapshotRepository" as R
+U -> V : Lịch sử / chi tiết
+V -> S : list(actor) / detail(actor,id)
+S -> A : get(actor), quyền
+alt Danh sách, có quyền
+S -> O : MANAGER: COMPLETED / STAFF: findBy(user)
+O --> S : Các đơn COMPLETED đúng phạm vi
+S --> V : Đầu đơn, tổng tiền, ngày; không đọc dòng
+else Chi tiết
+S -> O : get(id), chỉ COMPLETED
+O --> S : Đơn hoặc không tìm thấy
+alt Không tồn tại hoặc không COMPLETED
+S --> V : Không tìm thấy
+else Không có quyền/ownership
+S --> V : Từ chối truy cập
+else MANAGER hoặc STAFF sở hữu đơn
+S -> F : readCompleted(order)
+F -> R : findByOrderId(orderId)
+R --> F : Snapshot đã lưu
+loop Mỗi OrderLine theo line_id
+F -> F : Kiểm đủ/duy nhất; đối chiếu tên, lượng, subtotal
+end
+alt Đủ và nhất quán
+F --> S : SKU lịch sử, tên, giá, lượng, thành tiền
+S --> V : Chi tiết đơn
+else Thiếu/sai/trùng/thừa snapshot
+F --> S : BusinessException đối soát
+S --> V : Báo lỗi; không fallback catalog
+end
+end
+else Không có quyền danh sách
 S --> V : Từ chối truy cập
 end
 @enduml

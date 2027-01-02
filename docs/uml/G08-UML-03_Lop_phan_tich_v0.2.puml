@@ -22,9 +22,11 @@ class "Tồn kho" as Stock {
   số lượng
 }
 class "Phiếu nhập" as Receipt {
-  số lượng, thời điểm
+  mã yêu cầu, số lượng, thời điểm
+  tồn ngay sau nhập
 }
 class "Giỏ hàng" as Cart {
+  phiên, revision
 }
 class "Dòng giỏ" as CartLine {
   số lượng
@@ -34,8 +36,17 @@ class "Đơn hàng" as Order {
   tổng tiền
 }
 class "Dòng đơn hàng" as Line {
-  tên, số lượng
-  đơn giá tại lúc bán
+  line_id, SKU, tên
+  lượng, đơn giá, thành tiền
+  tại lúc bán
+}
+class "Báo giá" as Quote {
+  mã, actor, phiên, giỏ, revision
+  snapshot dòng và tổng
+}
+class "Yêu cầu bán" as Request {
+  mã yêu cầu, mã báo giá
+  binding, kết quả
 }
 User "1" -- "0..*" Cart : lập
 User "1" -- "0..*" Order : bán
@@ -43,7 +54,13 @@ User "1" -- "0..*" Receipt : nhập
 Product "1" -- "1" Stock : có
 Product "1" -- "0..*" Receipt : được nhập
 Cart "1" *-- "0..*" CartLine
-CartLine "0..*" -- "1" Product
+CartLine "0..*" -- "1" Product : tham chiếu lịch sử
+Cart "1" -- "0..1" Quote : hiện hành
+Quote "1" -- "0..1" Request : tiêu thụ một lần
+Request "0..1" -- "1" Order : kết quả
 Order "1" *-- "1..*" Line
-Line "0..*" -- "1" Product
+Line "0..*" -- "1" Product : tham chiếu lịch sử
+Cart "1" -- "0..1" Quote : hiện hành
+Quote "1" -- "0..1" Request : tiêu thụ một lần
+Request "0..1" -- "1" Order : kết quả
 @enduml

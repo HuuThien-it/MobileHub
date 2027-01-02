@@ -28,10 +28,30 @@ class "Order" as Order <<Salespoint>> {
   getTotal()
 }
 class "OrderLine" as L <<Salespoint>> {
-  productIdentifier, productName
-  quantity, price
+  line_id, productIdentifier, productName
+  quantity, price (subtotal)
+}
+class "OrderLineSnapshotReader" as F {
+  readCompleted(order): List<Line>
+}
+interface "OrderLineSnapshotRepository" as R {
+  findByOrderId(orderId)
+}
+class "OrderLineSnapshot" as Snap {
+  line_id (PK), order_id, product_id
+  sku, name, unit_price, quantity, subtotal
 }
 V ..> S
+S ..> F : sau quyền/ownership
+F ..> R
+R ..> Snap
+F ..> L : so khớp line_id
+L "1" -- "0..1" Snap : lịch sử (legacy có thể thiếu)
+note bottom of F
+COMPLETED hợp lệ: đúng một snapshot mỗi line_id.
+Thiếu / sai / thừa: lỗi đối soát.
+Không đọc catalog hiện tại.
+end note
 S ..> A : kiểm quyền
 S ..> O
 O -- Order : quản lý

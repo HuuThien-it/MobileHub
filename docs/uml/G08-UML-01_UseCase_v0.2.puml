@@ -20,6 +20,8 @@ usecase "UC-05: Nhập hàng" as Uc5
 usecase "UC-06: Quản lý giỏ hàng" as Uc6
 usecase "UC-07: Xác nhận bán hàng" as Uc7
 usecase "UC-08: Tra cứu đơn hàng" as Uc8
+usecase "EX-03: Cảnh báo tồn thấp" as Ex3
+usecase "EX-04: Lọc theo hãng" as Ex4
 }
 Manager -- Uc1
 Manager -- Uc2
@@ -27,10 +29,13 @@ Manager -- Uc3
 Manager -- Uc4
 Manager -- Uc5
 Manager -- Uc8
+Manager -- Ex3
+Manager -- Ex4
 Uc1 -- Staff
 Uc2 -- Staff
 Uc4 -- Staff
 Uc6 -- Staff
 Uc7 -- Staff
 Uc8 -- Staff
+Ex4 -- Staff
 @enduml

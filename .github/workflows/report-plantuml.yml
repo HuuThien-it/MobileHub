@@ -1,0 +1,35 @@
+name: G08 draft report PlantUML render
+on:
+  push:
+    branches: ['qa/g08-report-plantuml-20270102']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Render all group source diagrams
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.4/plantuml-1.2025.4.jar -o "$RUNNER_TEMP/plantuml.jar"
+          dot -V
+          java -jar "$RUNNER_TEMP/plantuml.jar" -version
+          mkdir -p "$PWD/uml-render/png" "$PWD/uml-render/svg"
+          java -jar "$RUNNER_TEMP/plantuml.jar" -charset UTF-8 -failfast2 -checkonly docs/uml/*.puml
+          java -DPLANTUML_LIMIT_SIZE=8192 -jar "$RUNNER_TEMP/plantuml.jar" -charset UTF-8 -failfast2 -tpng -o "$PWD/uml-render/png" docs/uml/*.puml
+          java -DPLANTUML_LIMIT_SIZE=8192 -jar "$RUNNER_TEMP/plantuml.jar" -charset UTF-8 -failfast2 -tsvg -o "$PWD/uml-render/svg" docs/uml/*.puml
+          ls -lh uml-render/png uml-render/svg
+          test "$(find docs/uml -name '*.puml' | wc -l)" = 18
+          test "$(find uml-render/svg -name '*.svg' | wc -l)" -ge 18
+          sha256sum docs/uml/*.puml > uml-render/source-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g08-report-plantuml
+          path: uml-render/
+          retention-days: 14

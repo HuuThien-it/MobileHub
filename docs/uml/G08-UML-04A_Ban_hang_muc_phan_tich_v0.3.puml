@@ -16,6 +16,11 @@ entity "Tồn kho" as T
 loop Nhân viên điều chỉnh giỏ
 S -> V : Thêm, sửa hoặc xóa dòng
 V -> C : Yêu cầu thay đổi giỏ
+C -> P : Kiểm trạng thái mọi dòng hiện có trước kiểm lệnh mới
+alt Có dòng đã ngừng bán
+C -> G : Loại tất cả inactive; hủy báo giá
+C --> V : Cảnh báo, yêu cầu làm lại thao tác
+else Giỏ không có inactive
 alt Thêm hoặc sửa
 C -> P : Xác định hàng đang bán
 C -> T : Kiểm lượng mới và tồn
@@ -28,6 +33,7 @@ end
 else Xóa dòng
 C -> G : Xóa; hủy báo giá nếu giỏ đổi
 C --> V : Cập nhật giỏ
+end
 end
 end
 S -> V : Mở giỏ
