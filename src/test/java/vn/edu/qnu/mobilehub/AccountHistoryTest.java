@@ -1,6 +1,8 @@
 package vn.edu.qnu.mobilehub;
 
 import java.util.List;
+import java.util.Locale;
+import vn.edu.qnu.mobilehub.sales.snapshot.OrderLineSnapshotRepository;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -139,12 +141,12 @@ class AccountHistoryTest {
 
         Cart cart = new Cart();
 
-        carts.change(staff,cart, productId, 1, true);
+        carts.change(staff, cart, productId, 1, true);
 
-        var quote = carts.quote(staff,"history-fixture",cart);
+        var quote = carts.quote(staff, "history-fixture", cart);
 
         String orderId = checkout.confirm(
-                staff,"history-fixture",quote.id(),quote.id(),cart,quote,false).orderId();
+                staff, "history-fixture", quote.id(), quote.id(), cart, quote, false).orderId();
 
         // Nhân viên khác không được xem
         mvc.perform(get("/orders/" + orderId)
@@ -209,16 +211,17 @@ class AccountHistoryTest {
     // FR-12: Giá và tên tại lúc bán không đổi trên giao diện lịch sử.
     @Test
     void historicalPriceIsPreservedInHistoryPages() throws Exception {
+        String sku = "SKU-" + UUID.randomUUID();
         String productId = products.create(manager,
-                "SKU-" + UUID.randomUUID(),
+                sku,
                 "Cap sac lich su ban dau", 100000, "MobileHub", 12);
         inventory.replenish(manager, UUID.randomUUID().toString(),
                 productId, 5);
 
         Cart cart = new Cart();
-        carts.change(staff,cart, productId, 2, true);
-        var quote = carts.quote(staff,"history-fixture",cart);
-        String orderId = checkout.confirm(staff,"history-fixture",quote.id(),quote.id(),cart,quote,false).orderId();
+        carts.change(staff, cart, productId, 2, true);
+        var quote = carts.quote(staff, "history-fixture", cart);
+        String orderId = checkout.confirm(staff, "history-fixture", quote.id(), quote.id(), cart, quote, false).orderId();
 
         products.update(manager, productId,
                 "Cap sac da doi ten", 120000, "MobileHub", 12);
@@ -228,6 +231,7 @@ class AccountHistoryTest {
                 .with(user(staff).roles("STAFF")))
                 .andExpect(status().isOk())
                 .andExpect(view().name("order"))
+                .andExpect(content().string(containsString(sku.toUpperCase(Locale.ROOT))))
                 .andExpect(content().string(containsString("Cap sac lich su ban dau")))
                 .andExpect(content().string(not(containsString("Cap sac da doi ten"))))
                 .andExpect(content().string(containsString("100.000")))
@@ -240,5 +244,31 @@ class AccountHistoryTest {
                 .andExpect(view().name("orders"))
                 .andExpect(content().string(containsString(orderId)))
                 .andExpect(content().string(containsString("200.000")));
+    }
+    @Autowired OrderLineSnapshotRepository snapshots;
+    @Autowired jakarta.persistence.EntityManager em;
+    @Autowired org.springframework.transaction.support.TransactionTemplate transactions;
+
+    @Test
+    void missingSnapshotIsDataErrorAndDoesNotBypassAuthorization() throws Exception {
+        String productId = products.create(manager, "SKU-" + UUID.randomUUID(),
+                "Snapshot missing test", 100000, "MobileHub", 12);
+        inventory.replenish(manager, UUID.randomUUID().toString(), productId, 5);
+        Cart cart = new Cart();
+        carts.change(staff, cart, productId, 1, true);
+        var quote = carts.quote(staff, "history-fixture", cart);
+        String orderId = checkout.confirm(staff, "history-fixture", quote.id(), quote.id(), cart, quote, false).orderId();
+        assertEquals(1, snapshots.findByOrderId(orderId).size());
+        transactions.executeWithoutResult(status -> em.createQuery(
+                "delete from OrderLineSnapshot s where s.orderId = :id")
+                .setParameter("id", orderId).executeUpdate());
+        assertTrue(snapshots.findByOrderId(orderId).isEmpty());
+        mvc.perform(get("/orders/" + orderId).with(user(otherStaff).roles("STAFF")))
+                .andExpect(status().isForbidden());
+        for (String actor : List.of(staff, manager)) {
+            mvc.perform(get("/orders/" + orderId).with(user(actor).roles(actor.equals(manager) ? "MANAGER" : "STAFF")))
+                    .andExpect(redirectedUrl("/orders"))
+                    .andExpect(flash().attribute("error", "Lỗi dữ liệu: đơn " + orderId + " thiếu hoặc có snapshot dòng đơn không nhất quán; cần đối soát lịch sử."));
+        }
     }
 }

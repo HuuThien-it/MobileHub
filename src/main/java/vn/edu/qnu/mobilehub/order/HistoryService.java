@@ -10,20 +10,24 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.access.AccessDeniedException;
 import vn.edu.qnu.mobilehub.account.Accounts;
 import vn.edu.qnu.mobilehub.shared.BusinessException;
+import vn.edu.qnu.mobilehub.sales.snapshot.OrderLineSnapshotReader;
 
 @Service
 public class HistoryService {
 
     private final OrderManagement<Order> orders;
     private final Accounts accounts;
+    private final OrderLineSnapshotReader snapshots;
 
-    public HistoryService(OrderManagement<Order> orders, Accounts accounts) {
+    public HistoryService(OrderManagement<Order> orders, Accounts accounts, OrderLineSnapshotReader snapshots) {
         this.orders = orders;
         this.accounts = accounts;
+        this.snapshots = snapshots;
     }
 
     public record Line(
         String productId,
+        String sku,
         String name,
         long quantity,
         long unitPrice,
@@ -60,7 +64,7 @@ public class HistoryService {
 
         return source.stream()
                 .filter(Order::isCompleted)
-                .map(this::row)
+                .map(order -> row(order, false))
                 .sorted(java.util.Comparator.comparing(Row::date).reversed())
                 .toList();
     }
@@ -84,28 +88,14 @@ public class HistoryService {
             throw new AccessDeniedException("Không có quyền xem đơn hàng.");
         }
 
-        return row(order);
+        return row(order, true);
     }
 
-    private Row row(Order order) {
-
-        var lines = order.getOrderLines().stream().map(l -> {
-
-            long qty = l.getQuantity()
-                    .getAmount().longValueExact();
-
-            long subtotal = l.getPrice()
-                    .getNumber().longValueExact();
-
-            return new Line(
-                l.getProductIdentifier().toString(),
-                l.getProductName(),
-                qty,
-                subtotal / qty,
-                subtotal
-            );
-
-        }).toList();
+    private Row row(Order order, boolean detail) {
+        List<Line> lines = detail ? snapshots.readCompleted(order).stream()
+                .map(line -> new Line(line.productId(), line.sku(), line.name(),
+                        line.quantity(), line.unitPrice(), line.subtotal()))
+                .toList() : List.of();
 
         return new Row(
             order.getId().toString(),
