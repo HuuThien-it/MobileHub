@@ -1,0 +1,58 @@
+name: UMLet visual QA (isolated)
+on:
+  push:
+    branches: ['qa/thien-umlet-visual-20270102']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install pinned UMLet 15.1 and render all project diagrams
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          mkdir -p "${RUNNER_TEMP}/umlet" "$PWD/uml-render"
+          curl --fail --location --retry 3 --max-time 120 https://www.umlet.com/download/umlet_15_1/umlet-standalone-15.1.zip -o "${RUNNER_TEMP}/umlet.zip"
+          echo '33aa1559b3a63c14f2812f9316463d3d6b9c15f60b0f7decb8d52e5a914b308a  '${RUNNER_TEMP}'/umlet.zip' | sha256sum -c -
+          unzip -q "${RUNNER_TEMP}/umlet.zip" -d "${RUNNER_TEMP}/umlet"
+          jar="$(find "${RUNNER_TEMP}/umlet" -iname umlet.jar -type f -print -quit)"
+          test -n "$jar"
+          command -v xvfb-run
+          src="$PWD/docs/uml"
+          out="$PWD/uml-render"
+          cd "$(dirname "$jar")"
+          for f in "$src"/*.uxf; do
+            name="$(basename "$f" .uxf)"
+            echo "RENDER $name"
+            timeout 60 xvfb-run -a java -jar "$jar" -action=convert -format=png -filename="$f" -output="$out"
+            test -s "$out/$name.png"
+          done
+          python3 - "$src" "$out" <<'PY'
+          from pathlib import Path
+          import sys,struct,hashlib
+          src,out=map(Path,sys.argv[1:])
+          inputs=sorted(src.glob('*.uxf'))
+          assert len(inputs)==18, len(inputs)
+          for p in inputs:
+              f=out/(p.stem+'.png')
+              with f.open('rb') as stream:
+                  head=stream.read(24)
+              assert head[:8]==b'\x89PNG\r\n\x1a\n', f
+              w,h=struct.unpack('>II',head[16:24])
+              assert w>50 and h>50, f
+              print('UMLet export PASS', p.name, w,h,hashlib.sha256(f.read_bytes()).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uml-render
+          path: uml-render/
+          if-no-files-found: error
