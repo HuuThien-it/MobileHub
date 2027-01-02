@@ -1,0 +1,111 @@
+name: UIUX handoff exact candidate QA
+on:
+  push:
+    branches: ['qa/thien-uiux-handoff-20270102']
+permissions:
+  contents: read
+jobs:
+  isolated:
+    name: MySQL 8 / ${{ matrix.test }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [regression, manual, hibernate]
+    services:
+      mysql:
+        image: mysql:8.0.46
+        env:
+          MYSQL_ROOT_PASSWORD: isolated-root-fixture-only
+          MYSQL_DATABASE: mobilehub_mysql_qa
+          MYSQL_USER: mobilehub_qa
+          MYSQL_PASSWORD: mobilehub-qa-fixture-only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      MOBILEHUB_MYSQL_QA: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Bind the ephemeral service port
+        env:
+          QA_MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+        run: echo "QA_MYSQL_PORT=$QA_MYSQL_PORT" >> "$GITHUB_ENV"
+      - name: Assert immutable production source
+        run: |
+          git merge-base --is-ancestor 9e6c13ddd6ebc72d87b08cdfe939bd1f4d97fadd HEAD
+          git diff --exit-code 9e6c13ddd6ebc72d87b08cdfe939bd1f4d97fadd HEAD -- src/main pom.xml database
+          git rev-parse HEAD
+          mysql --version
+      - name: Run unchanged regression plus concurrency stress
+        if: matrix.test == 'regression'
+        run: bash qa/mysql/run-regression.sh
+      - name: Upgrade synthetic legacy database
+        if: matrix.test != 'regression'
+        run: bash qa/mysql/run-migration.sh "${{ matrix.test }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mysql-qa-${{ matrix.test }}
+          path: |
+            qa-evidence/
+            target/surefire-reports/
+          retention-days: 7
+          if-no-files-found: warn
+
+  package-demo:
+    name: H2 exact candidate / demo package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify exact candidate and build tested JAR
+        run: |
+          set -euo pipefail
+          CANDIDATE=9e6c13ddd6ebc72d87b08cdfe939bd1f4d97fadd
+          git merge-base --is-ancestor "$CANDIDATE" HEAD
+          git diff --exit-code "$CANDIDATE" HEAD -- src/main pom.xml database
+          git worktree add --detach "$RUNNER_TEMP/mobilehub-candidate" "$CANDIDATE"
+          mkdir -p qa-evidence
+          (cd "$RUNNER_TEMP/mobilehub-candidate"; bash ./mvnw -B clean verify) 2>&1 | tee qa-evidence/h2-package.log
+          grep -F 'Tests run: 61, Failures: 0, Errors: 0, Skipped: 0' qa-evidence/h2-package.log
+          grep -F 'BUILD SUCCESS' qa-evidence/h2-package.log
+      - name: Seed and smoke test exact Maven JAR, including restart
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          python3 qa/demo/seed-and-package.py "$RUNNER_TEMP/mobilehub-candidate/target/mobilehub-0.1.0-SNAPSHOT.jar" "$RUNNER_TEMP/mobilehub-candidate" artifacts 2>&1 | tee qa-evidence/demo-smoke.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MobileHub-Demo-9e6c13d
+          path: artifacts/MobileHub-Demo-9e6c13d.zip
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uiux-handoff-demo-evidence
+          path: qa-evidence/
+          retention-days: 14
+          if-no-files-found: warn
