@@ -21,12 +21,17 @@ class InventoryController {
         this.inventory=inventory;this.products=products;this.accounts=accounts;
     }
     @GetMapping("/inventory")
-    String list(Principal user,HttpSession session,Model model) {
+    String list(@RequestParam(defaultValue="all") String alert, Principal user,HttpSession session,Model model) {
         boolean manager=accounts.isManager(user.getName());
         model.addAttribute("manager",manager);
-        model.addAttribute("products",products.search("",manager));
+        var rows=products.search("",manager);
+        model.addAttribute("products",rows);
+        model.addAttribute("stockRows",rows);
         model.addAttribute("requestId",UUID.randomUUID().toString());
         if(manager) {
+            var alerts=StockAlerts.evaluate(rows,alert);
+            model.addAttribute("alerts",alerts);
+            model.addAttribute("stockRows",alerts.rows());
             model.addAttribute("receipts",inventory.receipts(user.getName()));
             var pending=(PendingReceipt)session.getAttribute("pendingReceipt");
             if (pending!=null && pending.actor().equals(user.getName())) model.addAttribute("pendingReceipt",pending);
