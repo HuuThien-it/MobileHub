@@ -94,7 +94,7 @@ Xem hướng dẫn tiếng Việt bên dưới (bản tích hợp đề xuất).
 
 ## Bản tích hợp đề xuất — 28/12/2026
 
-Đây là bản ứng dụng để nhóm review và tích hợp, không thay cho đóng góp cá nhân của từng thành viên. Giữ phạm vi FR-01–12 theo đúng mô tả đề án. EX-03 và EX-04 đã tích hợp; quản lý tài khoản nhân viên đang review ở PR #43.
+Đây là bản ứng dụng để nhóm review và tích hợp, không thay cho đóng góp cá nhân của từng thành viên. Giữ phạm vi FR-01–12 theo đúng mô tả đề án. EX-03 và EX-04 đã tích hợp; quản lý tài khoản nhân viên đã tích hợp qua PR #43.
 
 ### Môi trường
 - Java **JDK 21**, Maven Wrapper 3.9.9, Spring Boot 3.5.6, Salespoint 10.1.0 (đã kiểm thử, **chưa chốt phiên bản giảng viên**).

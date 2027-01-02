@@ -2,8 +2,8 @@
 
 ## Mốc đối chiếu
 
-- Mã nguồn chính thức: main `daf035d50ded969812cce496fe4c8f5b2a074534`, đã merge #22 (gồm #38, #39 EX-03, #40 EX-04, #41 FR-07, #42 F06 UML).
-- Quản lý tài khoản nhân viên: candidate PR [#43](https://github.com/HuuThien-it/MobileHub/pull/43), head `889a0eb6088c1c0d0e8624637bdcb20bfb1fc82c`, đang chờ merge tại thời điểm đồng bộ. Nội dung UML tài khoản mới là mô tả candidate, không khẳng định đã có trên main trước khi merge.
+- Mã nguồn chính thức: main `5f92188b1333986b92e245d0bb0c4268745af41d`, đã merge #22 (gồm #38, #39 EX-03, #40 EX-04, #41 FR-07, #42 F06 UML) và #43.
+- Quản lý tài khoản nhân viên: PR [#43](https://github.com/HuuThien-it/MobileHub/pull/43), head `889a0eb6088c1c0d0e8624637bdcb20bfb1fc82c`, đã merge vào main tại `5f92188`. Đối chiếu Git: src, pom.xml và database của head #43 không khác main sau merge.
 - Java 21, Spring Boot 3.5.6, Salespoint 10.1.0; SP11 runtime NOT RUN. Không đổi code, dependency hoặc schema trong checkpoint UML này.
 - Mỗi sơ đồ gồm cặp PlantUML (.puml) và UMLet (.uxf). Giữ tên nguồn cũ để không đứt liên kết báo cáo; khi nộp sử dụng ảnh xuất từ cùng một commit, không trộn phiên bản. Tên use case UC-09 là **đề xuất số thứ tự tiếp nối** UC-01–08 cho bổ sung quản lý tài khoản; không tự đặt thêm FR ngoài đặc tả đã duyệt.
 
@@ -11,17 +11,17 @@
 
 | Mã | Nội dung | Đối chiếu |
 |---|---|---|
-| UML-01 | Use case toàn hệ thống | UC-01–08; UC-09 quản lý tài khoản chỉ MANAGER (candidate #43) |
+| UML-01 | Use case toàn hệ thống | UC-01–08; UC-09 quản lý tài khoản chỉ MANAGER (#43 đã merge) |
 | UML-03 | Lớp phân tích | Tài khoản, sản phẩm, tồn, phiếu nhập, giỏ, báo giá, yêu cầu bán, đơn, SKU và giá lịch sử |
 | UML-04A.1–3 | Phân tích bán hàng | UC-06/07; FR-07 dọn hàng ngừng bán, DR05/F06 và phục hồi |
 | UML-04.1–3 | Thiết kế bán hàng | CartService, CheckoutService, binding, snapshot và replay |
 | UML-05 | Thiết kế quản lý sản phẩm | UC-03; tạo/sửa sản phẩm và tạo tồn |
 | UML-06A | Phân tích nhập hàng | UC-05 |
 | UML-06.1–2 | Thiết kế tồn kho và nhập hàng | UC-04/05; EX-03 cho MANAGER |
-| UML-07A | Đăng nhập | UC-01; trạng thái tài khoản và phiên (candidate #43) |
+| UML-07A | Đăng nhập | UC-01; trạng thái tài khoản và phiên (#43 đã merge) |
 | UML-07B | Tra cứu lịch sử đơn | UC-08; F06/DR05 |
-| UML-07C.1–2 | Quản lý tài khoản | UC-09 đề xuất; danh sách, tìm kiếm, tạo/sửa/đặt lại mật khẩu/khóa/mở khóa (candidate #43) |
-| UML-08A | Thiết kế tài khoản | Salespoint UserAccountManagement, controller/service, phân quyền, StoreLock, SessionRegistry (candidate #43) |
+| UML-07C.1–2 | Quản lý tài khoản | UC-09 đề xuất; danh sách, tìm kiếm, tạo/sửa/đặt lại mật khẩu/khóa/mở khóa (#43 đã merge) |
+| UML-08A | Thiết kế tài khoản | Salespoint UserAccountManagement, controller/service, phân quyền, StoreLock, SessionRegistry (#43 đã merge) |
 | UML-08B | Thiết kế lịch sử | Reader snapshot theo line_id, không fallback catalog |
 | UML-08C | Thiết kế tồn kho | Phiếu nhập và StockAlerts (EX-03) |
 | UML-08D | Thiết kế giỏ hàng | CartService pruneInactive, checkActive, remove, revision, pendingCheckout |
@@ -42,4 +42,4 @@
 
 - Checkpoint cũ: UMLet 15.1 xuất PNG 18/18 tại [run 53244405460](https://github.com/HuuThien-it/MobileHub/actions/runs/53244405460), head `8f4790533b36449e0353df8feaad59501c371a06`. Kết quả đó không tự động áp dụng cho nguồn mới.
 - Checkpoint này: 19/19 cặp nguồn hợp lệ; PlantUML 1.2025.4 kiểm cú pháp thành công, xuất 26 PNG và 26 SVG; UMLet 15.1 xuất 19/19 PNG. Đã rà ảnh tổng quan và chỉnh các đường nối/bố cục được phát hiện; nhóm cần mở ảnh kích thước đầy đủ khi ghép PDF. Không coi đây là nghiệm thu code PR #43 hoặc xác nhận của giảng viên.
-- Sau khi #43 được duyệt và merge, xác nhận main chứa đúng candidate hoặc diff tương đương rồi cập nhật mốc báo cáo và chốt số UC với nhóm.
+- Đã xác nhận main chứa đúng mã nguồn PR #43. Nhóm chốt số UC-09 và ảnh đưa vào PDF trước khi merge tài liệu.
