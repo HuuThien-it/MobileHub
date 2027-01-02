@@ -684,4 +684,98 @@ class ProductCatalogValidationTest {
                 .andExpect(content().string(containsString("Không tìm thấy sản phẩm.")))
                 .andExpect(content().string(containsString("href=\"/products\"")));
     }
+
+    @Test
+    void ex04BrandFilterEdgeCasesSubstringBlankStaffSuggestionsAndInactiveGuard() throws Exception {
+        String tag = "EDG" + shortTag();
+        String appleBrand = "Apple-" + tag;
+        String samsungFullBrand = "Samsung Electronics-" + tag;
+        String inactiveOnlyBrand = "DiscontinuedBrand-" + tag;
+
+        String appleActiveSku = tag + "-AP1";
+        String appleInactiveSku = tag + "-AP2";
+        String samsungActiveSku = tag + "-SS1";
+        String inactiveOnlySku = tag + "-OFF1";
+
+        products.create(manager, appleActiveSku, "iPhone 16 " + tag, 22_000_000L, appleBrand, 12);
+        // Tạo thêm SP cùng hãng khác kiểu hoa/thường rồi ngừng bán để kiểm tra cả khử trùng gợi ý và chặn STAFF
+        String appleInactiveId = products.create(manager, appleInactiveSku, "iPhone SE " + tag, 11_000_000L, appleBrand.toUpperCase(), 12);
+        products.create(manager, samsungActiveSku, "Galaxy Z Flip " + tag, 23_000_000L, samsungFullBrand, 12);
+        String inactiveOnlyId = products.create(manager, inactiveOnlySku, "Điện thoại ngừng bán " + tag, 6_000_000L, inactiveOnlyBrand, 12);
+
+        products.discontinue(manager, appleInactiveId);
+        products.discontinue(manager, inactiveOnlyId);
+
+        // 1. Biên khoảng trắng đầu/cuối ("  Apple-...  ") và chữ hoa/thường hỗn hợp ("aPpLe-...")
+        String mixedCaseApple = "  aPpLe-" + tag.toLowerCase() + "  ";
+        List<ProductService.Row> mixedManagerRows = products.search("", mixedCaseApple, true, ProductService.StatusFilter.ALL);
+        assertEquals(2, mixedManagerRows.size());
+
+        mvc.perform(get("/products").param("brand", mixedCaseApple).with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("brand", mixedCaseApple.trim()))
+                .andExpect(content().string(containsString(appleActiveSku)))
+                .andExpect(content().string(not(containsString(appleInactiveSku))));
+
+        // 2. Chuỗi rỗng "" và chuỗi toàn khoảng trắng "   " không làm lọc sai kết quả
+        assertEquals(4, products.search(tag, "", true, ProductService.StatusFilter.ALL).size());
+        assertEquals(4, products.search(tag, "    ", true, ProductService.StatusFilter.ALL).size());
+        assertEquals(2, products.search(tag, "   ", false, ProductService.StatusFilter.ALL).size());
+
+        mvc.perform(get("/products").param("q", tag).param("brand", "   ").with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("brand", ""))
+                .andExpect(content().string(containsString(appleActiveSku)))
+                .andExpect(content().string(containsString(appleInactiveSku)))
+                .andExpect(content().string(containsString(samsungActiveSku)))
+                .andExpect(content().string(containsString(inactiveOnlySku)));
+
+        // 3. Quy tắc contains (chuỗi con không phân biệt hoa/thường) và hãng không tồn tại
+        String subQuery = "  eLeCtRoNiCs-" + tag.toLowerCase() + " ";
+        List<ProductService.Row> subMatches = products.search("", subQuery, true, ProductService.StatusFilter.ALL);
+        assertEquals(1, subMatches.size());
+        assertEquals(samsungActiveSku, subMatches.getFirst().sku());
+
+        mvc.perform(get("/products").param("brand", subQuery).with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(samsungActiveSku)))
+                .andExpect(content().string(not(containsString(appleActiveSku))));
+
+        assertTrue(products.search("", "KhongCoHangNay-" + uid(), true, ProductService.StatusFilter.ALL).isEmpty());
+        mvc.perform(get("/products").param("brand", "KhongCoHangNay-" + uid()).with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Không tìm thấy sản phẩm.")));
+
+        // 4. Danh sách gợi ý hãng (availableBrands & <datalist>) của STAFF không lộ hãng chỉ có SP ngừng bán
+        List<String> managerBrands = products.availableBrands(true);
+        List<String> staffBrands = products.availableBrands(false);
+        assertTrue(managerBrands.stream().anyMatch(b -> b.equalsIgnoreCase(inactiveOnlyBrand)));
+        assertEquals(1, managerBrands.stream().filter(b -> b.equalsIgnoreCase(appleBrand)).count());
+        assertTrue(staffBrands.stream().anyMatch(b -> b.equalsIgnoreCase(appleBrand)));
+        assertTrue(staffBrands.stream().anyMatch(b -> b.equalsIgnoreCase(samsungFullBrand)));
+        assertFalse(staffBrands.stream().anyMatch(b -> b.equalsIgnoreCase(inactiveOnlyBrand)));
+
+        mvc.perform(get("/products").with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("value=\"" + appleBrand + "\"")))
+                .andExpect(content().string(not(containsString(inactiveOnlyBrand))));
+
+        // 5. STAFF truyền thẳng status=INACTIVE trên URL (kèm hoặc không kèm brand) vẫn bị chặn, không lộ SP ngừng bán
+        mvc.perform(get("/products")
+                        .param("brand", appleBrand)
+                        .param("status", "INACTIVE")
+                        .with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString(appleInactiveSku))))
+                .andExpect(content().string(not(containsString(appleActiveSku))))
+                .andExpect(content().string(containsString("Không tìm thấy sản phẩm.")));
+
+        mvc.perform(get("/products")
+                        .param("brand", inactiveOnlyBrand)
+                        .param("status", "INACTIVE")
+                        .with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString(inactiveOnlySku))))
+                .andExpect(content().string(containsString("Không tìm thấy sản phẩm.")));
+    }
 }
