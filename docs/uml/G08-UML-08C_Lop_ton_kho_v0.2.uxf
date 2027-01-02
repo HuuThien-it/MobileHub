@@ -1,25 +1,159 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <diagram program="umlet" version="15.1">
   <zoom_level>10</zoom_level>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>20</x>
-      <y>12</y>
-      <w>2130</w>
-      <h>45</h>
+      <x>12</x>
+      <y>10</y>
+      <w>1479</w>
+      <h>42</h>
     </coordinates>
-    <panel_attributes>UML-08C – Thiết kế tồn kho
+    <panel_attributes>UML-08C – Thiết kế tồn kho và phiếu nhập
 bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>511</x>
+      <y>146</y>
+      <w>163</w>
+      <h>98</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;53;36;100;57;149;80</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>204</x>
+      <y>152</y>
+      <w>209</w>
+      <h>240</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>195;18;148;70;72;157;14;222</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>425</x>
+      <y>152</y>
+      <w>28</w>
+      <h>250</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;14;73;14;165;14;232</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>931</x>
+      <y>298</y>
+      <w>296</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;133;46;266;76;266;76;266;76;269;77;282;82</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>289</x>
+      <y>298</y>
+      <w>298</w>
+      <h>101</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>284;18;165;46;32;76;32;76;32;76;28;77;14;83</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>517</x>
+      <y>300</y>
+      <w>163</w>
+      <h>102</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>149;18;109;38;62;60;14;84</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>662</x>
+      <y>300</y>
+      <w>80</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>66;18;51;40;33;66;14;94</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>769</x>
+      <y>300</y>
+      <w>63</w>
+      <h>102</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;24;36;35;58;49;84</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>824</x>
+      <y>300</y>
+      <w>127</w>
+      <h>280</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;61;45;113;74;113;74;113;74;113;186;113;186;113;186;105;220;95;262</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>852</x>
+      <y>300</y>
+      <w>187</w>
+      <h>106</h>
+    </coordinates>
+    <panel_attributes>lt=..&gt;</panel_attributes>
+    <additional_attributes>14;18;78;45;146;74;146;74;146;74;154;78;173;88</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1327</x>
+      <y>468</y>
+      <w>28</w>
+      <h>92</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1</panel_attributes>
+    <additional_attributes>14;18;14;33;14;49;14;74</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>844</x>
+      <y>458</y>
+      <w>58</w>
+      <h>122</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>14;18;22;41;32;70;44;104</additional_attributes>
+  </element>
+  <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>783</x>
-      <y>80</y>
-      <w>246</w>
-      <h>102</h>
+      <x>353</x>
+      <y>78</y>
+      <w>172</w>
+      <h>92</h>
     </coordinates>
     <panel_attributes>InventoryController
 --
@@ -30,38 +164,54 @@ replenish()</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>707</x>
-      <y>257</y>
-      <w>398</w>
-      <h>102</h>
+      <x>573</x>
+      <y>226</y>
+      <w>372</w>
+      <h>92</h>
     </coordinates>
     <panel_attributes>InventoryService
 --
-replenish(actor, requestId, id, qty)
+replenishReceiptResult(actor, requestId, id, qty)
 receipts(actor)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>25</x>
-      <y>450</y>
-      <w>384</w>
-      <h>102</h>
+      <x>1214</x>
+      <y>374</y>
+      <w>255</w>
+      <h>112</h>
     </coordinates>
-    <panel_attributes>ProductService
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+InventoryService.ReceiptResult
 --
-search(keyword, includeInactive)
-require(id), stock(product)</panel_attributes>
+receipt: StockReceipt
+replayed: boolean</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>1868</x>
-      <y>450</y>
-      <w>287</w>
-      <h>102</h>
+      <x>35</x>
+      <y>374</y>
+      <w>268</w>
+      <h>112</h>
+    </coordinates>
+    <panel_attributes>ProductService
+--
+search(keyword, includeInactive)
+require(id)
+stock(product)</panel_attributes>
+    <additional_attributes />
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>337</x>
+      <y>384</y>
+      <w>203</w>
+      <h>92</h>
     </coordinates>
     <panel_attributes>Accounts
 --
@@ -72,10 +222,10 @@ require(username, role)</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>469</x>
-      <y>461</y>
-      <w>147</w>
-      <h>80</h>
+      <x>574</x>
+      <y>394</y>
+      <w>155</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>StoreLock
 --
@@ -85,10 +235,10 @@ acquire()</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>796</x>
-      <y>450</y>
-      <w>219</w>
-      <h>102</h>
+      <x>764</x>
+      <y>384</y>
+      <w>156</w>
+      <h>92</h>
     </coordinates>
     <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
 UniqueInventory
@@ -99,10 +249,10 @@ save(item)</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>620</x>
-      <y>642</y>
-      <w>269</w>
-      <h>124</h>
+      <x>812</x>
+      <y>562</y>
+      <w>190</w>
+      <h>112</h>
     </coordinates>
     <panel_attributes>&lt;&lt;Salespoint&gt;&gt;
 UniqueInventoryItem
@@ -114,151 +264,48 @@ increaseQuantity(qty)</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>1075</x>
-      <y>450</y>
-      <w>318</w>
-      <h>102</h>
+      <x>1241</x>
+      <y>542</y>
+      <w>200</w>
+      <h>152</h>
     </coordinates>
-    <panel_attributes>StockReceipt
+    <panel_attributes>&lt;&lt;immutable&gt;&gt;
+StockReceipt
 --
-id, productId, sku
-actor, quantity, receivedAt</panel_attributes>
+id, requestId, actorId
+productId, sku, actor
+quantity, receivedAt
+resultingQuantity: Long</panel_attributes>
     <additional_attributes />
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>1452</x>
-      <y>461</y>
-      <w>356</w>
-      <h>80</h>
+      <x>1024</x>
+      <y>374</y>
+      <w>155</w>
+      <h>112</h>
     </coordinates>
     <panel_attributes>EntityManager
 --
-find(), persist(), createQuery()</panel_attributes>
+createQuery()
+persist()
+flush()</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>Relation</id>
+    <id>UMLGeneric</id>
     <coordinates>
-      <x>893</x>
-      <y>168</y>
-      <w>33</w>
-      <h>101</h>
+      <x>12</x>
+      <y>722</y>
+      <w>1479</w>
+      <h>64</h>
     </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;13;32;13;53;13;73</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>310</x>
-      <y>168</y>
-      <w>523</w>
-      <h>303</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>503;14;375;82;147;203;13;275</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1016</x>
-      <y>159</y>
-      <w>857</w>
-      <h>315</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;215;81;615;214;837;287</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>398</x>
-      <y>344</y>
-      <w>349</w>
-      <h>129</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>329;14;232;41;112;74;13;101</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1092</x>
-      <y>325</y>
-      <w>782</w>
-      <h>157</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;287;55;746;125;746;125;746;125;752;126;762;129</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>585</x>
-      <y>344</y>
-      <w>201</w>
-      <h>134</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>181;14;126;33;76;51;76;51;76;51;44;79;13;106</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>893</x>
-      <y>344</y>
-      <w>33</w>
-      <h>118</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;13;37;13;65;13;90</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>745</x>
-      <y>344</y>
-      <w>132</w>
-      <h>311</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>112;14;72;54;21;105;21;105;21;105;16;208;13;283</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>979</x>
-      <y>344</y>
-      <w>222</w>
-      <h>126</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;
-tạo / kiểm trùng</panel_attributes>
-    <additional_attributes>13;14;57;40;112;71;158;98</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1082</x>
-      <y>344</y>
-      <w>408</w>
-      <h>140</h>
-    </coordinates>
-    <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>13;14;129;44;277;83;388;112</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>787</x>
-      <y>537</y>
-      <w>109</w>
-      <h>133</h>
-    </coordinates>
-    <panel_attributes>lt=-
-quản lý</panel_attributes>
-    <additional_attributes>81;14;61;41;35;76;13;105</additional_attributes>
+    <panel_attributes>ReceiptResult.replayed phân biệt nhập mới và xác minh cũ.
+StockReceipt.resultingQuantity là tồn lúc ghi phiếu, null chỉ dành cho legacy cần đối soát.
+valign=top
+halign=left
+bg=white</panel_attributes>
+    <additional_attributes />
   </element>
 </diagram>

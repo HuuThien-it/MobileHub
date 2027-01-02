@@ -1,42 +1,61 @@
-@startuml
+@startuml G08-UML-08D-P1
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
-skinparam classAttributeIconSize 0
 skinparam dpi 160
-hide empty members
 
-title UML-08D – Thiết kế giỏ hàng
+hide empty members
+skinparam classAttributeIconSize 0
 top to bottom direction
+title UML-08D – Thiết kế giỏ và báo giá phía máy chủ
 class "SalesController" as V {
   show()
   change(), remove(), checkout()
 }
 class "CartService" as S {
-  change(cart, id, qty, add)
-  quote(cart): Quote
+  change(actor, cart, id, qty, add)
+  quote(actor, sessionId, cart): Quote
 }
 class "Cart" as C {
-  MAX_QUANTITY_PER_PRODUCT = 1000000
-  items: Map<String, Integer>
-  items(), put(), remove(), clear()
+  id: String
+  revision: long
+  items: Map<String,Integer>
+  issuedQuote: Quote
+  state(), put(), remove(), clear()
+  invalidateIssuedQuote(), clearIfRevision()
 }
 class "ProductService" as P {
-  require(id), stock(product)
+  require(id)
+  stock(product)
 }
-class "CartService.Quote" as Q {
-  id, lines, total
+class "Accounts" as A {
+  require(username, role)
 }
-class "CartService.Line" as L {
-  id, name, quantity
-  unitPrice, subtotal
+class "CartService.Quote" as Q <<record>> {
+  id, actorId, sessionId, cartId
+  revision, lines, total
+  matchesCart(state): boolean
+}
+class "CartService.Line" as L <<record>> {
+  id, sku, name
+  quantity, unitPrice, subtotal
+}
+class "Cart.State" as CS <<record>> {
+  id, revision, items
 }
 V ..> S
-V ..> C : HTTP session
-V ..> Q : HTTP session
+V ..> C
+V ..> Q
 S ..> C
 S ..> P
-S ..> Q : tạo
-Q "1" *-- "0..*" L
+S ..> A
+S ..> Q
+C ..> CS
+C "1" -- "0..1" Q
+Q "1" *-- "1..*" L
+legend bottom
+Cart thuộc HTTP session, không lưu database và không giữ chỗ tồn.
+Giỏ rỗng không có quote. Một quote bất biến: tái sử dụng khi cùng actor/session/cart/revision/snapshot.
+endlegend
 @enduml

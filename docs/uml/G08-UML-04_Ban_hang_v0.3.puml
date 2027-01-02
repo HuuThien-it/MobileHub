@@ -1,74 +1,145 @@
-@startuml
+@startuml G08-UML-04-P1
 skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
-skinparam classAttributeIconSize 0
 skinparam dpi 160
-hide empty members
 
 hide footbox
-skinparam responseMessageBelowArrow true
-title UML-04 – Bán hàng (UC-06, UC-07)
+title UML-04.1 – Thiết kế giỏ và báo giá (UC-06)
 actor "Nhân viên" as S
 boundary "SalesController" as V
 control "CartService" as C
-control "CheckoutService" as Q
+entity "Cart" as G
 control "ProductService" as P
-entity "OrderManagement" as O
-control "InventoryOrderEventListener" as I
-entity "EntityManager" as R
-alt Thêm / cập nhật
-S -> V : Chọn sản phẩm, số lượng
-alt Số lượng là số nguyên
-V -> C : change(cart, id, qty, add)
+S -> V : POST /cart/change hoặc /remove
+alt Thêm hoặc sửa, số lượng nguyên
+V -> C : change(actor, cart, id, qty, add)
 C -> P : require(id), stock(product)
-alt Hợp lệ: ≤ 1.000.000 mỗi SKU, ≤ 100 dòng
-C --> V : Giỏ đã cập nhật
-V -> V : Hủy báo giá cũ
-else Sai lượng / ngừng bán / thiếu tồn
-C --> V : Báo lỗi, giữ giỏ
+alt STAFF, hàng active, đủ tồn, giới hạn hợp lệ
+C -> G : put(id, qty); đổi revision nếu khác
+C --> V : Cập nhật giỏ
+else Không hợp lệ
+C --> V : BusinessException; giữ giỏ
 end
-else Không phải số nguyên
-V --> S : Báo lỗi, giữ giỏ
+else Xóa dòng
+V -> G : remove(id); đổi revision nếu có dòng
+else Số lượng không nguyên
+V --> S : Báo lỗi; giữ giỏ
 end
-else Xóa sản phẩm
-S -> V : remove(id)
-V -> V : cart.remove(id); hủy báo giá cũ
+S -> V : GET /cart
+alt Có lệnh pending hoặc quote đã bán khớp giỏ
+V --> S : Hiển thị trạng thái xác minh / đã bán
+else Giỏ bình thường
+V -> C : quote(actor, sessionId, cart)
+C -> G : state(), issuedQuote()
+alt Giỏ rỗng
+C --> V : null; không phát quoteId
+else Giỏ có dòng
+C -> P : Lấy SKU, tên, giá, active
+alt Dữ liệu không hợp lệ
+C -> G : invalidateIssuedQuote()
+C --> V : Báo lỗi / loại hàng ngừng bán
+else Dữ liệu hợp lệ
+C -> G : So binding, revision, lines, total
+C --> V : Quote cũ nếu khớp; khác thì lưu quote mới
 end
-S -> V : Xem giỏ
-V -> C : quote(cart)
-C --> V : Báo giá VND + mã xác nhận / lỗi
-S -> V : Xác nhận bán hàng
-V -> Q : confirm(actor, requestId, quote, failure)
-Q -> Q : Kiểm quyền STAFF; khóa DB
-alt UUID không hợp lệ
-Q --> V : Từ chối, giữ giỏ
-else UUID hợp lệ
-Q -> R : Tra SaleRequest theo actor + mã
-alt Mã đã hoàn tất
-Q -> Q : Đối chiếu fingerprint / kết quả
-alt Cùng nội dung hoặc gửi lại mã cũ
-Q --> V : Mã đơn cũ; giữ giỏ mới (nếu có)
-else Nội dung khác
-Q --> V : Từ chối, giữ nguyên giỏ
+end
+end
+@enduml
+@startuml G08-UML-04-P2
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 160
+
+hide footbox
+title UML-04.2 – Thiết kế checkout, binding và replay (UC-07)
+actor "Nhân viên" as S
+boundary "SalesController" as V
+control "CheckoutService" as C
+entity "SaleRequest/DB" as R
+entity "Cart" as G
+control "ProductService" as P
+control "OrderManagement" as O
+control "SnapshotReader" as F
+S -> V : POST /cart/checkout(requestId, quoteId, failure)
+alt Có pending với mã/nội dung khác
+V --> S : Yêu cầu xác minh lệnh cũ
+else Lệnh mới hoặc đúng pending
+V -> C : confirm(actor, sessionId, requestId, quoteId, cart, quote, failure)
+C -> C : Kiểm STAFF, UUID; StoreLock.acquire()
+C -> R : findRequest theo actorId + requestId
+alt Mã đã commit
+C -> R : Kiểm binding, sessionFingerprint, quoteId, fingerprint
+C -> O : Kiểm COMPLETED và đúng seller
+C -> F : readCompleted(order)
+alt Binding và snapshot hợp lệ, không mô phỏng lỗi
+C --> V : Result(orderId, false)
+else Xung đột hoặc legacy thiếu binding/snapshot
+C --> V : BusinessException; không bán lại
 end
 else Mã mới
-Q -> P : Kiểm giá, tên, lượng, trạng thái và tồn
-Q -> Q : Đối chiếu tổng; PaymentSimulation.accept()
-alt Không hợp lệ hoặc thất bại
-Q --> V : Thông báo lỗi, giữ giỏ
-else Hợp lệ
-Q -> O : save(order); payOrder(order)
-Q -> O : completeOrder(order)
-O -> I : OrderCompleted: giảm tồn một lần
-Q -> R : persist(SaleRequest); flush()
-alt Commit thành công
-Q --> V : Mã đơn đã hoàn tất
-V --> S : Xóa đúng giỏ đã bán; mở đơn
-else Lỗi giao dịch
-Q --> V : Rollback đơn, tồn và mã; giữ giỏ
+C -> G : matchesCart(state), actor/session và quoteId
+C -> R : Kiểm quoteId chưa tiêu thụ
+loop Mỗi dòng khi quote hợp lệ
+C -> P : Kiểm active, SKU/tên/giá, tồn và lượng
 end
+alt Sai binding, quote đã dùng, dữ liệu hoặc tồn sai
+C --> V : BusinessException; giữ giỏ
+else Hợp lệ
+C -> C : Tiếp tục confirm trong phần 3
+end
+end
+end
+@enduml
+@startuml G08-UML-04-P3
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam dpi 160
+
+hide footbox
+title UML-04.3 – Giao dịch bán mới và xử lý kết quả (UC-07)
+actor "Nhân viên" as S
+boundary "SalesController" as V
+control "CheckoutService" as C
+control "PaymentSimulation" as P
+entity "OrderManagement" as O
+control "InventoryOrderEventListener" as I
+control "SnapshotWriter" as F
+entity "EntityManager" as R
+C -> C : Tiếp tục confirm sau kiểm tra phần 2
+C -> P : accept(simulateFailure)
+alt Mô phỏng thất bại
+C --> V : BusinessException; không ghi đơn
+else Chấp nhận
+group Cùng giao dịch bán
+C -> O : save(order), payOrder(order)
+C -> O : completeOrder(order)
+O -> I : OrderCompleted; giảm tồn một lần
+C -> F : insertAll(saleSnapshots) - insert only
+C -> R : persist(SaleRequest); flush()
+end
+alt Transaction proxy trả sau commit
+C --> V : Result(orderId, true)
+V --> S : clearIfRevision đúng giỏ; mở đơn
+else Lỗi nghiệp vụ đã xác định
+C --> V : Rollback; giữ giỏ
+else Lỗi persistence hoặc commit chưa rõ
+C --> V : Exception; giữ Pending gốc
+V -> C : recover(actor, session, requestId, quoteId, quote, failure)
+C -> R : Tra kết quả đã commit, read-only TX
+alt Xác minh được đơn cũ hợp lệ
+C --> V : Result(orderId, false); không dọn giỏ mới
+V --> S : Mở đơn đã lưu
+else Xung đột / legacy không xác minh được
+C --> V : Từ chối, cần đối soát
+else Chưa xác định
+C --> V : Không có kết quả xác minh
+V --> S : Giữ cùng mã và nội dung để thử lại
 end
 end
 end

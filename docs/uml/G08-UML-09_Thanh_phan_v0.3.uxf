@@ -14,16 +14,16 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLComponent</id>
+    <id>UMLClass</id>
     <coordinates>
       <x>400</x>
       <y>53</y>
       <w>300</w>
       <h>68</h>
     </coordinates>
-    <panel_attributes>*Giao diện web*
-Thymeleaf / Spring MVC
-bg=white</panel_attributes>
+    <panel_attributes>&lt;&lt;component&gt;&gt;
+*Giao diện web*
+Thymeleaf / Spring MVC</panel_attributes>
     <additional_attributes />
   </element>
   <element>
@@ -39,68 +39,68 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLComponent</id>
+    <id>UMLClass</id>
     <coordinates>
       <x>76</x>
       <y>204</y>
       <w>172</w>
-      <h>64</h>
+      <h>82</h>
     </coordinates>
-    <panel_attributes>*Tài khoản*
-(account)
-bg=white</panel_attributes>
+    <panel_attributes>&lt;&lt;component&gt;&gt;
+*Tài khoản*
+(account)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLComponent</id>
+    <id>UMLClass</id>
     <coordinates>
       <x>271</x>
       <y>204</y>
       <w>172</w>
-      <h>64</h>
+      <h>82</h>
     </coordinates>
-    <panel_attributes>*Sản phẩm*
-(catalog)
-bg=white</panel_attributes>
+    <panel_attributes>&lt;&lt;component&gt;&gt;
+*Sản phẩm*
+(catalog)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLComponent</id>
+    <id>UMLClass</id>
     <coordinates>
       <x>466</x>
       <y>204</y>
       <w>172</w>
-      <h>64</h>
+      <h>82</h>
     </coordinates>
-    <panel_attributes>*Tồn kho*
-(inventory)
-bg=white</panel_attributes>
+    <panel_attributes>&lt;&lt;component&gt;&gt;
+*Tồn kho*
+(inventory)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLComponent</id>
+    <id>UMLClass</id>
     <coordinates>
       <x>661</x>
       <y>204</y>
       <w>172</w>
-      <h>64</h>
+      <h>82</h>
     </coordinates>
-    <panel_attributes>*Bán hàng*
-(sales)
-bg=white</panel_attributes>
+    <panel_attributes>&lt;&lt;component&gt;&gt;
+*Bán hàng*
+(sales)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLComponent</id>
+    <id>UMLClass</id>
     <coordinates>
       <x>856</x>
       <y>204</y>
       <w>172</w>
-      <h>64</h>
+      <h>82</h>
     </coordinates>
-    <panel_attributes>*Lịch sử đơn*
-(order)
-bg=white</panel_attributes>
+    <panel_attributes>&lt;&lt;component&gt;&gt;
+*Lịch sử đơn*
+(order)</panel_attributes>
     <additional_attributes />
   </element>
   <element>
@@ -116,43 +116,43 @@ bg=white</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLComponent</id>
+    <id>UMLClass</id>
     <coordinates>
       <x>148</x>
       <y>375</y>
       <w>310</w>
       <h>70</h>
     </coordinates>
-    <panel_attributes>*Dùng chung*
-Spring Security / StoreLock
-bg=white</panel_attributes>
+    <panel_attributes>&lt;&lt;component&gt;&gt;
+*Dùng chung*
+Spring Security / StoreLock</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLComponent</id>
+    <id>UMLClass</id>
     <coordinates>
       <x>642</x>
       <y>375</y>
       <w>310</w>
-      <h>70</h>
+      <h>83</h>
     </coordinates>
-    <panel_attributes>*Salespoint 10.1.0*
+    <panel_attributes>&lt;&lt;component&gt;&gt;
+*Salespoint 10.1.0*
 Catalog / Inventory
-Order / UserAccount
-bg=white</panel_attributes>
+Order / UserAccount</panel_attributes>
     <additional_attributes />
   </element>
   <element>
-    <id>UMLComponent</id>
+    <id>UMLClass</id>
     <coordinates>
       <x>400</x>
-      <y>476</y>
+      <y>471</y>
       <w>300</w>
-      <h>56</h>
+      <h>69</h>
     </coordinates>
-    <panel_attributes>*JPA / Hibernate*
-EntityManager
-bg=white</panel_attributes>
+    <panel_attributes>&lt;&lt;component&gt;&gt;
+*JPA / Hibernate*
+EntityManager</panel_attributes>
     <additional_attributes />
   </element>
   <element>
@@ -200,7 +200,7 @@ bg=white</panel_attributes>
       <h>55</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>12;12;12;27;175;27;175;43</additional_attributes>
+    <additional_attributes>12;12;12;27;175;27;175;38</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -211,7 +211,7 @@ bg=white</panel_attributes>
       <h>55</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>175;12;175;27;12;27;12;43</additional_attributes>
+    <additional_attributes>175;25;175;27;12;27;12;38</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -222,7 +222,7 @@ bg=white</panel_attributes>
       <h>81</h>
     </coordinates>
     <panel_attributes>lt=..&gt;</panel_attributes>
-    <additional_attributes>12;12;12;69</additional_attributes>
+    <additional_attributes>12;20;12;69</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>

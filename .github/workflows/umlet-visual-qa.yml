@@ -50,6 +50,13 @@ jobs:
               assert w>50 and h>50, f
               print('UMLet export PASS', p.name, w,h,hashlib.sha256(f.read_bytes()).hexdigest())
           PY
+      - name: Verify updated PlantUML syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.4/plantuml-1.2025.4.jar -o "${RUNNER_TEMP}/plantuml.jar"
+          java -jar "${RUNNER_TEMP}/plantuml.jar" -checkonly -failfast2 docs/uml/G08-UML-04*.puml docs/uml/G08-UML-06*.puml docs/uml/G08-UML-08C*.puml docs/uml/G08-UML-08D*.puml docs/uml/G08-UML-08E*.puml docs/uml/G08-UML-10*.puml docs/uml/G08-UML-11*.puml
+          echo 'Updated PlantUML syntax PASS'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

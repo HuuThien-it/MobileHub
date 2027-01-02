@@ -3,17 +3,19 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontSize 14
-skinparam classAttributeIconSize 0
 skinparam dpi 160
-hide empty members
-
-title UML-10 – Trạng thái đơn hàng Salespoint
+title UML-10 – Trạng thái đơn bán (Salespoint 10.1)
 top to bottom direction
 state "Đơn mở (OPEN)" as Open
 state "Đã thanh toán (PAID)" as Paid
 state "Hoàn tất (COMPLETED)" as Done
-[*] --> Open : tạo đơn [báo giá hợp lệ]
+[*] --> Open : tạo đơn [đã kiểm báo giá]
 Open --> Paid : payOrder() [thành công]
 Paid --> Done : completeOrder() / OrderCompleted
-Done --> [*] : commit giao dịch
+Done --> [*] : commit đơn, tồn, snapshot và mã
+note right of Done
+Chỉ COMPLETED đã commit là đơn bán thành công.
+Lỗi đã xác định: rollback, không tạo FAILED/CANCELED bền vững.
+Kết quả chưa rõ: xác minh cùng mã.
+end note
 @enduml
