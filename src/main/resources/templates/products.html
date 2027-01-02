@@ -42,6 +42,21 @@
     main.catalog-workspace .catalog-table tbody tr.catalog-row-inactive {
         background: #faf6ef;
     }
+    main.catalog-workspace .catalog-status-filter {
+        width: auto;
+        min-width: 158px;
+    }
+    main.catalog-workspace .catalog-stock.stock-missing {
+        color: #805b20;
+        background: #fbf1dc;
+        border: 1px solid #dec28a;
+        white-space: nowrap;
+    }
+    main.catalog-workspace .catalog-missing-note {
+        color: #805b20;
+        font-size: 12px;
+        font-weight: 600;
+    }
     main.catalog-workspace .catalog-manager-actions {
         display: flex;
         flex-wrap: wrap;
@@ -98,7 +113,8 @@
             width: 100%;
         }
     }
-    @media (max-width: 480px) {
+        @media (max-width: 480px) {
+        main.catalog-workspace .catalog-status-filter,
         main.catalog-workspace .catalog-search .catalog-button,
         main.catalog-workspace .catalog-buy {
             width: 100%;
@@ -160,6 +176,11 @@
                     <span class="catalog-search-icon" aria-hidden="true"></span>
                     <input name="q" th:value="${q}" placeholder="Tìm theo mã SKU hoặc tên sản phẩm" aria-label="Tìm theo mã SKU hoặc tên sản phẩm">
                 </div>
+                <select th:if="${manager}" name="status" class="catalog-status-filter" aria-label="Lọc theo trạng thái">
+                    <option value="ALL" th:selected="${status == null or status == 'ALL'}">Tất cả</option>
+                    <option value="ACTIVE" th:selected="${status == 'ACTIVE'}">Đang kinh doanh</option>
+                    <option value="INACTIVE" th:selected="${status == 'INACTIVE'}">Ngừng kinh doanh</option>
+                </select>
                 <button class="catalog-button" type="submit">Tìm kiếm</button>
                 <a class="catalog-reset" th:href="@{/products}">Xóa lọc</a>
             </form>
@@ -188,7 +209,9 @@
                         <td role="cell" class="catalog-number catalog-price"><span class="catalog-mobile-label" aria-hidden="true">Giá bán</span><span th:text="${#numbers.formatInteger(p.price,1,'POINT') + ' đ'}"></span></td>
                         <td role="cell" class="catalog-number">
                             <span class="catalog-mobile-label" aria-hidden="true">Tồn kho</span>
-                            <span class="catalog-stock" th:classappend="${p.stock == 0 ? 'stock-empty' : 'stock-available'}" th:text="${p.stock}"></span>
+                            <span th:if="${p.missingStock}" class="catalog-stock stock-missing">Thiếu mục tồn kho</span>
+                            <span th:if="${!p.missingStock and p.stock == 0}" class="catalog-stock stock-empty">Hết hàng (0)</span>
+                            <span th:if="${!p.missingStock and p.stock > 0}" class="catalog-stock stock-available" th:text="${p.stock}"></span>
                         </td>
                         <td role="cell" class="catalog-actions">
                             <div th:if="${manager}" class="catalog-manager-actions">
@@ -203,25 +226,27 @@
                                         <label>Thương hiệu<input name="brand" maxlength="100" th:value="${p.brand}" required></label>
                                         <label>Giá<input name="price" type="number" min="1" max="1000000000" step="1" th:value="${p.price}" required></label>
                                         <label>Bảo hành<input name="warranty" type="number" min="0" max="120" step="1" th:value="${p.warranty}" required></label>
-                                        <label>Trạng thái<select name="active"><option value="true" th:selected="${p.active}">Đang bán</option><option value="false" th:selected="${!p.active}">Ngừng bán</option></select></label>
                                         <button class="catalog-button" type="submit">Lưu thay đổi</button>
                                     </form>
                                 </details>
-                                <form th:if="${p.active}" th:action="@{/manage/products/{id}/discontinue(id=${p.id})}" method="post">
+                                <form th:if="${p.active}" th:action="@{/manage/products/{id}/discontinue(id=${p.id})}" method="post"
+                                      onsubmit="return confirm('Xác nhận ngừng kinh doanh sản phẩm này?');">
                                     <button class="catalog-status-btn is-discontinue" type="submit" th:aria-label="|Ngừng bán ${p.name}|">Ngừng bán</button>
                                 </form>
-                                <form th:unless="${p.active}" th:action="@{/manage/products/{id}/reactivate(id=${p.id})}" method="post">
+                                <form th:unless="${p.active}" th:action="@{/manage/products/{id}/reactivate(id=${p.id})}" method="post"
+                                      onsubmit="return confirm('Xác nhận kích hoạt lại sản phẩm này?');">
                                     <button class="catalog-status-btn is-reactivate" type="submit" th:aria-label="|Kích hoạt lại ${p.name}|">Kích hoạt lại</button>
                                 </form>
                             </div>
-                            <form th:if="${!manager and p.stock>0}" th:action="@{/cart/change}" method="post" class="inline catalog-buy">
+                            <form th:if="${!manager and !p.missingStock and p.stock > 0}" th:action="@{/cart/change}" method="post" class="inline catalog-buy">
                                 <input type="hidden" name="id" th:value="${p.id}">
                                 <input type="hidden" name="add" value="true">
                                 <input type="hidden" name="fromProducts" value="true">
                                 <input th:aria-label="|Số lượng – ${p.name}|" name="quantity" type="number" value="1" min="1" th:max="${p.stock}" required>
                                 <button class="catalog-button" type="submit" th:aria-label="|Thêm vào giỏ – ${p.name}|">Thêm vào giỏ</button>
                             </form>
-                            <span th:if="${!manager and p.stock==0}" class="muted catalog-out">Hết hàng</span>
+                            <span th:if="${!manager and !p.missingStock and p.stock == 0}" class="muted catalog-out">Hết hàng (0)</span>
+                            <span th:if="${!manager and p.missingStock}" class="catalog-missing-note">Thiếu mục tồn kho</span>
                         </td>
                     </tr>
                     <tr role="row" th:if="${products.empty}">

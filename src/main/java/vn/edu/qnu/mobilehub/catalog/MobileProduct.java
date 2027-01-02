@@ -20,8 +20,11 @@ public class MobileProduct extends Product {
         this.warrantyMonths = warrantyMonths;
         this.active = true;
     }
+    public void updateInfo(String name, MonetaryAmount price, String brand, int warrantyMonths) {
+        setName(name); setPrice(price); this.brand = brand; this.warrantyMonths = warrantyMonths;
+    }
     public void update(String name, MonetaryAmount price, String brand, int warrantyMonths, boolean active) {
-        setName(name); setPrice(price); this.brand = brand; this.warrantyMonths = warrantyMonths; this.active = active;
+        updateInfo(name, price, brand, warrantyMonths); this.active = active;
     }
     public void discontinue() { this.active = false; }
     public void reactivate() { this.active = true; }

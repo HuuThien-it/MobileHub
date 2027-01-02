@@ -69,10 +69,22 @@
             <div class="total" th:text="${#numbers.formatInteger(quote.total,1,'POINT')+' đ'}"></div>
             <form th:action="@{/cart/checkout}" method="post" class="stack">
                 <input type="hidden" name="requestId" th:value="${quote.id}">
+                <input type="hidden" name="quoteId" th:value="${quote.id}">
                 <label>Kết quả mô phỏng<select name="simulateFailure"><option value="false">Thành công</option><option value="true">Thất bại (kiểm thử)</option></select></label>
-                <button th:disabled="${items.empty}">Xác nhận bán hàng</button>
+                <p th:if="${completedCart}" class="pos-note">Giỏ này đã bán thành công. Kiểm tra và cập nhật giỏ trước khi bán tiếp.</p>
+                <button th:disabled="${items.empty or pendingCheckout != null or completedCart == true}">Xác nhận bán hàng</button>
             </form>
         </aside>
+        <section th:if="${pendingCheckout != null}" class="panel" aria-labelledby="pending-sale-title">
+            <h2 id="pending-sale-title">Xác minh giao dịch trước</h2>
+            <p>Chưa rõ kết quả. Gửi lại đúng yêu cầu cũ để xác minh, không tạo mã bán mới.</p>
+            <form th:action="@{/cart/checkout}" method="post">
+                <input type="hidden" name="requestId" th:value="${pendingCheckout.requestId}">
+                <input type="hidden" name="quoteId" th:value="${pendingCheckout.quoteId}">
+                <input type="hidden" name="simulateFailure" th:value="${pendingCheckout.simulateFailure}">
+                <button>Xác minh lại cùng mã</button>
+            </form>
+        </section>
     </div>
 </main>
 </body>

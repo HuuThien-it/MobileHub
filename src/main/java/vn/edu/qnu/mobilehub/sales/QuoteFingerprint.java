@@ -16,11 +16,16 @@ final class QuoteFingerprint {
         try {
             var bytes = new ByteArrayOutputStream();
             try (var out = new DataOutputStream(bytes)) {
-                out.writeInt(1); // Version của định dạng fingerprint.
+                out.writeInt(2); // Version của định dạng fingerprint.
                 out.writeUTF(quote.id());
+                out.writeUTF(quote.actorId());
+                out.writeUTF(quote.sessionId());
+                out.writeUTF(quote.cartId());
+                out.writeLong(quote.revision());
                 out.writeInt(quote.lines().size());
                 for (var line : quote.lines().stream().sorted(Comparator.comparing(CartService.Line::id)).toList()) {
                     out.writeUTF(line.id());
+                    out.writeUTF(line.sku());
                     out.writeUTF(line.name());
                     out.writeInt(line.quantity());
                     out.writeLong(line.unitPrice());

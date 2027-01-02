@@ -2,6 +2,7 @@ package vn.edu.qnu.mobilehub.catalog;
 
 import java.util.List;
 import java.util.UUID;
+import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.catalog.Catalog;
@@ -322,16 +323,16 @@ class ProductCatalogValidationTest {
 
         // STAFF bán 2 sản phẩm ở mức giá 100_000 VND -> tồn kho còn 3
         Cart cart = new Cart();
-        carts.change(cart, productId, 2, true);
-        CartService.Quote firstQuote = carts.quote(cart);
+        carts.change(staff,cart, productId, 2, true);
+        CartService.Quote firstQuote = carts.quote(staff,"catalog-fixture",cart);
         assertEquals(200_000L, firstQuote.total());
-        String orderId = checkout.confirm(staff, firstQuote.id(), firstQuote, false);
+        String orderId = checkout.confirm(staff,"catalog-fixture",firstQuote.id(),firstQuote.id(),cart,firstQuote,false).orderId();
         assertEquals(3L, findRowAsManager(productId).stock());
 
         // Tạo sẵn một báo giá khác trước khi ngừng bán để kiểm chứng chặn thanh toán sau khi ngừng bán
         Cart pendingCart = new Cart();
-        carts.change(pendingCart, productId, 1, true);
-        CartService.Quote staleQuote = carts.quote(pendingCart);
+        carts.change(staff,pendingCart, productId, 1, true);
+        CartService.Quote staleQuote = carts.quote(staff,"catalog-fixture",pendingCart);
 
         // Ngừng bán (discontinue) qua endpoint POST -> active = false, không xóa vật lý
         mvc.perform(post("/manage/products/" + productId + "/discontinue")
@@ -347,8 +348,8 @@ class ProductCatalogValidationTest {
 
         // Ẩn khỏi STAFF và không cho bán hoặc nhập mới khi active = false
         assertTrue(products.search(sku, false).isEmpty());
-        assertThrows(BusinessException.class, () -> carts.change(new Cart(), productId, 1, true));
-        assertThrows(BusinessException.class, () -> checkout.confirm(staff, staleQuote.id(), staleQuote, false));
+        assertThrows(BusinessException.class, () -> carts.change(staff,new Cart(), productId, 1, true));
+        assertThrows(BusinessException.class, () -> checkout.confirm(staff,"catalog-fixture",staleQuote.id(),staleQuote.id(),pendingCart,staleQuote,false));
         assertThrows(BusinessException.class, () -> inventory.replenish(manager, uid(), productId, 2L));
         assertEquals(3L, findRowAsManager(productId).stock());
 
@@ -438,18 +439,25 @@ class ProductCatalogValidationTest {
     }
 
     @Test
-    void fr04UpdateWithoutActiveParamPreservesCurrentActiveState() throws Exception {
+    void fr04UpdateAlwaysPreservesActiveEvenWithInjectedActiveParam() throws Exception {
         String inactiveSku = "KEEP-OFF-" + shortTag();
         String inactiveId = products.create(manager, inactiveSku, "Máy ngừng bán gốc", 6_000_000L, "Nokia", 12);
         products.discontinue(manager, inactiveId);
         assertFalse(findRowAsManager(inactiveId).active());
 
-        // 1. POST update trên sản phẩm đang ngừng bán (active = false) mà KHÔNG gửi trường active -> giữ nguyên active = false
+        // Giao diện form sửa (UI-02B) không còn select/checkbox name="active", và form đổi trạng thái có confirm()
+        mvc.perform(get("/products").param("q", inactiveSku).with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("name=\"active\""))))
+                .andExpect(content().string(containsString("confirm(")));
+
+        // 1. POST update trên sản phẩm đang ngừng bán (active = false) kèm tham số giả active=true -> vẫn giữ active = false
         mvc.perform(post("/manage/products/" + inactiveId).with(user(manager).roles("MANAGER")).with(csrf())
                         .param("name", "Máy ngừng bán đã sửa giá")
                         .param("brand", "Nokia HMD")
                         .param("price", "5500000")
-                        .param("warranty", "18"))
+                        .param("warranty", "18")
+                        .param("active", "true"))
                 .andExpect(redirectedUrl("/products"))
                 .andExpect(flash().attributeExists("success"));
 
@@ -461,19 +469,7 @@ class ProductCatalogValidationTest {
         assertEquals(18, stillInactive.warranty());
         assertTrue(products.search(inactiveSku, false).isEmpty());
 
-        // 2. Gửi active không hợp lệ -> từ chối báo lỗi, không đổi dữ liệu và giữ nguyên active = false
-        mvc.perform(post("/manage/products/" + inactiveId).with(user(manager).roles("MANAGER")).with(csrf())
-                        .param("name", "Tên không được lưu")
-                        .param("brand", "Nokia HMD")
-                        .param("price", "5000000")
-                        .param("warranty", "18")
-                        .param("active", "invalid-flag"))
-                .andExpect(redirectedUrl("/products"))
-                .andExpect(flash().attributeExists("error"));
-        assertFalse(findRowAsManager(inactiveId).active());
-        assertEquals("Máy ngừng bán đã sửa giá", findRowAsManager(inactiveId).name());
-
-        // 3. POST update trên sản phẩm đang bán (active = true) mà KHÔNG gửi trường active -> giữ nguyên active = true
+        // 2. POST update trên sản phẩm đang bán (active = true) kèm tham số giả active=false -> vẫn giữ active = true
         String activeSku = "KEEP-ON-" + shortTag();
         String activeId = products.create(manager, activeSku, "Máy đang bán gốc", 9_000_000L, "Oppo", 12);
         assertTrue(findRowAsManager(activeId).active());
@@ -482,7 +478,8 @@ class ProductCatalogValidationTest {
                         .param("name", "Máy đang bán đã sửa giá")
                         .param("brand", "Oppo VN")
                         .param("price", "8800000")
-                        .param("warranty", "24"))
+                        .param("warranty", "24")
+                        .param("active", "false"))
                 .andExpect(redirectedUrl("/products"))
                 .andExpect(flash().attributeExists("success"));
 
@@ -492,5 +489,115 @@ class ProductCatalogValidationTest {
         assertEquals("Oppo VN", stillActive.brand());
         assertEquals(8_800_000L, stillActive.price());
         assertEquals(24, stillActive.warranty());
+
+        // 3. Đổi trạng thái chỉ đi qua 2 endpoint riêng discontinue / reactivate và vẫn chặn STAFF (403)
+        mvc.perform(post("/manage/products/" + activeId + "/discontinue")
+                        .with(user(staff).roles("STAFF")).with(csrf()))
+                .andExpect(status().isForbidden());
+        assertTrue(findRowAsManager(activeId).active());
+
+        mvc.perform(post("/manage/products/" + activeId + "/discontinue")
+                        .with(user(manager).roles("MANAGER")).with(csrf()))
+                .andExpect(redirectedUrl("/products"))
+                .andExpect(flash().attributeExists("success"));
+        assertFalse(findRowAsManager(activeId).active());
+
+        mvc.perform(post("/manage/products/" + activeId + "/reactivate")
+                        .with(user(staff).roles("STAFF")).with(csrf()))
+                .andExpect(status().isForbidden());
+        assertFalse(findRowAsManager(activeId).active());
+
+        mvc.perform(post("/manage/products/" + activeId + "/reactivate")
+                        .with(user(manager).roles("MANAGER")).with(csrf()))
+                .andExpect(redirectedUrl("/products"))
+                .andExpect(flash().attributeExists("success"));
+        assertTrue(findRowAsManager(activeId).active());
+    }
+
+    @Test
+    void fr03StatusFilterAllActiveInactiveCombinedWithKeywordAndStaffGuard() throws Exception {
+        String tag = "FLT" + shortTag();
+        String activeSku = tag + "-ACT";
+        String inactiveSku = tag + "-INA";
+        String otherSku = "OTHER-" + shortTag();
+
+        products.create(manager, activeSku, "Điện thoại đang bán " + tag, 12_000_000L, "Apple", 12);
+        String inactiveId = products.create(manager, inactiveSku, "Điện thoại ngừng bán " + tag, 10_000_000L, "Samsung", 12);
+        products.create(manager, otherSku, "Phụ kiện khác nhóm", 500_000L, "Anker", 6);
+        products.discontinue(manager, inactiveId);
+
+        // MANAGER lọc Tất cả (ALL) kết hợp từ khóa
+        mvc.perform(get("/products").param("q", tag).param("status", "ALL").with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Tất cả")))
+                .andExpect(content().string(containsString("Đang kinh doanh")))
+                .andExpect(content().string(containsString("Ngừng kinh doanh")))
+                .andExpect(content().string(containsString(activeSku)))
+                .andExpect(content().string(containsString(inactiveSku)))
+                .andExpect(content().string(not(containsString(otherSku))));
+
+        // MANAGER lọc Đang kinh doanh (ACTIVE) kết hợp từ khóa
+        mvc.perform(get("/products").param("q", tag).param("status", "ACTIVE").with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(activeSku)))
+                .andExpect(content().string(not(containsString(inactiveSku))));
+
+        // MANAGER lọc Ngừng kinh doanh (INACTIVE) kết hợp từ khóa
+        mvc.perform(get("/products").param("q", tag).param("status", "INACTIVE").with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString(activeSku))))
+                .andExpect(content().string(containsString(inactiveSku)));
+
+        // STAFF vẫn chỉ thấy sản phẩm đang bán dù truyền status=ALL hay cố tình truyền status=INACTIVE
+        mvc.perform(get("/products").param("q", tag).param("status", "ALL").with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(activeSku)))
+                .andExpect(content().string(not(containsString(inactiveSku))));
+
+        mvc.perform(get("/products").param("q", tag).param("status", "INACTIVE").with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString(activeSku))))
+                .andExpect(content().string(not(containsString(inactiveSku))))
+                .andExpect(content().string(containsString("Không tìm thấy sản phẩm.")));
+    }
+
+    @Test
+    void fr03StockLookupDistinguishesZeroStockFromMissingInventoryItem() throws Exception {
+        // 1. Sản phẩm có UniqueInventoryItem hợp lệ với quantity == 0 -> hiển thị "Hết hàng (0)"
+        String zeroSku = "ZERO-STK-" + shortTag();
+        String zeroId = products.create(manager, zeroSku, "Máy hết hàng chuẩn", 4_500_000L, "Realme", 12);
+        MobileProduct zeroProduct = products.require(zeroId);
+
+        assertTrue(products.findStock(zeroProduct).isPresent());
+        ProductService.Row zeroRow = findRowAsManager(zeroId);
+        assertFalse(zeroRow.missingStock());
+        assertEquals(0L, zeroRow.stock());
+
+        mvc.perform(get("/products").param("q", zeroSku).with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Hết hàng (0)")))
+                .andExpect(content().string(not(containsString("Thiếu mục tồn kho"))));
+
+        // 2. Sản phẩm bị thiếu UniqueInventoryItem (Optional.empty) -> không gán 0, không tự tạo mục tồn, hiển thị "Thiếu mục tồn kho"
+        String missingSku = "NO-INV-" + shortTag();
+        MobileProduct orphan = catalog.save(new MobileProduct(missingSku, "Máy lỗi thiếu mục tồn", Money.of(7_000_000L, "VND"), "Asus", 12));
+
+        assertTrue(products.findStock(orphan).isEmpty());
+        ProductService.Row missingRow = findRowAsManager(orphan.getId().toString());
+        assertTrue(missingRow.missingStock());
+        assertNull(missingRow.stock());
+
+        mvc.perform(get("/products").param("q", missingSku).with(user(manager).roles("MANAGER")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Thiếu mục tồn kho")))
+                .andExpect(content().string(not(containsString("Hết hàng (0)"))));
+
+        mvc.perform(get("/products").param("q", missingSku).with(user(staff).roles("STAFF")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Thiếu mục tồn kho")))
+                .andExpect(content().string(not(containsString("Thêm vào giỏ"))));
+
+        // Xác nhận sau khi tra cứu vẫn tuyệt đối KHÔNG tự tạo bản ghi UniqueInventoryItem giả trong DB
+        assertTrue(uniqueInventory.findByProductIdentifier(orphan.getId()).isEmpty());
     }
 }

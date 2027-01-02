@@ -15,11 +15,16 @@ class ProductController {
     private final Accounts accounts;
     ProductController(ProductService products, Accounts accounts) { this.products=products; this.accounts=accounts; }
     @GetMapping("/products")
-    String products(@RequestParam(defaultValue="") String q, Principal user, Model model) {
-        boolean manager=accounts.isManager(user.getName());
-        model.addAttribute("manager",manager);
-        model.addAttribute("products",products.search(q,manager));
-        model.addAttribute("q",q);
+    String products(@RequestParam(defaultValue="") String q,
+                    @RequestParam(defaultValue="ALL") String status,
+                    Principal user,
+                    Model model) {
+        boolean manager = accounts.isManager(user.getName());
+        ProductService.StatusFilter filter = ProductService.StatusFilter.from(status);
+        model.addAttribute("manager", manager);
+        model.addAttribute("products", products.search(q, manager, filter));
+        model.addAttribute("q", q);
+        model.addAttribute("status", filter.name());
         return "products";
     }
     @PostMapping("/manage/products")
@@ -48,12 +53,11 @@ class ProductController {
                   @RequestParam(defaultValue="") String price,
                   @RequestParam(defaultValue="") String brand,
                   @RequestParam(defaultValue="") String warranty,
-                  @RequestParam(required=false) String active,
                   Principal user,
                   RedirectAttributes flash) {
         accounts.require(user.getName(), Accounts.MANAGER);
         try {
-            products.update(user.getName(), id, sku, name, parsePrice(price), brand, parseWarranty(warranty), parseOptionalActive(active));
+            products.update(user.getName(), id, sku, name, parsePrice(price), brand, parseWarranty(warranty));
             flash.addFlashAttribute("success", "Đã cập nhật sản phẩm.");
         } catch (BusinessException e) {
             flash.addFlashAttribute("error", e.getMessage());
@@ -101,12 +105,5 @@ class ProductController {
             throw new BusinessException("Thời hạn bảo hành phải là số nguyên từ 0 đến 120 tháng.");
         try { return Integer.parseInt(text); }
         catch (NumberFormatException e) { throw new BusinessException("Thời hạn bảo hành phải là số nguyên từ 0 đến 120 tháng."); }
-    }
-    private static Boolean parseOptionalActive(String raw) {
-        if (raw == null || raw.isBlank()) return null;
-        String text = raw.strip().trim();
-        if ("true".equalsIgnoreCase(text)) return Boolean.TRUE;
-        if ("false".equalsIgnoreCase(text)) return Boolean.FALSE;
-        throw new BusinessException("Trạng thái sản phẩm không hợp lệ.");
     }
 }
